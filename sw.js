@@ -1,5 +1,5 @@
 /* Metabolic engineering module service worker — offline shell */
-const CACHE = "me-55-v33";
+const CACHE = "me-55-v34";
 const CORE = [
   "./",
   "./index.html",

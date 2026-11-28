@@ -1,6 +1,6 @@
 # Metabolic engineering — 55-week HTML module
 
-A self-contained 55-week curriculum: tracker, full lecture notes, 55 weekly lecture files, design briefs, methods, machine learning, statistics, and a source-audited Fercaf thesis case study. Current release: v33, with a 30-week core path, entry diagnostic, catch-up modules, a six-stage guided project, case-thread callouts, teach-back examples, and all v22 assurance artifacts. No build step, no server, no install.
+A self-contained 55-week curriculum: tracker, full lecture notes, 55 weekly lecture files, design briefs, methods, machine learning, statistics, and a source-audited Fercaf thesis case study. Current release: v34, with a 30-week core path, entry diagnostic, catch-up modules, a six-stage guided project, case-thread callouts, teach-back examples, and all v22 assurance artifacts. No build step, no server, no install.
 
 ## Start here
 
@@ -42,7 +42,7 @@ A self-contained 55-week curriculum: tracker, full lecture notes, 55 weekly lect
 
 ## Contents
 
-- 55 weeks, 660 sessions, 41 problems, 162 quiz items, 30 bench protocols, 6 exams, 32 portfolio items, 19 design briefs, 42 methods entries, 17 statistics sections.
+- 55 weeks, 660 sessions, 73 problems, 272 quiz items, 30 bench protocols, 6 exams, 32 portfolio items, 19 design briefs, 42 methods entries, 17 statistics sections.
 - 64 figures and 57 tables across the lecture notes.
 - 55 weekly files plus index, case study, and teach-back.
 - Four handbooks: design briefs, methods, machine learning, statistics.
