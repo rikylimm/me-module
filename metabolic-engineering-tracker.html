@@ -1028,6 +1028,8 @@ h1{text-align:left;font-size:clamp(44px,6vw,76px);line-height:1;letter-spacing:-
 .weekframe-head a{color:var(--broth);text-decoration:none;font-weight:500}
 .weekframe{display:block;width:100%;height:78vh;min-height:620px;border:1px solid var(--line-2);border-radius:14px;background:#fff}
 @media (max-width:700px){.weekframe{height:72vh;min-height:500px}}
+#capcard{min-width:0;overflow:hidden}
+#capcard pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;overflow-x:auto;font-size:12.5px;line-height:1.5}
 </style>
 <link rel="manifest" href="manifest-tracker.webmanifest">
 <style>
@@ -3381,7 +3383,35 @@ const REVIEWS=[
  {w:55,t:"application review",n:"Ask for a one-page written critique of the proposal and the portfolio index, and for a letter or email confirming the external artefact. A reviewer who will not write one page is telling you something about the work."}
 ];
 
-const REPO = "metabolic-engineering/\n  README.md              portfolio index: what each artifact shows, and does not\n  glossary.md            every term, with where you learned it\n  log.md                 dated study log, 55 weeks\n  environment.yml        pinned dependencies\n  notebooks/\n    01-enzyme-kinetics.ipynb        08-fba-core.ipynb\n    02-allostery.ipynb             09-fva-degeneracy.ipynb\n    03-redox-balance.ipynb         10-deletions-validation.ipynb\n    04-biomass-equation.ipynb      11-strain-design.ipynb\n    05-reconciliation.ipynb        12-mfa-toy.ipynb\n    06-growth-kinetics.ipynb       13-kinetics-mca.ipynb\n    07-subspaces.ipynb             14-omics-integration.ipynb\n  yieldcalc/             tested module with tests/\n  models/                SBML and JSON models, each with provenance notes\n  design/                plasmid maps, primers, editing plan, library design\n  notes/                 pathway atlas, thermodynamics, annotation, hosts\n  process/               media, sterilisation, vessel, control, downstream, TEA\n  bench/                 written protocols, labelled as paper designs\n  proposal/              three-page proposal and references\n  external/              the one artefact that is not self-directed: DOI, commit or letter\n  figures/               one standalone figure per artifact";
+const REPO = `metabolic-engineering/
+  README.md — portfolio index: what each artifact shows, and does not
+  glossary.md — every term, with where you learned it
+  log.md — dated study log, 55 weeks
+  environment.yml — pinned dependencies
+  notebooks/
+    01-enzyme-kinetics.ipynb
+    02-allostery.ipynb
+    03-redox-balance.ipynb
+    04-biomass-equation.ipynb
+    05-reconciliation.ipynb
+    06-growth-kinetics.ipynb
+    07-subspaces.ipynb
+    08-fba-core.ipynb
+    09-fva-degeneracy.ipynb
+    10-deletions-validation.ipynb
+    11-strain-design.ipynb
+    12-mfa-toy.ipynb
+    13-kinetics-mca.ipynb
+    14-omics-integration.ipynb
+  yieldcalc/ — tested module with tests/
+  models/ — SBML and JSON models, each with provenance notes
+  design/ — plasmid maps, primers, editing plan, library design
+  notes/ — pathway atlas, thermodynamics, annotation, hosts
+  process/ — media, sterilisation, vessel, control, downstream, TEA
+  bench/ — written protocols, labelled as paper designs
+  proposal/ — three-page proposal and references
+  external/ — the one artefact that is not self-directed: DOI, commit or letter
+  figures/ — one standalone figure per artifact`;
 
 const PUBNOTE = [
  {t:"Commit small and often",n:"Thirty commits on one day reads as a panic weekend. Six hundred across fifty-five weeks reads as a researcher. Commit at the end of every session, even when the message is only 'read Berg 17, notes'."},

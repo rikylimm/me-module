@@ -1,6 +1,6 @@
 Metabolic engineering — 55-week HTML module
-Version: v32
+Version: v33
 Date: 2026-11-28
-Release phase: 15 — full modules in tracker
+Release phase: 16 — portfolio overflow fix
 Base: 55-week HTML edition
 Case study source: [TK4092] Kelompok C2.1516.B.02 (ITB, 2017)
