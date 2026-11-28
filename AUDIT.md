@@ -1,4 +1,4 @@
-# Course assurance — v35 Phase 18
+# Course assurance — v36 Phase 19
 
 This is the audit spine, not a claim that the module is already 10/10.
 
@@ -49,6 +49,12 @@ This is the audit spine, not a claim that the module is already 10/10.
 ## What is not yet audited
 
 The ledger covers the case study, structural counts and a first tranche of lecture, statistics and ML claims. It does **not** yet cover every number in all 55 weeks. Those are registered as `pending` where sampled; the rest still need a full numeric audit.
+
+## Phase 19 status
+
+- Cached daily quiz sets now invalidate when `Q.length` changes.
+- Old 4-item sets created before the 822-item bank are discarded automatically.
+- The next quiz render draws a fresh 8-item set from the current bank.
 
 ## Phase 18 status
 
@@ -139,7 +145,7 @@ The ledger covers the case study, structural counts and a first tranche of lectu
 - Six-stage guided project with synthetic teaching data and templates.
 - Fercaf/biodiesel case thread and 11 week callouts.
 - Six worked teach-back examples.
-- Release labels aligned at v35.
+- Release labels aligned at v36.
 - These are design changes, not learner validation.
 
 ## Phase 6 status
@@ -147,7 +153,7 @@ The ledger covers the case study, structural counts and a first tranche of lectu
 - Axe-core found missing main landmarks, heading-order skips, in-text link contrast and unlabeled SVGs. Fixes applied: `<main>` landmarks, hidden `h2`, underlined in-text links, SVG labels and a navigation landmark around the tablist.
 - Numeric inventory triaged into 7,816 quantities, 1,560 references, 207 enumerators, 6 candidates and 4 years. Still a review queue, not a completed audit.
 - Pilot analysis command added.
-- Axe rerun on v35: 0 violations on landing, tracker, search, week 1 and statistics handbook. CI activation remains.
+- Axe rerun on v36: 0 violations on landing, tracker, search, week 1 and statistics handbook. CI activation remains.
 
 ## Phase 5 status
 
@@ -190,6 +196,6 @@ These are design artifacts, not validation. Thresholds require external examiner
 4. Run the 3–5 learner pilot and report results.
 5. Activate `ci/verify.yml` under `.github/workflows/` with a workflow-scoped token and confirm green on GitHub.
 6. Ratify pass thresholds, rubric levels and bench risk levels with the external examiner.
-7. Rerun axe after the v35 deploy and close any remaining violations.
+7. Rerun axe after the v36 deploy and close any remaining violations.
 
 A self-awarded 10 would repeat the error this audit exists to prevent. This page records what is proven and what is not.

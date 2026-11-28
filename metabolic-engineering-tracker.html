@@ -4988,14 +4988,14 @@ function qdue(q){
 function byId(id){return Q[parseInt(id.split("-")[1],10)];}
 function pickSet(){
   const t=todayKey();
-  if(S.qday&&S.qday.d===t&&Array.isArray(S.qday.ids))return S.qday;
+  if(S.qday&&S.qday.d===t&&Array.isArray(S.qday.ids)&&S.qday.total===Q.length)return S.qday;
   const pool=Q.filter(qdue);
   pool.sort(function(a,b){
     const ra=S.quiz[QID(a)],rb=S.quiz[QID(b)];
     const sa=ra?ra.box:-1,sb=rb?rb.box:-1;
     return sa!==sb?sa-sb:a.w-b.w;
   });
-  S.qday={d:t,ids:pool.slice(0,DAILY).map(QID),ix:0,ans:{}};
+  S.qday={d:t,ids:pool.slice(0,DAILY).map(QID),ix:0,ans:{},total:Q.length};
   save();return S.qday;
 }
 function streak(){
