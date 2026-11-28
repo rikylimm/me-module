@@ -1,4 +1,4 @@
-Metabolic engineering module — v30
+Metabolic engineering module — v31
 Updated 7 November 2026
 
 WHAT IS HERE
@@ -12,7 +12,7 @@ WHAT IS HERE
 - CASE-THREAD.md — Fercaf and biodiesel touchpoints with transfer limits.
 - TEACH-BACK-EXAMPLES.md — six worked examples and scoring.
 - metabolic-engineering-tracker.html — 55-week tracker. Open this first.
-- lecture-notes-all-55-weeks.html — complete single-file lecture notes.
+- lecture-notes-all-55-weeks.html — link hub over the 55 new weekly modules.
 - lecture-notes/ — split edition:
   - index.html — 55-week index, grouped by phase.
   - case-study.html — source-audited Fercaf thesis case study.

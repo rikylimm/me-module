@@ -1,1118 +1,995 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Week 15 — Lipids, membranes, transport and uptake — Metabolic engineering</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
-
-<style>:root{color-scheme:light;--paper:#FAF6EF;--ink:#211A12;--ink-2:#4A3C2C;--ink-3:#8A7458;
---line:#DFD2BE;--line-2:#EDE4D5;--broth:#9A6B1F;--broth-soft:#F6ECD9;
---serif:"Newsreader",Georgia,serif;--sans:"Public Sans",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#15120D;--ink:#F1E9DC;--ink-2:#CBBCA6;
---ink-3:#948872;--line:#352C22;--line-2:#2A231B;--broth:#D7A95C;--broth-soft:#241D14}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.6;
-padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-.wrap{max-width:840px;margin:0 auto;padding:40px 22px 90px}
-h1{font-family:var(--serif);font-size:clamp(28px,5vw,42px);line-height:1.1;font-weight:600;margin:0 0 6px;letter-spacing:-.02em}
-h2{font-family:var(--serif);font-size:26px;font-weight:600;margin:46px 0 10px;letter-spacing:-.01em;padding-bottom:7px;border-bottom:1px solid var(--line)}
-h3{font-family:var(--serif);font-size:20px;font-weight:600;margin:30px 0 4px;color:var(--broth)}
-h4{font-size:14px;font-weight:650;margin:18px 0 4px;color:var(--ink-3);letter-spacing:.02em;text-transform:uppercase}
-p{margin:0 0 12px;max-width:74ch}
-em{color:var(--ink-2)}
-ul{margin:0 0 14px;padding-left:1.15em;max-width:74ch}
-li{margin:.3em 0}li::marker{color:var(--ink-3)}
-hr{border:0;border-top:1px solid var(--line);margin:40px 0}
-strong{font-weight:650}
-table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:14px}
-th{text-align:left;font-weight:600;color:var(--ink-3);font-size:12.5px;padding:7px 9px;border-bottom:1.5px solid var(--line)}
-td{padding:8px 9px;border-bottom:1px solid var(--line-2);vertical-align:top}
-tr:nth-child(even) td{background:var(--broth-soft)}
-
-figure.fig{margin:22px 0 26px;padding:0;max-width:100%}
-figure.fig svg{width:100%;height:auto;display:block;background:var(--card);
-  border:1px solid var(--line-2);border-radius:10px;padding:8px 10px}
-figure.fig figcaption{font-size:13px;color:var(--ink-3);margin-top:8px;max-width:74ch;line-height:1.5}
-figure.fig .figtitle{font-family:var(--serif);font-size:15px;color:var(--ink-2);margin-bottom:6px}
-figure.fig .fig-dark{display:none}
-@media (prefers-color-scheme: dark){
-  figure.fig .fig-light{display:none}
-  figure.fig .fig-dark{display:block}
-}
-@media print{figure.fig{break-inside:avoid;page-break-inside:avoid}
-  figure.fig .fig-dark{display:none !important}
-  figure.fig .fig-light{display:block !important}}
-
-@media print{body{background:#fff}.wrap{padding:0;max-width:none}h2,h3{page-break-after:avoid}}</style><script>try{var t=localStorage.getItem("me.theme");if(t&&t!=="auto")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<style>
-/* ============================================================
-   COURSE LIBRARY — Apple document shell
-   ============================================================ */
-:root{
-  color-scheme:light;
-  --paper:#FFFFFF;--surface:#F5F5F7;--card:#FFFFFF;--fill:#F5F5F7;
-  --ink:#1D1D1F;--ink-2:#6E6E73;--ink-3:#6E6E73;
-  --line:rgba(0,0,0,.14);--line-2:rgba(0,0,0,.08);
-  --broth:#0071E3;--broth-soft:rgba(0,113,227,.10);
-  --nav-bg:rgba(255,255,255,.84);
-  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --serif:var(--sans);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --paper:#000000;--surface:#1C1C1E;--card:#2C2C2E;--fill:#2C2C2E;
-    --ink:#F5F5F7;--ink-2:#A1A1A6;--ink-3:#8E8E93;
-    --line:rgba(255,255,255,.16);--line-2:rgba(255,255,255,.09);
-    --broth:#5AA9FF;--broth-soft:rgba(10,132,255,.18);
-    --nav-bg:rgba(0,0,0,.74);
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --paper:#000000;--surface:#1C1C1E;--card:#2C2C2E;--fill:#2C2C2E;
-  --ink:#F5F5F7;--ink-2:#A1A1A6;--ink-3:#8E8E93;
-  --line:rgba(255,255,255,.16);--line-2:rgba(255,255,255,.09);
-  --broth:#5AA9FF;--broth-soft:rgba(10,132,255,.18);
-  --nav-bg:rgba(0,0,0,.74);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-body{
-  margin:0;background:var(--paper);color:var(--ink);
-  font-family:var(--sans);font-size:17px;line-height:1.62;letter-spacing:-.011em;
-  padding:0;
-}
-.docbar{
-  position:sticky;top:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:8px max(24px,calc((100vw - 1180px)/2));
-  background:var(--nav-bg);
-  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
-  border-bottom:1px solid var(--line-2);
-}
-.docback{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2);font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap}
-.docback:hover{color:var(--broth)}
-.appearance{display:inline-flex;gap:2px;padding:2px;background:var(--fill);border-radius:980px}
-.appearance button{border:0;background:none;color:var(--ink-2);font:inherit;font-size:12px;font-weight:500;line-height:1;padding:6px 11px;border-radius:980px;cursor:pointer}
-.appearance button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.wrap{max-width:900px;margin:0 auto;padding:64px 24px 96px}
-body h1{
-  font-family:var(--sans);font-size:clamp(42px,6.2vw,64px);line-height:1.04;letter-spacing:-.04em;
-  font-weight:700;margin:0 0 16px;max-width:18ch;color:var(--ink);
-}
-.doc-kicker{font-size:13px;font-weight:500;letter-spacing:0;color:var(--ink-2);margin:0 0 12px}
-body h1 + p{font-size:20px;line-height:1.55;color:var(--ink-2);max-width:68ch;margin:0 0 18px}
-body h1 + p strong{color:var(--ink);font-weight:600}
-body h2{
-  font-family:var(--sans);font-size:32px;line-height:1.15;letter-spacing:-.03em;font-weight:600;
-  color:var(--ink);margin:64px 0 14px;padding:0;border:0;
-}
-body h3{font-family:var(--sans);font-size:22px;line-height:1.25;letter-spacing:-.02em;font-weight:600;color:var(--ink);margin:36px 0 8px}
-body h4{font-size:14px;line-height:1.4;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink-2);margin:24px 0 6px}
-body p{margin:0 0 14px;max-width:72ch}
-body ul,body ol{margin:0 0 16px;padding-left:1.25em;max-width:72ch}
-body li{margin:.32em 0}
-body li::marker{color:var(--ink-3)}
-body strong{font-weight:600;color:var(--ink)}
-body em{color:var(--ink)}
-body a{color:var(--broth);text-decoration:underline;text-underline-offset:2px}
-body a:hover{text-decoration:underline}
-body hr{border:0;border-top:1px solid var(--line-2);margin:56px 0}
-body table{border-collapse:collapse;width:100%;margin:22px 0 30px;font-size:15px;line-height:1.45}
-body th{text-align:left;font-weight:600;font-size:12.5px;color:var(--ink-2);padding:10px 12px;background:var(--surface);border-bottom:1px solid var(--line)}
-body td{padding:11px 12px;border-bottom:1px solid var(--line-2);vertical-align:top}
-body tr:nth-child(even) td{background:transparent}
-body figure.fig{margin:32px 0 36px;padding:0;max-width:100%}
-body figure.fig svg{width:100%;height:auto;display:block;background:var(--surface);border:0;border-radius:20px;padding:18px}
-body figure.fig figcaption{font-size:13px;color:var(--ink-2);margin-top:10px;max-width:72ch;line-height:1.5}
-body figure.fig .figtitle{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px}
-body pre{background:var(--surface);border:1px solid var(--line-2);border-radius:16px;padding:18px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:1.55;margin:20px 0 24px}
-body code{font-family:var(--mono);font-size:.88em;background:var(--surface);border-radius:6px;padding:.12em .35em}
-body pre code{background:none;padding:0;font-size:inherit}
-body blockquote{margin:24px 0;padding:2px 0 2px 18px;border-left:3px solid var(--broth);color:var(--ink-2)}
-:root[data-theme="dark"] .fig-light{display:none!important}
-:root[data-theme="dark"] .fig-dark{display:block!important}
-:root[data-theme="light"] .fig-dark{display:none!important}
-:root[data-theme="light"] .fig-light{display:block!important}
-.docfoot{max-width:900px;margin:0 auto;padding:24px 24px 64px;border-top:1px solid var(--line-2);display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--ink-3)}
-.docfoot a{color:var(--ink-2);text-decoration:none}
-.docfoot a:hover{color:var(--broth)}
-@media (max-width:700px){
-  .docbar{padding:8px 16px}
-  .wrap{padding:40px 18px 80px}
-  body h1{font-size:clamp(38px,11vw,48px)}
-  body h1 + p{font-size:18px}
-  body h2{font-size:28px;margin-top:52px}
-  body h3{font-size:20px}
-  body p,body li{font-size:16.5px}
-  body table{font-size:14px}
-  body th,body td{padding:9px 9px}
-  .docfoot{padding:20px 18px 50px;flex-direction:column;gap:6px}
-}
-@media print{
-  .docbar,.appearance,.docfoot{display:none!important}
-  body{background:#fff;color:#000;font-size:11pt}
-  .wrap{max-width:none;padding:0}
-  body h1{font-size:28pt;max-width:none}
-  body h2{font-size:16pt;page-break-after:avoid}
-  body h3{font-size:13pt;page-break-after:avoid}
-  body a{color:#000;text-decoration:none}
-  body table,body figure{break-inside:avoid}
-}
-
-
-.index-actions{margin:18px 0 36px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-.index-actions a{font-size:14px;font-weight:500;color:var(--broth);text-decoration:none}
-.index-actions a:hover{text-decoration:underline}
-.phaseh{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-size:24px!important;margin:52px 0 2px!important;letter-spacing:-.02em}
-.phaseh span{font-size:12px;font-weight:400;color:var(--ink-3);letter-spacing:0;white-space:nowrap}
-.weeklist{border-top:1px solid var(--line-2);margin-bottom:8px}
-.weekrow{display:flex;align-items:center;gap:14px;min-height:50px;padding:10px 4px;border-bottom:1px solid var(--line-2);text-decoration:none;color:var(--ink)}
-.weekrow:hover{background:var(--surface)}
-.wnum{width:28px;flex:none;font-size:12px;font-weight:600;color:var(--broth);font-variant-numeric:tabular-nums}
-.wtitle{flex:1;font-size:16.5px;font-weight:500;line-height:1.35}
-.warrow{flex:none;color:var(--ink-3);font-size:16px}
-.weeknav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:52px 0 0;padding-top:22px;border-top:1px solid var(--line-2);font-size:14px}
-.weeknav a{color:var(--broth);text-decoration:none;font-weight:500}
-.weeknav a:hover{text-decoration:underline}
-.weeknav .idx{color:var(--ink-2);font-weight:400}
-.weeknav .empty{visibility:hidden}
-.case-h{max-width:22ch}
-.protocol{max-width:72ch}
-.protocol li{margin:.55em 0}
-.protocol h2{margin-top:38px}
-@media (max-width:700px){.phaseh{font-size:21px!important;margin-top:42px!important}.wtitle{font-size:15.5px}.weeknav{font-size:13px;gap:8px}}
-@media print{.weeknav,.index-actions{display:none!important}}
-</style>
-<style>.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}</style>
-</head><body>
-<header class="docbar"><a class="docback" href="index.html">&#8592; Lecture index</a><div class="appearance" role="group" aria-label="Appearance">
-<button type="button" data-appearance="auto" aria-pressed="true">Auto</button>
-<button type="button" data-appearance="light" aria-pressed="false">Light</button>
-<button type="button" data-appearance="dark" aria-pressed="false">Dark</button>
-</div></header>
-<main class="wrap">
-<p class="doc-kicker">Week 15 of 55 &middot; Quantitative physiology &middot; <strong class="tier-badge">Useful next</strong></p>
-<h1>Lipids, membranes, transport and uptake</h1>
-<h2 class="sr-only">Week content</h2>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Week 15 — Lipids, membranes, transport and uptake</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  body{font-family:Georgia,"Times New Roman",serif;line-height:1.5;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#222}
+  h1{font-size:1.7rem}h2,h3,h4{margin-top:1.6em}
+  table{border-collapse:collapse;margin:1em 0;font-size:.85rem;width:100%}
+  th,td{border:1px solid #bbb;padding:.3em .5em;vertical-align:top;text-align:left}
+  blockquote{border-left:3px solid #bbb;margin:1em 0;padding-left:1em;color:#444}
+  svg{max-width:100%;height:auto}code{font-size:.9em}
+  @media print{body{max-width:none;margin:0}svg,table{page-break-inside:avoid}}
+  </style>
+</head>
+<body>
+<p id="module-return" style="max-width:46rem;margin:0 auto 2rem;font:13px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif"><a href="../metabolic-engineering-tracker.html" style="color:#555">← Course tracker</a> &middot; <a href="index.html" style="color:#555">All weeks</a></p>
+<h1 id="week-15-lipids-membranes-transport-and-uptake">Week 15 — Lipids, membranes, transport and uptake</h1>
+<p><em>Why the transporter is a stoichiometric decision, why a hydrophobic product’s ceiling is set in the bilayer rather than in the broth, and why the first question about any substrate is how it gets in</em></p>
+<blockquote>
+<p>A strain makes 8 g/L of a product whose stoichiometric ceiling is ten times that, and the pathway enzymes assay fine. Before you touch an enzyme, answer this: what concentration does the membrane see, what would you measure to find out, and which of three membrane failure modes are you looking at?</p>
+</blockquote>
 <p>Substrate must get in and product must get out. Uptake kinetics sets your maximum rate; export, or its absence, sets your toxicity ceiling. Most failed strain designs fail at the membrane rather than in the pathway, and this week is where you learn to spot that before building anything.</p>
-<h3>Core ideas</h3>
+<p><strong>Core route — 4.5 h.</strong> Core ideas 1 to 6, the worked anchor, the six misconceptions, the six self-check questions, the transfer prompt and the teach-back. Finishing these meets the week’s first two outcomes: you can derive the week’s key results and work its numbers (add the Frontier block from the Extension below to meet the remaining two outcomes: critiquing a primary paper on transporter engineering and stating the research question it opens).</p>
+<p><strong>Extension — 3 h, optional.</strong> WE-1 and WE-2, the problem set, the Frontier critique written out, the retrieval questions and the portfolio artifact. Take WE-1 first if you take only one: it converts “the membrane sees more than the broth reports” from a slogan into a titre ceiling in g/L, and the number it returns is forty times smaller than the one a fermentation report would print on the upper-bound convention (about eight times on the regression in idea 1).</p>
+<p><strong>On the numbers.</strong> Every number in these modules — ribosome counts, pool sizes, half-lives, turnover times — is written from working knowledge and is an order-of-magnitude figure. Before any of them enters a notebook, a figure or a proposal, check it against BioNumbers or the primary source and cite that, not these notes. Treat the modules as a map of what matters and a scaffold for reasoning; treat the textbooks and the databases as the authority for values. Every worked anchor states the assumptions it rests on, and every figure built from simulated rather than measured values says so in its title. Treat a calculation here as a conditional inference, not a result. Within this module, a number tagged [stoichiometry] or [derived] follows from inputs stated at its place; inputs labelled [scenario] are chosen to show a behaviour and are not measurements of any strain or process; numbers carrying a citation are measured values from the cited work.</p>
+<hr />
+<h3 id="core-ideas">Core ideas</h3>
 <p><strong>1. The bilayer, and why a hydrophobic product is a membrane problem</strong></p>
-<p>A phospholipid bilayer is about 4 nm thick with a hydrophobic interior equivalent to a thin oil phase, and its fluidity is tuned by fatty acid chain length and unsaturation — which is how cells adapt to temperature and to solvents. A hydrophobic product partitions into that interior according to its octanol-water coefficient, so the aqueous titre you measure is not the concentration the membrane experiences. As it accumulates the bilayer disorders, the proton-motive force leaks, membrane proteins lose activity, and the cell arrests. This is why alcohols above about C4, terpenoids and many aromatics have titre ceilings well below their stoichiometric ones, and why the countermeasures are efflux pumps, membrane engineering, or in situ product removal rather than more pathway flux.</p>
+<p>A phospholipid bilayer is about 4 nm thick with a hydrophobic interior equivalent to a thin oil phase, and its fluidity is tuned by fatty acid chain length and unsaturation — which is how cells adapt to temperature and to solvents (cis–trans isomerisation of the fatty acids is one such adaptation, doi:10.1128/aem.58.6.1847-1852.1992). A hydrophobic product partitions into that interior according to its octanol-water coefficient, so the aqueous titre you measure is not the concentration the membrane experiences. As it accumulates the bilayer disorders, the proton-motive force leaks, membrane proteins lose activity, and the cell arrests. This is why alcohols above about C4, terpenoids and many aromatics have titre ceilings well below their stoichiometric ones, and why the countermeasures are efflux pumps, membrane engineering, or in situ product removal rather than more pathway flux.</p>
+<p><strong>Claim.</strong> The bilayer is a second solvent phase inside your fermenter, present at about a gram per litre or less, and for a lipophilic product it holds the concentration that matters. The aqueous titre is therefore not a measure of exposure but a measure of exposure divided by a partition coefficient you have not stated.</p>
+<p><strong>Mechanism.</strong> Treat the membrane as a thin oil phase in equilibrium with the broth. A neutral lipophile distributes between the two phases until its chemical potential is equal in both, and the ratio of concentrations at that point is the membrane-buffer partition coefficient. The decisive measurement is that this coefficient is not a new quantity to be determined compound by compound: in liposomes made from <em>E. coli</em> phospholipids the membrane-buffer partition coefficients of a series of cyclic hydrocarbons correlated closely with the same compounds’ octanol-water coefficients, and the concentrations that dissipated both components of the proton-motive force in cytochrome <em>c</em> oxidase proteoliposomes tracked the partitioning rather than any chemical feature of the compound (doi:10.1016/s0021-9258(17)37154-5). So a tabulated logP predicts where the product goes and, once a critical loading has been measured for the compound and host, roughly when the cell stops. Tetralin’s lipid-buffer coefficient was measured at about 1,100, and excessive accumulation expanded the membrane and made it permeable (doi:10.1128/jb.174.9.2986-2992.1992) — the mechanism is physical disruption of a solvent phase, not a receptor interaction.</p>
+<p><strong>One number.</strong> Take a product at 8 g/L in the broth, molar mass 100 g/mol and logP 2, so a membrane-buffer coefficient taken as 100, an upper-bound convention, in units of mol per kg lipid over mol per litre buffer [scenario]. The aqueous phase holds 80 mM and the membrane therefore holds 8 mol per kg of lipid [derived] — a loading at which the bilayer is no longer a bilayer with solute in it. Run the mass balance the other way and the same inputs are reassuring: at 10 g/L dry cells with 9% of dry weight as phospholipid [OoM; check BioNumbers before citing], the broth holds 0.9 g of membrane lipid per litre, so the sequestered product is 7.2 mmol/L against 80 mmol/L in the aqueous phase — only 8.3% of the product is in membranes. A negligible mass fraction at a lethal local concentration is the whole of this idea, and it is why a product balance that closes tells you nothing about whether the membrane is loaded.</p>
+<p><strong>How it fails.</strong> Partitioning is the mechanism for neutral lipophiles and it is the wrong mechanism for three common cases. A charged product barely enters the bilayer, so its toxicity is osmotic or specific rather than fluidising. A reactive product — an aldehyde, an epoxide — damages by chemistry on top of partitioning, so logP underpredicts its toxicity. And partitioning is an equilibrium argument that says nothing about rate: a cell can survive a membrane load that would kill it at steady state if the exposure is brief. The honest statement is that logP bounds where a neutral lipophile will sit, and that the critical membrane loading itself has to be measured for your compound and your host. Two further limits apply to every loading in this module. First, setting the membrane-buffer coefficient equal to 10^logP is an upper-bound convention: the regression tabulated in the 1995 review (doi:10.1128/mr.59.2.201-222.1995), log P(m/b) = 0.97 log P(o/w) − 0.64, gives about a fifth of it at logP 2, and tetralin’s measured 1,100 is about a third of 10^3.5; the units of P(m/b) in the 1994 paper are unverified. Second, linear partitioning has only been measured at low loading, and the loadings computed here, near 800 g of solute per kg of lipid, are far outside that range, so they show the direction of the effect and not a value.</p>
+<p><strong>Links.</strong> Week 2’s undissociated-acid diffusion is the same partitioning argument applied to a weak acid, with pH deciding how much of the compound is in the permeant form; week 12’s proton-motive force is what a loaded membrane leaks, so a toxicity ceiling here reappears as a collapsed P/O ratio there; week 51’s extraction step is the process answer to this idea, and week 48’s reactor choice is where in situ product removal is actually designed.</p>
 <p><strong>2. Fatty acid synthesis: the acetyl-CoA and NADPH sink</strong></p>
 <p>The cycle extends a growing chain by two carbons per round, using malonyl-CoA as the extender and consuming two NADPH per round. A C16 fatty acid therefore costs 8 acetyl-CoA, 7 ATP for the carboxylations and 14 NADPH. Two consequences. Lipid is the most expensive cell component per gram, which is why lipid content matters in a biomass equation. And malonyl-CoA, made by acetyl-CoA carboxylase, is held at very low concentration and tightly regulated — which is why flavonoid, polyketide and fatty-acid-derived products are so often precursor-limited at the first step, and why acetyl-CoA carboxylase overexpression appears in so many of those papers.</p>
-<p><strong>3. Four transport modes, with their energy source and stoichiometry</strong></p>
+<p><strong>Claim.</strong> Lipid is expensive in two currencies at once, and the expensive one is reductant rather than carbon. That is why the fatty-acid branch shows up as an NADPH demand in a biomass equation and as a yield penalty in any fatty-acid-derived product.</p>
+<p><strong>Mechanism.</strong> Each round condenses a malonyl-ACP onto the growing acyl chain, releasing the extra carbon as CO₂ and leaving a β-ketoacyl group, which is then reduced, dehydrated and reduced again — two reductions, two NADPH, per two carbons added. The carboxylation that made the malonyl unit cost one ATP. Seven rounds therefore build C16 from eight acetyl units at 14 NADPH and 7 ATP, and the ATP is spent entirely on activating carbon that is then released again. Control sits at the carboxylase, and that is a measured fact rather than a textbook assertion: overproducing all four <em>E. coli</em> acetyl-CoA carboxylase subunits raised the intracellular malonyl-CoA level and, with a thioesterase supplying a sink for the product, raised the rate of fatty acid synthesis sixfold (doi:10.1074/jbc.M004756200). The same work supplies the caveat that makes the result usable — without the downstream sink the overexpression does much less, because the pathway is also controlled by acyl-ACP feedback onto the carboxylase itself (doi:10.1128/JB.183.4.1499-1503.2001).</p>
+<p><strong>One number.</strong> Price the C16 chain in week 8’s currency: 7 ATP plus 14 NADPH at about 2 ATP-equivalents each is <strong>35 ATP-equivalents per palmitate</strong> [derived], which is 136 mmol ATP-equivalents per gram of palmitate — against roughly 10² mmol ATP per gram of dry cells for growth as a whole [OoM], so lipid costs about 1.4 times the average gram of biomass on that figure, or about 2.5 times on the 55 mmol per gDW growth-associated demand in the course pack’s Fermi drills — more, but not several times more. Now take it to a yield ceiling, by the two-balance method of week 14. Carbon only: eight acetyl-CoA require 24 carbons of glucose, because each pyruvate loses one carbon at the dehydrogenase, so four glucose build one palmitate and the ceiling is 0.250 mol/mol = <strong>0.356 g/g</strong>. Buy all 14 NADPH from the oxidative pentose phosphate branch at two NADPH per carbon released, and seven more carbons burn: 31 carbons per palmitate, 0.194 mol/mol = <strong>0.276 g/g</strong>. The cofactor assumption moves the ceiling by 23%, exactly as it did for lysine.</p>
+<p><strong>How it fails.</strong> “Overexpress the carboxylase” is the intervention this idea most often licenses and the one that most often returns nothing, because the carboxylase is only rate-controlling when something downstream is pulling. Overproducing a functional enzyme further down the same pathway blocked synthesis outright and drove malonyl-CoA from about 0.5% to 40% of the total CoA pool (doi:10.1128/jb.180.17.4596-4602.1998), which is a clear demonstration that a large malonyl-CoA pool is not the same thing as a large flux. The other failure is a boundary error: the 35 ATP-equivalents above price the acyl chain and not the lipid, which also needs a glycerol backbone and a head group.</p>
+<p><strong>Links.</strong> Week 10 prices the NADPH and week 12 turns it into an oxygen demand; week 14’s precursor tree is where acetyl-CoA was priced as a node; week 16 multiplies this cost by the lipid fraction of biomass; week 46 returns to malonyl-CoA limitation for polyketides and flavonoids.</p>
+<p><strong>3. Five transport modes, with their energy source and stoichiometry</strong></p>
 <p>Passive diffusion: no carrier, no energy, down-gradient only, and significant only for small uncharged species — oxygen, CO₂, water, the undissociated acids of week 2. Facilitated diffusion: a carrier gives specificity and rate but still only down-gradient. Primary active transport: ATP hydrolysed directly, as in ABC transporters, typically one ATP per solute. Secondary active transport: the proton-motive force spent via symport or antiport, so the cost is indirect but real, and the stoichiometry is usually one H⁺ per solute. Group translocation: the phosphotransferase system, chemically modifying the substrate during transit. Always ask which mode a substrate uses before computing a yield, because the answer changes the ATP balance and sometimes the carbon balance too.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mode</th>
+<th>Energy source</th>
+<th>Typical stoichiometry</th>
+<th>Direction</th>
+<th>What it does to your balance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Passive diffusion</td>
+<td>none</td>
+<td>—</td>
+<td>down-gradient only</td>
+<td>nothing; but sets a floor on product loss and on gas transfer</td>
+</tr>
+<tr class="even">
+<td>Facilitated diffusion</td>
+<td>none</td>
+<td>—</td>
+<td>down-gradient only</td>
+<td>nothing in ATP; needs an outside-high gradient, so it caps the residual substrate you can consume</td>
+</tr>
+<tr class="odd">
+<td>Primary active</td>
+<td>ATP hydrolysis</td>
+<td>~1 ATP per solute</td>
+<td>against gradient</td>
+<td>a direct ATP line item</td>
+</tr>
+<tr class="even">
+<td>Secondary active</td>
+<td>proton-motive force</td>
+<td>~1 H⁺ per solute</td>
+<td>against gradient</td>
+<td>an indirect ATP line item, worth 1/(H⁺/ATP) ATP per proton (≈ 0.30 ATP at H⁺/ATP = 10/3; week 12)</td>
+</tr>
+<tr class="odd">
+<td>Group translocation</td>
+<td>PEP</td>
+<td>1 PEP per solute</td>
+<td>against gradient</td>
+<td>an ATP <em>and</em> a carbon-skeleton line item</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Claim.</strong> The five modes are not a taxonomy but five different entries in your stoichiometric matrix, and only one of them — group translocation — changes which metabolite the substrate arrives as. That is why the transporter can move a yield ceiling and an enzyme usually cannot.</p>
+<p><strong>Mechanism.</strong> The distinction that matters is where the free energy is spent. Passive and facilitated diffusion spend none, so they can only equilibrate; the carrier in facilitated diffusion buys selectivity and rate, which is a kinetic property, not a thermodynamic one. Primary active transport couples a conformational cycle to ATP hydrolysis, so the ledger entry is explicit. Secondary active transport couples the same cycle to the electrochemical proton gradient, so the ledger entry is implicit and its size depends on what the gradient costs — which week 12 showed is not a constant. Group translocation phosphorylates the substrate during transit, which has two consequences at once: the phosphoryl donor is consumed, and the substrate arrives already activated, so no kinase is needed inside.</p>
+<p><strong>One number.</strong> Price one imported proton. At an H⁺/ATP of 10/3, the structural c₁₀-ring value for the <em>E. coli</em> ATP synthase (doi:10.1073/pnas.081424898), importing one H⁺ on a symporter forgoes <strong>0.30 ATP</strong> [derived]. The thermodynamic H⁺/ATP measured for the <em>E. coli</em> enzyme is 4.0 ± 0.3 (doi:10.1073/pnas.0708356105), which would price the proton at 0.25 ATP; the anchor’s sensitivity row uses 4. Compare the three routes for one glucose: group translocation spends 1 PEP; primary active transport spends about 1 ATP and the glucose still needs a kinase, so about 2; a proton symporter plus a kinase spends 1 ATP plus 0.30. So on energy alone the PTS and the symporter route are within a third of each other (an ATP-driven import is a full ATP dearer), and anyone who tells you the PTS is chosen because it is cheap is quoting the wrong column — what distinguishes the PTS is the carbon skeleton, not the energy.</p>
+<p><strong>How it fails.</strong> The H⁺/ATP above is a property of the synthase; the <em>cost</em> of the proton is a property of how it was pumped, and week 12’s measurements put H⁺/2e⁻ between 4 and about 0.2 depending on which terminal oxidase carries the flux (doi:10.1128/jb.00562-09). A proton imported by a symporter in a strain respiring through cytochrome <em>bd</em>-II is far more expensive in substrate than the same proton in a strain using cytochrome <em>bo</em>. So the 0.30 ATP figure is a floor, not a value, and under oxygen limitation it is the wrong floor. The second failure is the word “typical”: ABC transporters are <em>not</em> reliably one ATP per solute, and a transport stoichiometry assumed rather than looked up is an unbounded error in a yield calculation.</p>
+<p><strong>Links.</strong> Week 12 prices the proton; week 8 supplies the ATP-equivalent convention; weeks 20 and 21 are where these entries are written into the stoichiometric matrix and where a wrong transport reaction becomes a wrong model; week 23’s FBA will cheerfully report a yield that a mis-specified transporter has invented.</p>
 <p><strong>4. The PTS, and why it is a stoichiometric decision</strong></p>
-<figure class="fig"><div class="figtitle">Figure 15.4 — The PTS costs one PEP per glucose, which is a yield decision</div><div class="fig-light"><svg role="img" aria-label="Glycolysis yields two PEP per glucose and PTS uptake spends one of them. For any product drawing on PEP the stoichiometric ceiling halves, so replacing the PTS with a permease and a kinase is a yield intervention with an ATP price rather than a transport detail." xmlns:xlink="http://www.w3.org/1999/xlink" width="899.05975pt" height="227.743398pt" viewBox="0 0 899.05975 227.743398" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <metadata>
-  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-   <cc:Work>
-    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-02T23:57:46.153702</dc:date>
-    <dc:format>image/svg+xml</dc:format>
-    <dc:creator>
-     <cc:Agent>
-      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
-     </cc:Agent>
-    </dc:creator>
-   </cc:Work>
-  </rdf:RDF>
- </metadata>
- <defs>
-  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
- </defs>
- <g id="figure_1">
-  <g id="patch_1">
-   <path d="M 0 227.743398 
-L 899.05975 227.743398 
-L 899.05975 0 
-L 0 0 
-L 0 227.743398 
-z
-" style="fill: none"/>
-  </g>
-  <g id="axes_1">
-   <g id="patch_2">
-    <path d="M 65.9664 170.145258 
-L 228.469352 170.145258 
-L 228.469352 9.369258 
-L 65.9664 9.369258 
-L 65.9664 170.145258 
-z
-" style="fill: none"/>
-   </g>
-   <g id="patch_3">
-    <path d="M 73.352898 170.145258 
-L 122.596216 170.145258 
-L 122.596216 105.834858 
-L 73.352898 105.834858 
-z
-" clip-path="url(#p2c2b16ac7a)" style="fill: #a4503a; opacity: 0.32; stroke: #a4503a; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_4">
-    <path d="M 171.839535 170.145258 
-L 221.082854 170.145258 
-L 221.082854 41.524458 
-L 171.839535 41.524458 
-z
-" clip-path="url(#p2c2b16ac7a)" style="fill: #1f6f62; opacity: 0.32; stroke: #1f6f62; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="matplotlib.axis_1">
-    <g id="xtick_1">
-     <g id="line2d_1">
-      <defs>
-       <path id="mac36b08d34" d="M 0 0 
-L 0 3.5 
-" style="stroke: #8a7458; stroke-width: 0.9"/>
-      </defs>
-      <g>
-       <use xlink:href="#mac36b08d34" x="97.974557" y="170.145258" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_1">
-      <text style="font-size: 7.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #8a7458" transform="translate(90.765042 183.072039)">PTS</text>
-      <text style="font-size: 7.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #8a7458" transform="translate(65.345573 191.806333)">(PEP-dependent)</text>
-     </g>
-    </g>
-    <g id="xtick_2">
-     <g id="line2d_2">
-      <g>
-       <use xlink:href="#mac36b08d34" x="196.461194" y="170.145258" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_2">
-      <text style="font-size: 7.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #8a7458" transform="translate(158.648866 183.072039)">permease + kinase</text>
-      <text style="font-size: 7.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #8a7458" transform="translate(163.90046 191.806333)">(ATP-dependent)</text>
-     </g>
-    </g>
-   </g>
-   <g id="matplotlib.axis_2">
-    <g id="ytick_1">
-     <g id="line2d_3">
-      <path d="M 65.9664 170.145258 
-L 228.469352 170.145258 
-" clip-path="url(#p2c2b16ac7a)" style="fill: none; stroke: #e6dccb; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_4">
-      <defs>
-       <path id="m29dc5d7219" d="M 0 0 
-L -3.5 0 
-" style="stroke: #8a7458; stroke-width: 0.9"/>
-      </defs>
-      <g>
-       <use xlink:href="#m29dc5d7219" x="65.9664" y="170.145258" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_3">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #8a7458" x="58.9664" y="173.754516" transform="rotate(-0 58.9664 173.754516)">0.0</text>
-     </g>
-    </g>
-    <g id="ytick_2">
-     <g id="line2d_5">
-      <path d="M 65.9664 137.990058 
-L 228.469352 137.990058 
-" clip-path="url(#p2c2b16ac7a)" style="fill: none; stroke: #e6dccb; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_6">
-      <g>
-       <use xlink:href="#m29dc5d7219" x="65.9664" y="137.990058" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_4">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #8a7458" x="58.9664" y="141.599316" transform="rotate(-0 58.9664 141.599316)">0.5</text>
-     </g>
-    </g>
-    <g id="ytick_3">
-     <g id="line2d_7">
-      <path d="M 65.9664 105.834858 
-L 228.469352 105.834858 
-" clip-path="url(#p2c2b16ac7a)" style="fill: none; stroke: #e6dccb; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_8">
-      <g>
-       <use xlink:href="#m29dc5d7219" x="65.9664" y="105.834858" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_5">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #8a7458" x="58.9664" y="109.444116" transform="rotate(-0 58.9664 109.444116)">1.0</text>
-     </g>
-    </g>
-    <g id="ytick_4">
-     <g id="line2d_9">
-      <path d="M 65.9664 73.679658 
-L 228.469352 73.679658 
-" clip-path="url(#p2c2b16ac7a)" style="fill: none; stroke: #e6dccb; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_10">
-      <g>
-       <use xlink:href="#m29dc5d7219" x="65.9664" y="73.679658" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_6">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #8a7458" x="58.9664" y="77.288916" transform="rotate(-0 58.9664 77.288916)">1.5</text>
-     </g>
-    </g>
-    <g id="ytick_5">
-     <g id="line2d_11">
-      <path d="M 65.9664 41.524458 
-L 228.469352 41.524458 
-" clip-path="url(#p2c2b16ac7a)" style="fill: none; stroke: #e6dccb; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_12">
-      <g>
-       <use xlink:href="#m29dc5d7219" x="65.9664" y="41.524458" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_7">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #8a7458" x="58.9664" y="45.133716" transform="rotate(-0 58.9664 45.133716)">2.0</text>
-     </g>
-    </g>
-    <g id="ytick_6">
-     <g id="line2d_13">
-      <path d="M 65.9664 9.369258 
-L 228.469352 9.369258 
-" clip-path="url(#p2c2b16ac7a)" style="fill: none; stroke: #e6dccb; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_14">
-      <g>
-       <use xlink:href="#m29dc5d7219" x="65.9664" y="9.369258" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_8">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #8a7458" x="58.9664" y="12.978516" transform="rotate(-0 58.9664 12.978516)">2.5</text>
-     </g>
-    </g>
-    <g id="text_9">
-     <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #4a3c2c" transform="translate(27.244806 146.950969) rotate(-90)">PEP left for the pathway</text>
-     <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #4a3c2c" transform="translate(37.882728 121.12507) rotate(-90)">(per glucose)</text>
-    </g>
-   </g>
-   <g id="patch_5">
-    <path d="M 65.9664 170.145258 
-L 65.9664 9.369258 
-" style="fill: none; stroke: #dfd2be; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_6">
-    <path d="M 65.9664 170.145258 
-L 228.469352 170.145258 
-" style="fill: none; stroke: #dfd2be; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="text_10">
-    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #4a3c2c" x="97.974557" y="102.619338" transform="rotate(-0 97.974557 102.619338)">1 PEP</text>
-   </g>
-   <g id="text_11">
-    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #4a3c2c" x="196.461194" y="38.308938" transform="rotate(-0 196.461194 38.308938)">2 PEP</text>
-   </g>
-  </g>
-  <g id="axes_2">
-   <g id="patch_7">
-    <path d="M 300.133153 170.145258 
-L 478.8864 170.145258 
-L 478.8864 9.369258 
-L 300.133153 9.369258 
-L 300.133153 170.145258 
-z
-" style="fill: none"/>
-   </g>
-   <g id="patch_8">
-    <path d="M 308.258301 170.145258 
-L 329.609054 170.145258 
-L 329.609054 105.834858 
-L 308.258301 105.834858 
-z
-" clip-path="url(#pf42009dddf)" style="fill: #a4503a; opacity: 0.32; stroke: #a4503a; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_9">
-    <path d="M 367.565947 170.145258 
-L 388.9167 170.145258 
-L 388.9167 137.990058 
-L 367.565947 137.990058 
-z
-" clip-path="url(#pf42009dddf)" style="fill: #a4503a; opacity: 0.32; stroke: #a4503a; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_10">
-    <path d="M 426.873594 170.145258 
-L 448.224347 170.145258 
-L 448.224347 148.708458 
-L 426.873594 148.708458 
-z
-" clip-path="url(#pf42009dddf)" style="fill: #a4503a; opacity: 0.32; stroke: #a4503a; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_11">
-    <path d="M 330.795207 170.145258 
-L 352.145959 170.145258 
-L 352.145959 41.524458 
-L 330.795207 41.524458 
-z
-" clip-path="url(#pf42009dddf)" style="fill: #1f6f62; opacity: 0.32; stroke: #1f6f62; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_12">
-    <path d="M 390.102853 170.145258 
-L 411.453606 170.145258 
-L 411.453606 105.834858 
-L 390.102853 105.834858 
-z
-" clip-path="url(#pf42009dddf)" style="fill: #1f6f62; opacity: 0.32; stroke: #1f6f62; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_13">
-    <path d="M 449.4105 170.145258 
-L 470.761252 170.145258 
-L 470.761252 127.271658 
-L 449.4105 127.271658 
-z
-" clip-path="url(#pf42009dddf)" style="fill: #1f6f62; opacity: 0.32; stroke: #1f6f62; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="matplotlib.axis_3">
-    <g id="xtick_3">
-     <g id="line2d_15">
-      <g>
-       <use xlink:href="#mac36b08d34" x="330.20213" y="170.145258" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_12">
-      <text style="font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="330.20213" y="183.527945" transform="rotate(-0 330.20213 183.527945)">1 PEP</text>
-     </g>
-    </g>
-    <g id="xtick_4">
-     <g id="line2d_16">
-      <g>
-       <use xlink:href="#mac36b08d34" x="389.509777" y="170.145258" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_13">
-      <text style="font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="389.509777" y="183.527945" transform="rotate(-0 389.509777 183.527945)">2 PEP</text>
-     </g>
-    </g>
-    <g id="xtick_5">
-     <g id="line2d_17">
-      <g>
-       <use xlink:href="#mac36b08d34" x="448.817423" y="170.145258" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_14">
-      <text style="font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="448.817423" y="183.527945" transform="rotate(-0 448.817423 183.527945)">3 PEP</text>
-     </g>
-    </g>
-    <g id="text_15">
-     <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #4a3c2c" x="389.509777" y="196.493398" transform="rotate(-0 389.509777 196.493398)">PEP consumed per molecule of product</text>
-    </g>
-   </g>
-   <g id="matplotlib.axis_4">
-    <g id="ytick_7">
-     <g id="line2d_18">
-      <path d="M 300.133153 170.145258 
-L 478.8864 170.145258 
-" clip-path="url(#pf42009dddf)" style="fill: none; stroke: #e6dccb; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_19">
-      <g>
-       <use xlink:href="#m29dc5d7219" x="300.133153" y="170.145258" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_16">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #8a7458" x="293.133153" y="173.754516" transform="rotate(-0 293.133153 173.754516)">0.0</text>
-     </g>
-    </g>
-    <g id="ytick_8">
-     <g id="line2d_20">
-      <path d="M 300.133153 137.990058 
-L 478.8864 137.990058 
-" clip-path="url(#pf42009dddf)" style="fill: none; stroke: #e6dccb; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_21">
-      <g>
-       <use xlink:href="#m29dc5d7219" x="300.133153" y="137.990058" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_17">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #8a7458" x="293.133153" y="141.599316" transform="rotate(-0 293.133153 141.599316)">0.5</text>
-     </g>
-    </g>
-    <g id="ytick_9">
-     <g id="line2d_22">
-      <path d="M 300.133153 105.834858 
-L 478.8864 105.834858 
-" clip-path="url(#pf42009dddf)" style="fill: none; stroke: #e6dccb; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_23">
-      <g>
-       <use xlink:href="#m29dc5d7219" x="300.133153" y="105.834858" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_18">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #8a7458" x="293.133153" y="109.444116" transform="rotate(-0 293.133153 109.444116)">1.0</text>
-     </g>
-    </g>
-    <g id="ytick_10">
-     <g id="line2d_24">
-      <path d="M 300.133153 73.679658 
-L 478.8864 73.679658 
-" clip-path="url(#pf42009dddf)" style="fill: none; stroke: #e6dccb; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_25">
-      <g>
-       <use xlink:href="#m29dc5d7219" x="300.133153" y="73.679658" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_19">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #8a7458" x="293.133153" y="77.288916" transform="rotate(-0 293.133153 77.288916)">1.5</text>
-     </g>
-    </g>
-    <g id="ytick_11">
-     <g id="line2d_26">
-      <path d="M 300.133153 41.524458 
-L 478.8864 41.524458 
-" clip-path="url(#pf42009dddf)" style="fill: none; stroke: #e6dccb; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_27">
-      <g>
-       <use xlink:href="#m29dc5d7219" x="300.133153" y="41.524458" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_20">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #8a7458" x="293.133153" y="45.133716" transform="rotate(-0 293.133153 45.133716)">2.0</text>
-     </g>
-    </g>
-    <g id="ytick_12">
-     <g id="line2d_28">
-      <path d="M 300.133153 9.369258 
-L 478.8864 9.369258 
-" clip-path="url(#pf42009dddf)" style="fill: none; stroke: #e6dccb; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_29">
-      <g>
-       <use xlink:href="#m29dc5d7219" x="300.133153" y="9.369258" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_21">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #8a7458" x="293.133153" y="12.978516" transform="rotate(-0 293.133153 12.978516)">2.5</text>
-     </g>
-    </g>
-    <g id="text_22">
-     <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #4a3c2c" x="272.049481" y="89.757258" transform="rotate(-90 272.049481 89.757258)">max product per glucose  (mol/mol)</text>
-    </g>
-   </g>
-   <g id="patch_14">
-    <path d="M 300.133153 170.145258 
-L 300.133153 9.369258 
-" style="fill: none; stroke: #dfd2be; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_15">
-    <path d="M 300.133153 170.145258 
-L 478.8864 170.145258 
-" style="fill: none; stroke: #dfd2be; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="text_23">
-    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #4a3c2c" x="330.20213" y="37.02273" transform="rotate(-0 330.20213 37.02273)">×2</text>
-   </g>
-   <g id="text_24">
-    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #4a3c2c" x="389.509777" y="101.33313" transform="rotate(-0 389.509777 101.33313)">×2</text>
-   </g>
-   <g id="text_25">
-    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #4a3c2c" x="448.817423" y="122.76993" transform="rotate(-0 448.817423 122.76993)">×2</text>
-   </g>
-   <g id="text_26">
-    <text style="font-size: 8.3px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #a4503a" x="303.513689" y="20.302026" transform="rotate(-0 303.513689 20.302026)">■ with PTS</text>
-   </g>
-   <g id="text_27">
-    <text style="font-size: 8.3px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #1f6f62" x="374.682865" y="20.302026" transform="rotate(-0 374.682865 20.302026)">■ PTS replaced</text>
-   </g>
-  </g>
-  <g id="text_28">
-   <text style="font-size: 8.3px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #8a7458" x="5.76" y="220.257258" transform="rotate(-0 5.76 220.257258)">Glycolysis yields 2 PEP per glucose; PTS uptake spends one of them on transport. For any product drawing on PEP the ceiling halves, which is why replacing the PTS is a yield intervention and not a transport detail.</text>
-  </g>
- </g>
- <defs>
-  <clipPath id="p2c2b16ac7a">
-   <rect x="65.9664" y="9.369258" width="162.502952" height="160.776"/>
-  </clipPath>
-  <clipPath id="pf42009dddf">
-   <rect x="300.133153" y="9.369258" width="178.753247" height="160.776"/>
-  </clipPath>
- </defs>
-</svg>
-</div><div class="fig-dark"><svg role="img" aria-label="Glycolysis yields two PEP per glucose and PTS uptake spends one of them. For any product drawing on PEP the stoichiometric ceiling halves, so replacing the PTS with a permease and a kinase is a yield intervention with an ATP price rather than a transport detail." xmlns:xlink="http://www.w3.org/1999/xlink" width="899.05975pt" height="227.743398pt" viewBox="0 0 899.05975 227.743398" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <metadata>
-  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-   <cc:Work>
-    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-02T23:57:46.229876</dc:date>
-    <dc:format>image/svg+xml</dc:format>
-    <dc:creator>
-     <cc:Agent>
-      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
-     </cc:Agent>
-    </dc:creator>
-   </cc:Work>
-  </rdf:RDF>
- </metadata>
- <defs>
-  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
- </defs>
- <g id="figure_1">
-  <g id="patch_1">
-   <path d="M 0 227.743398 
-L 899.05975 227.743398 
-L 899.05975 0 
-L 0 0 
-L 0 227.743398 
-z
-" style="fill: none"/>
-  </g>
-  <g id="axes_1">
-   <g id="patch_2">
-    <path d="M 65.9664 170.145258 
-L 228.469352 170.145258 
-L 228.469352 9.369258 
-L 65.9664 9.369258 
-L 65.9664 170.145258 
-z
-" style="fill: none"/>
-   </g>
-   <g id="patch_3">
-    <path d="M 73.352898 170.145258 
-L 122.596216 170.145258 
-L 122.596216 105.834858 
-L 73.352898 105.834858 
-z
-" clip-path="url(#p0d06f9bf4e)" style="fill: #d98c72; opacity: 0.32; stroke: #d98c72; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_4">
-    <path d="M 171.839535 170.145258 
-L 221.082854 170.145258 
-L 221.082854 41.524458 
-L 171.839535 41.524458 
-z
-" clip-path="url(#p0d06f9bf4e)" style="fill: #6dbdac; opacity: 0.32; stroke: #6dbdac; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="matplotlib.axis_1">
-    <g id="xtick_1">
-     <g id="line2d_1">
-      <defs>
-       <path id="m5d590526a0" d="M 0 0 
-L 0 3.5 
-" style="stroke: #9a8872; stroke-width: 0.9"/>
-      </defs>
-      <g>
-       <use xlink:href="#m5d590526a0" x="97.974557" y="170.145258" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_1">
-      <text style="font-size: 7.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #9a8872" transform="translate(90.765042 183.072039)">PTS</text>
-      <text style="font-size: 7.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #9a8872" transform="translate(65.345573 191.806333)">(PEP-dependent)</text>
-     </g>
-    </g>
-    <g id="xtick_2">
-     <g id="line2d_2">
-      <g>
-       <use xlink:href="#m5d590526a0" x="196.461194" y="170.145258" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_2">
-      <text style="font-size: 7.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #9a8872" transform="translate(158.648866 183.072039)">permease + kinase</text>
-      <text style="font-size: 7.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #9a8872" transform="translate(163.90046 191.806333)">(ATP-dependent)</text>
-     </g>
-    </g>
-   </g>
-   <g id="matplotlib.axis_2">
-    <g id="ytick_1">
-     <g id="line2d_3">
-      <path d="M 65.9664 170.145258 
-L 228.469352 170.145258 
-" clip-path="url(#p0d06f9bf4e)" style="fill: none; stroke: #2e251c; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_4">
-      <defs>
-       <path id="m3c873e64b4" d="M 0 0 
-L -3.5 0 
-" style="stroke: #9a8872; stroke-width: 0.9"/>
-      </defs>
-      <g>
-       <use xlink:href="#m3c873e64b4" x="65.9664" y="170.145258" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_3">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #9a8872" x="58.9664" y="173.754516" transform="rotate(-0 58.9664 173.754516)">0.0</text>
-     </g>
-    </g>
-    <g id="ytick_2">
-     <g id="line2d_5">
-      <path d="M 65.9664 137.990058 
-L 228.469352 137.990058 
-" clip-path="url(#p0d06f9bf4e)" style="fill: none; stroke: #2e251c; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_6">
-      <g>
-       <use xlink:href="#m3c873e64b4" x="65.9664" y="137.990058" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_4">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #9a8872" x="58.9664" y="141.599316" transform="rotate(-0 58.9664 141.599316)">0.5</text>
-     </g>
-    </g>
-    <g id="ytick_3">
-     <g id="line2d_7">
-      <path d="M 65.9664 105.834858 
-L 228.469352 105.834858 
-" clip-path="url(#p0d06f9bf4e)" style="fill: none; stroke: #2e251c; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_8">
-      <g>
-       <use xlink:href="#m3c873e64b4" x="65.9664" y="105.834858" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_5">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #9a8872" x="58.9664" y="109.444116" transform="rotate(-0 58.9664 109.444116)">1.0</text>
-     </g>
-    </g>
-    <g id="ytick_4">
-     <g id="line2d_9">
-      <path d="M 65.9664 73.679658 
-L 228.469352 73.679658 
-" clip-path="url(#p0d06f9bf4e)" style="fill: none; stroke: #2e251c; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_10">
-      <g>
-       <use xlink:href="#m3c873e64b4" x="65.9664" y="73.679658" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_6">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #9a8872" x="58.9664" y="77.288916" transform="rotate(-0 58.9664 77.288916)">1.5</text>
-     </g>
-    </g>
-    <g id="ytick_5">
-     <g id="line2d_11">
-      <path d="M 65.9664 41.524458 
-L 228.469352 41.524458 
-" clip-path="url(#p0d06f9bf4e)" style="fill: none; stroke: #2e251c; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_12">
-      <g>
-       <use xlink:href="#m3c873e64b4" x="65.9664" y="41.524458" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_7">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #9a8872" x="58.9664" y="45.133716" transform="rotate(-0 58.9664 45.133716)">2.0</text>
-     </g>
-    </g>
-    <g id="ytick_6">
-     <g id="line2d_13">
-      <path d="M 65.9664 9.369258 
-L 228.469352 9.369258 
-" clip-path="url(#p0d06f9bf4e)" style="fill: none; stroke: #2e251c; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_14">
-      <g>
-       <use xlink:href="#m3c873e64b4" x="65.9664" y="9.369258" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_8">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #9a8872" x="58.9664" y="12.978516" transform="rotate(-0 58.9664 12.978516)">2.5</text>
-     </g>
-    </g>
-    <g id="text_9">
-     <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #cbbca6" transform="translate(27.244806 146.950969) rotate(-90)">PEP left for the pathway</text>
-     <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #cbbca6" transform="translate(37.882728 121.12507) rotate(-90)">(per glucose)</text>
-    </g>
-   </g>
-   <g id="patch_5">
-    <path d="M 65.9664 170.145258 
-L 65.9664 9.369258 
-" style="fill: none; stroke: #3a3026; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_6">
-    <path d="M 65.9664 170.145258 
-L 228.469352 170.145258 
-" style="fill: none; stroke: #3a3026; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="text_10">
-    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #cbbca6" x="97.974557" y="102.619338" transform="rotate(-0 97.974557 102.619338)">1 PEP</text>
-   </g>
-   <g id="text_11">
-    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #cbbca6" x="196.461194" y="38.308938" transform="rotate(-0 196.461194 38.308938)">2 PEP</text>
-   </g>
-  </g>
-  <g id="axes_2">
-   <g id="patch_7">
-    <path d="M 300.133153 170.145258 
-L 478.8864 170.145258 
-L 478.8864 9.369258 
-L 300.133153 9.369258 
-L 300.133153 170.145258 
-z
-" style="fill: none"/>
-   </g>
-   <g id="patch_8">
-    <path d="M 308.258301 170.145258 
-L 329.609054 170.145258 
-L 329.609054 105.834858 
-L 308.258301 105.834858 
-z
-" clip-path="url(#pa8482c0696)" style="fill: #d98c72; opacity: 0.32; stroke: #d98c72; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_9">
-    <path d="M 367.565947 170.145258 
-L 388.9167 170.145258 
-L 388.9167 137.990058 
-L 367.565947 137.990058 
-z
-" clip-path="url(#pa8482c0696)" style="fill: #d98c72; opacity: 0.32; stroke: #d98c72; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_10">
-    <path d="M 426.873594 170.145258 
-L 448.224347 170.145258 
-L 448.224347 148.708458 
-L 426.873594 148.708458 
-z
-" clip-path="url(#pa8482c0696)" style="fill: #d98c72; opacity: 0.32; stroke: #d98c72; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_11">
-    <path d="M 330.795207 170.145258 
-L 352.145959 170.145258 
-L 352.145959 41.524458 
-L 330.795207 41.524458 
-z
-" clip-path="url(#pa8482c0696)" style="fill: #6dbdac; opacity: 0.32; stroke: #6dbdac; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_12">
-    <path d="M 390.102853 170.145258 
-L 411.453606 170.145258 
-L 411.453606 105.834858 
-L 390.102853 105.834858 
-z
-" clip-path="url(#pa8482c0696)" style="fill: #6dbdac; opacity: 0.32; stroke: #6dbdac; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_13">
-    <path d="M 449.4105 170.145258 
-L 470.761252 170.145258 
-L 470.761252 127.271658 
-L 449.4105 127.271658 
-z
-" clip-path="url(#pa8482c0696)" style="fill: #6dbdac; opacity: 0.32; stroke: #6dbdac; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="matplotlib.axis_3">
-    <g id="xtick_3">
-     <g id="line2d_15">
-      <g>
-       <use xlink:href="#m5d590526a0" x="330.20213" y="170.145258" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_12">
-      <text style="font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="330.20213" y="183.527945" transform="rotate(-0 330.20213 183.527945)">1 PEP</text>
-     </g>
-    </g>
-    <g id="xtick_4">
-     <g id="line2d_16">
-      <g>
-       <use xlink:href="#m5d590526a0" x="389.509777" y="170.145258" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_13">
-      <text style="font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="389.509777" y="183.527945" transform="rotate(-0 389.509777 183.527945)">2 PEP</text>
-     </g>
-    </g>
-    <g id="xtick_5">
-     <g id="line2d_17">
-      <g>
-       <use xlink:href="#m5d590526a0" x="448.817423" y="170.145258" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_14">
-      <text style="font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="448.817423" y="183.527945" transform="rotate(-0 448.817423 183.527945)">3 PEP</text>
-     </g>
-    </g>
-    <g id="text_15">
-     <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #cbbca6" x="389.509777" y="196.493398" transform="rotate(-0 389.509777 196.493398)">PEP consumed per molecule of product</text>
-    </g>
-   </g>
-   <g id="matplotlib.axis_4">
-    <g id="ytick_7">
-     <g id="line2d_18">
-      <path d="M 300.133153 170.145258 
-L 478.8864 170.145258 
-" clip-path="url(#pa8482c0696)" style="fill: none; stroke: #2e251c; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_19">
-      <g>
-       <use xlink:href="#m3c873e64b4" x="300.133153" y="170.145258" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_16">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #9a8872" x="293.133153" y="173.754516" transform="rotate(-0 293.133153 173.754516)">0.0</text>
-     </g>
-    </g>
-    <g id="ytick_8">
-     <g id="line2d_20">
-      <path d="M 300.133153 137.990058 
-L 478.8864 137.990058 
-" clip-path="url(#pa8482c0696)" style="fill: none; stroke: #2e251c; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_21">
-      <g>
-       <use xlink:href="#m3c873e64b4" x="300.133153" y="137.990058" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_17">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #9a8872" x="293.133153" y="141.599316" transform="rotate(-0 293.133153 141.599316)">0.5</text>
-     </g>
-    </g>
-    <g id="ytick_9">
-     <g id="line2d_22">
-      <path d="M 300.133153 105.834858 
-L 478.8864 105.834858 
-" clip-path="url(#pa8482c0696)" style="fill: none; stroke: #2e251c; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_23">
-      <g>
-       <use xlink:href="#m3c873e64b4" x="300.133153" y="105.834858" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_18">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #9a8872" x="293.133153" y="109.444116" transform="rotate(-0 293.133153 109.444116)">1.0</text>
-     </g>
-    </g>
-    <g id="ytick_10">
-     <g id="line2d_24">
-      <path d="M 300.133153 73.679658 
-L 478.8864 73.679658 
-" clip-path="url(#pa8482c0696)" style="fill: none; stroke: #2e251c; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_25">
-      <g>
-       <use xlink:href="#m3c873e64b4" x="300.133153" y="73.679658" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_19">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #9a8872" x="293.133153" y="77.288916" transform="rotate(-0 293.133153 77.288916)">1.5</text>
-     </g>
-    </g>
-    <g id="ytick_11">
-     <g id="line2d_26">
-      <path d="M 300.133153 41.524458 
-L 478.8864 41.524458 
-" clip-path="url(#pa8482c0696)" style="fill: none; stroke: #2e251c; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_27">
-      <g>
-       <use xlink:href="#m3c873e64b4" x="300.133153" y="41.524458" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_20">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #9a8872" x="293.133153" y="45.133716" transform="rotate(-0 293.133153 45.133716)">2.0</text>
-     </g>
-    </g>
-    <g id="ytick_12">
-     <g id="line2d_28">
-      <path d="M 300.133153 9.369258 
-L 478.8864 9.369258 
-" clip-path="url(#pa8482c0696)" style="fill: none; stroke: #2e251c; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_29">
-      <g>
-       <use xlink:href="#m3c873e64b4" x="300.133153" y="9.369258" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_21">
-      <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #9a8872" x="293.133153" y="12.978516" transform="rotate(-0 293.133153 12.978516)">2.5</text>
-     </g>
-    </g>
-    <g id="text_22">
-     <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #cbbca6" x="272.049481" y="89.757258" transform="rotate(-90 272.049481 89.757258)">max product per glucose  (mol/mol)</text>
-    </g>
-   </g>
-   <g id="patch_14">
-    <path d="M 300.133153 170.145258 
-L 300.133153 9.369258 
-" style="fill: none; stroke: #3a3026; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_15">
-    <path d="M 300.133153 170.145258 
-L 478.8864 170.145258 
-" style="fill: none; stroke: #3a3026; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="text_23">
-    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #cbbca6" x="330.20213" y="37.02273" transform="rotate(-0 330.20213 37.02273)">×2</text>
-   </g>
-   <g id="text_24">
-    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #cbbca6" x="389.509777" y="101.33313" transform="rotate(-0 389.509777 101.33313)">×2</text>
-   </g>
-   <g id="text_25">
-    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #cbbca6" x="448.817423" y="122.76993" transform="rotate(-0 448.817423 122.76993)">×2</text>
-   </g>
-   <g id="text_26">
-    <text style="font-size: 8.3px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #d98c72" x="303.513689" y="20.302026" transform="rotate(-0 303.513689 20.302026)">■ with PTS</text>
-   </g>
-   <g id="text_27">
-    <text style="font-size: 8.3px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #6dbdac" x="374.682865" y="20.302026" transform="rotate(-0 374.682865 20.302026)">■ PTS replaced</text>
-   </g>
-  </g>
-  <g id="text_28">
-   <text style="font-size: 8.3px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #9a8872" x="5.76" y="220.257258" transform="rotate(-0 5.76 220.257258)">Glycolysis yields 2 PEP per glucose; PTS uptake spends one of them on transport. For any product drawing on PEP the ceiling halves, which is why replacing the PTS is a yield intervention and not a transport detail.</text>
-  </g>
- </g>
- <defs>
-  <clipPath id="p0d06f9bf4e">
-   <rect x="65.9664" y="9.369258" width="162.502952" height="160.776"/>
-  </clipPath>
-  <clipPath id="pa8482c0696">
-   <rect x="300.133153" y="9.369258" width="178.753247" height="160.776"/>
-  </clipPath>
- </defs>
-</svg>
-</div><figcaption>Glycolysis yields two PEP per glucose and PTS uptake spends one of them. For any product drawing on PEP the stoichiometric ceiling halves, so replacing the PTS with a permease and a kinase is a yield intervention with an ATP price rather than a transport detail.</figcaption></figure>
-<p>Write the chain out: PEP phosphorylates EI, which phosphorylates HPr, which phosphorylates EIIA, then EIIB, which phosphorylates the glucose as EIIC translocates it. Net: one PEP consumed per glucose imported, arriving as glucose-6-phosphate. Glycolysis makes 2 PEP per glucose, so after PTS uptake only 1 remains — halving the ceiling for any PEP-derived product, as the week 14 phenylalanine calculation showed. Replacing the PTS with a galactose permease plus glucokinase restores both PEP at the cost of one ATP, which must come from somewhere; in practice that means the replacement pays off in aerobic strains with ATP to spare and not in anaerobic ones. The PTS also has a second role: its phosphorylation state is the sensor for catabolite repression.</p>
+<svg viewBox="0 0 820 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The phosphotransferase system drawn as a phosphoryl relay from phosphoenolpyruvate through enzyme I, HPr, enzyme IIA and enzyme IIB to glucose, which enzyme IIC translocates across the membrane to arrive as glucose-6-phosphate, with phosphoenolpyruvate leaving the relay as pyruvate; beside it a ledger showing that glycolysis makes two phosphoenolpyruvate per glucose and that uptake spends one of them, leaving one.">
+<title>Figure 15.4 — Schematic: the PTS phosphoryl relay and the phosphoenolpyruvate ledger it imposes</title>
+<defs><marker id="a154" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#555"/></marker></defs>
+<g font-family="sans-serif" font-size="13" fill="#333">
+<rect x="20" y="92" width="520" height="40" fill="#ececec" stroke="#999"/>
+<text x="28" y="82" font-size="12" fill="#555">outside</text>
+<text x="28" y="152" font-size="12" fill="#555">cytoplasm</text>
+<text x="28" y="116" font-size="12" fill="#555">membrane</text>
+<rect x="250" y="76" width="140" height="72" rx="8" fill="#fff" stroke="#555" stroke-width="1.5"/>
+<text x="320" y="118" text-anchor="middle" font-weight="bold">EIIC</text>
+<text x="320" y="38" text-anchor="middle">glucose</text>
+<g fill="none" stroke="#555" stroke-width="1.5" marker-end="url(#a154)">
+<path d="M320 46 V74"/><path d="M320 150 V178"/>
+</g>
+<text x="320" y="198" text-anchor="middle">glucose-6-phosphate</text>
+<g font-weight="bold">
+<rect x="20" y="270" width="70" height="36" rx="6" fill="#fff" stroke="#555"/><text x="55" y="293" text-anchor="middle">PEP</text>
+<rect x="126" y="270" width="70" height="36" rx="6" fill="#fff" stroke="#555"/><text x="161" y="293" text-anchor="middle">EI</text>
+<rect x="232" y="270" width="70" height="36" rx="6" fill="#fff" stroke="#555"/><text x="267" y="293" text-anchor="middle">HPr</text>
+<rect x="338" y="270" width="70" height="36" rx="6" fill="#fff" stroke="#555"/><text x="373" y="293" text-anchor="middle">EIIA</text>
+<rect x="444" y="270" width="70" height="36" rx="6" fill="#fff" stroke="#555"/><text x="479" y="293" text-anchor="middle">EIIB</text>
+</g>
+<g fill="none" stroke="#555" stroke-width="1.5" marker-end="url(#a154)">
+<path d="M90 288 H124"/><path d="M196 288 H230"/><path d="M302 288 H336"/><path d="M408 288 H442"/>
+<path d="M55 308 V340"/>
+<path d="M479 268 V112 H392"/>
+</g>
+<g font-size="12" fill="#555" text-anchor="middle">
+<text x="107" y="280">~P</text><text x="213" y="280">~P</text><text x="319" y="280">~P</text><text x="425" y="280">~P</text>
+<text x="472" y="190" text-anchor="end">~P to glucose</text>
+</g>
+<text x="55" y="360" text-anchor="middle">pyruvate</text>
+<text x="20" y="404" font-size="12">One phosphoryl group travels the whole relay; the phosphate on glucose-6-phosphate came from PEP.</text>
+<rect x="556" y="60" width="245" height="190" fill="none" stroke="#999"/>
+<text x="568" y="84" font-weight="bold">PEP ledger, per glucose</text>
+<text x="568" y="114">glycolysis makes</text><text x="784" y="114" text-anchor="end">+2</text>
+<text x="568" y="138">PTS uptake spends</text><text x="784" y="138" text-anchor="end">−1</text>
+<path d="M568 150 H784" stroke="#999" fill="none"/>
+<text x="568" y="172" font-weight="bold">available to a product</text><text x="784" y="172" text-anchor="end" font-weight="bold">1</text>
+<text x="568" y="204" font-size="12" fill="#555">permease + kinase instead:</text>
+<text x="568" y="224" font-size="12" fill="#555">2 available, 1 ATP + 1 H⁺ spent</text>
+<rect x="20" y="420" width="781" height="42" fill="none" stroke="#999" stroke-dasharray="4 3"/>
+<text x="32" y="438" font-size="12">Class: schematic — no data. Box sizes, relay spacing and arrow lengths carry no rate, pool size or affinity;</text>
+<text x="32" y="454" font-size="12">only the wiring and the stoichiometric counts in the ledger are claimed.</text>
+</g></svg>
+<p><strong>[Figure 15.4 — The PTS costs one PEP per glucose, which is a yield decision — placeholder]</strong><br />
+<em>Caption:</em> Glycolysis yields two PEP per glucose and PTS uptake spends one of them. For any product drawing on PEP the stoichiometric ceiling halves, so replacing the PTS with a permease and a kinase is a yield intervention with an ATP price rather than a transport detail.</p>
+<p><strong>Class: schematic — no data.</strong> Box sizes, relay spacing and arrow lengths carry no rate, pool size or affinity; only the wiring and the stoichiometric counts in the ledger are claimed.</p>
+<p>Write the chain out: PEP phosphorylates EI, which phosphorylates HPr, which phosphorylates EIIA, then EIIB, which phosphorylates the glucose as EIIC translocates it. Net: one PEP consumed per glucose imported, arriving as glucose-6-phosphate. Glycolysis makes 2 PEP per glucose, so after PTS uptake only 1 remains — halving the ceiling for any PEP-derived product, as the week 14 phenylalanine calculation showed. Replacing the PTS with a galactose permease plus glucokinase restores both PEP at the cost of one ATP for the kinase plus the proton and, if both PEP go to product, the pyruvate-kinase ATP forgone (1.30 ATP per glucose in all; worked anchor), which must come from somewhere; in practice that means the replacement pays off in aerobic strains with ATP to spare and not in anaerobic ones. The PTS also has a second role: its phosphorylation state is the sensor for catabolite repression.</p>
+<p><strong>Claim.</strong> The PTS is the only transport mode in idea 3 that takes a carbon skeleton out of your product’s supply, so replacing it is a yield intervention; and because the same phosphorylation state is the cell’s sugar sensor, the replacement is also a regulatory intervention whether you wanted one or not.</p>
+<p><strong>Mechanism.</strong> The relay is a chain of histidine phosphorylations of near-equal free energy, which is why it can run in either direction and why its phosphorylation state tracks the flux through it rather than a concentration (doi:10.1128/MMBR.00024-06). That is the design feature behind both of the system’s roles: a sugar-phosphate arrives already activated, and the occupancy of the relay is a readable signal. The relay terminates on the sugar at EIIB while EIIC translocates it, which is why group translocation cannot be separated into “transport” and “phosphorylation” steps — there is no unphosphorylated glucose inside.</p>
+<p><strong>One number.</strong> The intervention has been measured on both sides of the ledger. Yield: in a 3-dehydroshikimate strain relying on the native PTS, 48 h gave 49 g/L of product and a total shikimate-pathway yield of 33% mol/mol, while heterologous expression of the <em>Zymomonas mobilis</em> glucose facilitator with its glucokinase gave 60 g/L and 41% mol/mol (doi:10.1021/bp0340584) — a 24% relative gain, not the factor of two the carbon ledger permits. Rate: deleting the <em>ptsHIcrr</em> operon cut the specific growth rate on glucose from 0.7 to 0.1 h⁻¹ (doi:10.1186/1475-2859-7-1), and a PTS-negative W3110 grew at 0.03 h⁻¹ until <em>galP</em> and <em>glk</em> were expressed to restore it (doi:10.1002/bit.10702). Those two measurements together are the week’s central lesson: the ceiling rose, the strain slowed, and which of those dominates is a process question.</p>
+<p><strong>How it fails.</strong> The replacement does not restore the ceiling because the ceiling was never the only constraint — a permease is slower than the PTS, and the strain pays in productivity for what it gains in yield. More subtly, the ATP arithmetic is usually quoted wrong. The worked anchor does it properly: the replacement is not “one ATP short” in general, it is 1.30 ATP per glucose short <em>when both PEP are actually diverted to product</em>, and if you divert neither, the two routes differ by only 0.30 ATP.</p>
+<p><strong>Links.</strong> Week 14’s phenylalanine anchor is where the halved ceiling was first derived; week 11 chose the carboxylase that competes for the same PEP; week 12 prices the proton the permease imports; week 40 asks whether this is a reason to leave <em>E. coli</em> for a host without a glucose PTS.</p>
 <p><strong>5. Catabolite repression and the mixed-feedstock problem</strong></p>
 <p>When glucose is present, the PTS components are largely dephosphorylated, which lowers cyclic AMP and so lowers activation of promoters for alternative carbon sources, while EIIA inhibits the uptake systems for those sources directly. The result is a hierarchy: glucose first, then a lag, then the second sugar. For a lignocellulosic feedstock containing glucose and xylose this is a direct economic problem, since the diauxic lag wastes fermenter time and the xylose may be left unconsumed. The three standard remedies: delete or modify the PTS so the sensing is broken, express the xylose system constitutively, or split the task between two strains in co-culture — each with its own costs, and the first often reducing growth rate on glucose.</p>
+<p><strong>Claim.</strong> Catabolite repression costs you in two separable currencies — time, through the lag, and yield on total sugar, through unconsumed pentose — and the remedies act on different ones, so the intervention you choose depends on which currency your process is actually paying in.</p>
+<p><strong>Mechanism.</strong> Two mechanisms run in parallel in <em>E. coli</em> and they are often conflated. Inducer exclusion is fast and post-translational: unphosphorylated EIIA, which accumulates when glucose flux is high, binds and inhibits the transporters for secondary sugars directly. Transcriptional control is slower: the phosphorylation state of the relay modulates adenylate cyclase, so cAMP falls and cAMP–CRP-dependent catabolic promoters are activated less. The relative weight of the two is contested, and in the canonical <em>lac</em> case inducer exclusion is argued to be the major player with cAMP–CRP indirect (doi:10.1038/nrmicro1932). Note that this is a mechanism statement about the Enterobacteriaceae, not about bacteria: in <em>Bacillus subtilis</em> the hierarchy is enforced by transcriptional repression through CcpA instead, and a design transferred between the two will address the wrong machinery.</p>
+<p><strong>One number.</strong> Put the lag in process units. Take 40 g/L glucose consumed in 14 h and 20 g/L xylose in 12 h, with a 4 h diauxic lag between them and a product yield of 0.45 g/g [scenario]. Sequential use gives 27 g/L of product in 30 h, a volumetric productivity of <strong>0.90 g/L/h</strong>; removing the lag alone and leaving everything else unchanged gives <strong>1.04 g/L/h</strong>, a 15% gain [derived]. Now the other currency: leaving a quarter of the xylose unconsumed [scenario; an arbitrary choice] drops the yield on total charged sugar from 0.450 to 0.413 g/g, 92% of what the strain could do, and leaving half drops it to 0.375 g/g. Fifteen per cent of productivity and eight per cent of yield are different problems with different remedies (the eight depends on the arbitrary quarter, so the two numbers show that the currencies differ, not which is larger), and the interventions are routinely proposed without saying which one is being bought. The intervention itself is measured: deleting <em>ptsG</em> in ethanologenic <em>E. coli</em> produced simultaneous rather than sequential use of a glucose–xylose mixture, with both strains reaching a similar product yield (doi:10.1007/s002530100628).</p>
+<p><strong>How it fails.</strong> Breaking the sensing does not by itself deliver co-utilisation at a useful rate, because the same lesion that removes the repression removes the fast transporter — which is idea 4’s rate penalty arriving in a new costume. A <em>ptsG</em> deletion that co-utilises may still need laboratory evolution on xylose before the co-utilisation is fast enough to matter. And the co-culture remedy relocates the problem rather than solving it: two substrate-selective strains do consume glucose and xylose in parallel (doi:10.1186/1754-1611-2-3), at the price of a two-organism process whose population ratio is now a control variable.</p>
+<p><strong>Links.</strong> Week 2’s weak-acid chemistry is what makes a hydrolysate inhibitory in the first place; week 18’s growth kinetics is where the diauxic lag is modelled rather than described; week 47 chooses the feedstock; week 50 is where a feed strategy could be used instead of a genetic change; week 52 decides whether 15% of productivity is worth a strain-construction campaign.</p>
 <p><strong>6. Export, efflux and compartments</strong></p>
 <p>Product leaves by passive diffusion if it can, by a native transporter if one happens to exist, or not at all — in which case the product accumulates to toxicity and must be recovered by lysis. Engineering export means either finding an efflux pump that accepts the product, which is a screening problem, or using a host with relevant native transporters. In yeast there is a further option: place the pathway in a compartment, which isolates a toxic intermediate from the cytosol but creates a transport problem for every substrate and cofactor the pathway needs. Note that cofactor pools differ between compartments, so a pathway moved to the peroxisome may lose its NADPH supply unless a shuttle exists — a failure mode that has caught several published designs.</p>
-<h3>Worked anchor</h3>
+<svg viewBox="0 0 820 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A compartment boundary drawn as a box inside a box: the cytosol containing the peroxisome, with four things that must cross the peroxisomal membrane listed as arrows — the enzymes, which cross by a targeting signal; the substrate; the cofactor, which does not cross freely and needs a redox shuttle; and the product, which must leave. The isolated toxic intermediate stays inside.">
+<title>Figure 15.6 — Schematic: what must cross a compartment boundary before compartmentalisation can work</title>
+<defs><marker id="a156" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#555"/></marker></defs>
+<g font-family="sans-serif" font-size="13" fill="#333">
+<rect x="20" y="30" width="520" height="270" fill="none" stroke="#999"/>
+<text x="32" y="52" font-weight="bold">CYTOSOL</text>
+<rect x="320" y="76" width="200" height="164" rx="8" fill="#ececec" stroke="#555" stroke-width="1.5"/>
+<text x="332" y="98" font-weight="bold">PEROXISOME</text>
+<text x="332" y="130">heterologous pathway</text>
+<text x="332" y="154" font-style="italic">toxic intermediate stays here</text>
+<text x="332" y="188">NADPH pool: separate</text>
+<text x="332" y="212">no free passage for cofactors</text>
+<g fill="none" stroke="#555" stroke-width="1.5" marker-end="url(#a156)">
+<path d="M40 112 H318"/><path d="M40 156 H318"/><path d="M40 200 H318"/><path d="M500 242 V272 H40"/>
+</g>
+<text x="40" y="104">enzymes — PTS1 targeting signal</text>
+<text x="40" y="148">substrate — must be imported</text>
+<text x="40" y="192">NADPH — shuttle required, not diffusion</text>
+<text x="40" y="292">product — must be exported, or the cell is lysed</text>
+<rect x="556" y="30" width="245" height="200" fill="none" stroke="#999"/>
+<text x="568" y="52" font-weight="bold">Four questions before you move</text>
+<text x="568" y="70" font-weight="bold">a pathway into a compartment</text>
+<text x="568" y="100">1. Do the enzymes arrive, folded?</text>
+<text x="568" y="128">2. Does the substrate get in?</text>
+<text x="568" y="156">3. Is the cofactor there, or</text>
+<text x="568" y="174">   shuttled in?</text>
+<text x="568" y="202">4. Does the product get out?</text>
+<text x="568" y="222" font-size="12" fill="#555">A no at any one of them is fatal.</text>
+<rect x="20" y="322" width="781" height="42" fill="none" stroke="#999" stroke-dasharray="4 3"/>
+<text x="32" y="340" font-size="12">Class: schematic — no data. Box sizes and arrow lengths carry no pool size, permeability or flux; only the</text>
+<text x="32" y="356" font-size="12">boundary and the list of things that must cross it are claimed.</text>
+</g></svg>
+<p><strong>Figure 15.6 — What must cross a compartment boundary before compartmentalisation can work</strong><br />
+<em>Caption:</em> Isolation is one of four requirements, and it is the only one compartmentalisation gives you for free. The other three are transport problems you have just created for yourself.</p>
+<p><strong>Class: schematic — no data.</strong> Box sizes and arrow lengths carry no pool size, permeability or flux; only the boundary and the list of things that must cross it are claimed.</p>
+<p><strong>Claim.</strong> Export is not a finishing step but a capacity, and its absence sets a titre ceiling that no pathway improvement can lift. Compartmentalisation buys isolation by paying in four transport requirements, so it converts one problem into four — three of which are invisible until the construct fails.</p>
+<p><strong>Mechanism.</strong> Export runs by the same five modes as uptake, read backwards, and for a charged product that means a carrier is mandatory. The clean case is the basic amino acid exporter LysE of <em>Corynebacterium glutamicum</em>, which catalyses efflux of lysine and arginine on the proton-motive force and was the first demonstration that a cell can carry a dedicated export carrier for a building block (doi:10.1046/j.1365-2958.1996.01527.x); the same organism’s threonine and isoleucine exporters followed (doi:10.1128/JB.183.18.5317-5324.2001, doi:10.1128/jb.184.14.3947-3956.2002). For a neutral lipophile the carrier is usually a proton-driven efflux pump, and finding one is a screening problem rather than a design problem: a library of 43 largely uncharacterised pumps from sequenced genomes, expressed in <em>E. coli</em> and tested against seven candidate biofuels, improved survival for five of the seven, while for n-butanol and isopentanol <strong>none</strong> of the 43 helped (doi:10.1038/msb.2011.21). Compartmentalisation is a different mechanism entirely — proteins cross the peroxisomal membrane by a targeting signal, and the permeability of that membrane to small metabolites is itself poorly characterised and had to be measured before the organelle could be used (doi:10.1038/ncomms11152).</p>
+<p><strong>One number.</strong> The export ceiling has been measured directly, and this is the number to carry out of the week. In a <em>C. glutamicum</em> isoleucine process the intracellular concentration exceeded the extracellular one at every process time, reaching 110 mM inside against 60 mM accumulated outside (doi:10.1128/aem.62.12.4345-4351.1996). The broth said 60 mM; the cell was holding nearly twice that. Set beside idea 1’s partitioning argument, the two together say that a measured titre can understate cellular exposure through two independent mechanisms — partitioning into the membrane and retention in the cytoplasm — and that neither is visible in the fermentation report. Note what makes this measurement decisive rather than suggestive: it is an intracellular measurement, and without one you cannot distinguish an export limit from a pathway limit at all.</p>
+<p><strong>How it fails.</strong> The efflux-pump answer fails for exactly the products where it is most wanted: small, water-miscible alcohols partition back in as fast as they are pumped out, which is the likely reason (a causal hypothesis; the pump screen did not measure re-entry) the pump library helped with the larger, more hydrophobic fuels and not with n-butanol. The compartmentalisation answer fails at the cofactor, and the remedy is itself informative — peroxisomal production routes have used an overexpressed shuttle to supply NADPH, typically the isocitrate dehydrogenase pair Idp2 and Idp3 or a malate shuttle, rather than relying on diffusion (doi:10.1073/pnas.2220816120). In a <em>Komagataella phaffii</em> test of the same question, overexpressing that redox shuttle raised peroxisomal product yields across substrates while targeting an NADH kinase into the organelle did not (doi:10.3390/microorganisms13010046) — so “supply the cofactor” is not one intervention but several, most of which do not work.</p>
+<p><strong>Links.</strong> Week 1’s compartment-as-unit-operation framing is what this idea complicates; week 10 supplies the cytosolic NADPH that a compartment cannot see; week 27 is where you would actually measure the intracellular concentration this idea turns on; week 41 is where the yeast compartments are chosen; week 51 decides whether lysis is acceptable.</p>
+<h3 id="worked-anchor">Worked anchor</h3>
 <p>Does replacing the PTS pay? Compute the ceiling for a PEP-derived product both ways.</p>
+<p><strong>Header.</strong> <em>Boundary:</em> one cell, glucose crossing the membrane in and product plus CO₂ out; the ATP ledger drawn around glycolysis and the transport step only. <em>Time window:</em> none — these are stoichiometric ceilings, not rates, so every result is a ratio and carries no time. <em>Conserved quantities:</em> carbon, the phosphoryl group of PEP, and ATP as a balanced currency. <em>Rate basis:</em> none; all quantities are per mole of glucose consumed. <em>Outputs:</em> the PEP available to a product and the net ATP per glucose, for each transport route and each level of PEP diversion.</p>
+<p><strong>Tagged givens.</strong> Glycolysis yields 2 PEP per glucose [stoichiometry]. One PEP consumed per glucose imported by the PTS [stoichiometry, given that mechanism]. Glucokinase spends 1 ATP [stoichiometry]. GalP imports glucose with 1 H⁺ [stoichiometry, given that mechanism]. H⁺/ATP at the <em>E. coli</em> synthase = 10/3, so one imported proton is worth 0.30 ATP (structural c₁₀-ring value, doi:10.1073/pnas.081424898; thermodynamic value 4.0 ± 0.3, doi:10.1073/pnas.0708356105). Phosphoglycerate kinase yields 2 ATP per glucose and phosphofructokinase spends 1 [stoichiometry].</p>
 <p>With PTS: glucose → 2 PEP, minus 1 PEP consumed in uptake, leaves 1 PEP. Ceiling: 1 mol product per mol glucose.</p>
-<p>Without PTS, using GalP permease plus glucokinase: glucose enters on the proton-motive force (one H⁺, which the cell must regenerate by respiration) and is phosphorylated by glucokinase at the cost of 1 ATP. Both PEP remain. Ceiling: 2 mol per mol — but you are now 1 ATP short, and if the only way to make it is to run 1 PEP through pyruvate kinase, you are back towards 1.</p>
+<p>Without PTS, using GalP permease plus glucokinase: glucose enters on the proton-motive force (one H⁺, which the cell must regenerate by respiration) and is phosphorylated by glucokinase at the cost of 1 ATP. Both PEP remain. Ceiling: 2 mol per mol — but you are now at least 1 ATP short (1.30 once the proton and the forgone pyruvate-kinase ATP are counted), and if the only way to make it is to run 1 PEP through pyruvate kinase, you are back towards 1.</p>
 <p>So the question is where the compensating ATP comes from. Aerobically, respiration supplies it at the cost of a little extra oxygen demand, and the ceiling genuinely approaches 2 — which is why galP-glk strains are the standard in aerobic aromatic production. Anaerobically there is no such source, so the replacement buys little.</p>
 <p>Two further costs that papers often omit: glucose uptake rate usually falls after PTS deletion, because the permease is slower, so titre rises while productivity may fall; and catabolite repression is disrupted, which may be desirable for mixed feedstocks or undesirable for regulation you were relying on. State both when you propose this intervention — it is the sort of balanced answer that distinguishes a considered design.</p>
+<p><strong>Steps with units.</strong> Write the ATP ledger as a single expression and evaluate it four times. Per mole of glucose, net ATP = 2 (phosphoglycerate kinase) − 1 (phosphofructokinase) − <em>g</em> (glucokinase, 1 if non-PTS, else 0) − 0.30 <em>h</em> (imported protons, 1 if non-PTS, else 0) + <em>k</em>, where <em>k</em> is the PEP still reaching pyruvate kinase, i.e. the PEP available minus the PEP diverted to product.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Route</th>
+<th>PEP available</th>
+<th>PEP diverted to product</th>
+<th>PEP to pyruvate kinase</th>
+<th>Net ATP per glucose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PTS</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>+2.00</td>
+</tr>
+<tr class="even">
+<td>PTS</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>+1.00</td>
+</tr>
+<tr class="odd">
+<td>GalP + Glk</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>+1.70</td>
+</tr>
+<tr class="even">
+<td>GalP + Glk</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>+0.70</td>
+</tr>
+<tr class="odd">
+<td>GalP + Glk</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>−0.30</td>
+</tr>
+</tbody>
+</table>
+<p>Read the table as a design statement rather than a list. Doubling the PEP delivered to product — from 1 to 2 per glucose — costs <strong>1.30 ATP per glucose</strong> [derived], the difference between the second row and the last. And if you divert no PEP at all, the two transport routes differ by only 0.30 ATP, so the replacement is nearly free to a strain that does not use what it buys. The draft’s “1 ATP short” is the glucokinase term alone; the full cost is that plus the proton plus the pyruvate-kinase ATP you forgo on the second PEP.</p>
+<p><strong>Checks (only the textbook comparison is independent; the others are rearrangement, limit-bound and sensitivity checks).</strong> Verify the PTS row against the textbook result: with PTS uptake and no diversion, net ATP per glucose should be the familiar 2, and the table gives +2.00 ✓ — which also confirms that the PTS’s PEP is not an extra cost on top of glycolysis but a substitution for the hexokinase ATP. Check the non-PTS row the same way: 2 − 1 − 1 + 2 = 2 ATP before the proton, i.e. the same glycolytic yield, with the proton as the only energetic difference. Dimension check: every term is mol ATP per mol glucose, and the PEP columns are mol per mol; no time appears anywhere ✓. Limiting case: set H⁺/ATP to 4 instead of 10/3 and the last row moves from −0.30 to −0.25, a 4% change in the 1.30 ATP cost — so the conclusion is not sensitive to the proton price, which is worth knowing given how variable week 12 showed that price to be ✓.</p>
+<p><strong>Against measurement.</strong> Two measured anchors sit beside the result, not around it. On yield, the 3-dehydroshikimate comparison gave 33% mol/mol with the PTS and 41% with a facilitator plus glucokinase (doi:10.1021/bp0340584): a real gain, and well short of the factor of two the carbon ledger allows. That is consistent with an ATP and precursor cost but does not test the ledger: the strain used a facilitator plus glucokinase, which has no proton term (cost 1.00 ATP per glucose on the same ledger), and a shikimate-pathway product also needs erythrose-4-phosphate (week 14), so the shortfall cannot be assigned to ATP. On rate, the <em>ptsHIcrr</em> deletion took the growth rate from 0.7 to 0.1 h⁻¹ (doi:10.1186/1475-2859-7-1) and the PTS-negative W3110 from wild type to 0.03 h⁻¹ before <em>galP</em> and <em>glk</em> restored it (doi:10.1002/bit.10702). A seven-fold loss of growth rate against a 24% gain in yield is not obviously a good trade, and nothing in this anchor decides it — week 52 does.</p>
 <p><strong>Assumptions behind this calculation</strong></p>
 <ul>
-<li>GalP plus glucokinase fully functional at the required flux</li>
-<li>proton-motive force regenerated by respiration</li>
-<li>one ATP per phosphorylation</li>
-<li>a stoichiometric ceiling, with kinetics and regulation set aside</li>
+<li><p>GalP plus glucokinase fully functional at the required flux</p></li>
+<li><p>proton-motive force regenerated by respiration</p></li>
+<li><p>one ATP per phosphorylation</p></li>
+<li><p>a stoichiometric ceiling, with kinetics and regulation set aside</p></li>
 </ul>
-<h3>Reading map</h3>
-<table><thead><tr><th>Source</th><th>Treatment</th><th>Why</th></tr></thead><tbody><tr><td>Berg Ch 12 §12.1–12.3</td><td>Read closely</td><td>Bilayer structure, fluidity and permeability. Read for the partitioning argument; the membrane protein structural detail can be skimmed.</td></tr><tr><td>Berg Ch 13 §13.1–13.3</td><td>Read closely</td><td>Transport modes with their energetics. Tabulate the four modes with energy source and stoichiometry as you read; that table is the week&#x27;s reference.</td></tr><tr><td>Berg Ch 13 §13.4</td><td>Skip</td><td>Neuronal ion channels and action potentials. Not used anywhere in this course.</td></tr><tr><td>Berg Ch 22 §22.4</td><td>Read closely</td><td>The elongation cycle and its acetyl-CoA, ATP and NADPH cost. Needed for the biomass equation in week 16 and for malonyl-CoA limitation in week 46.</td></tr><tr><td>Alberts Ch 11</td><td>Skim</td><td>Membrane transport with better figures than Berg. Use for the diagrams of symport and antiport; skip the mammalian physiology.</td></tr><tr><td>Alberts Ch 12</td><td>Skim</td><td>Compartments and protein sorting. Read the targeting-signal summary, which you need to place a pathway in a yeast compartment; skip the vesicular traffic detail.</td></tr><tr><td>Lactobacillus Ch 3</td><td>Skim</td><td>Oligosaccharide utilisation as a real case where transporter repertoire, not intracellular enzymes, sets substrate scope. A useful corrective to pathway-centric thinking.</td></tr></tbody></table>
-<h3>Common misconceptions</h3>
+<p><strong>What this does not establish.</strong> It does not establish that a non-PTS strain out-produces a PTS strain: the ledger is per mole of glucose and the measurements above show the rate moving the other way. It does not establish the value of the imported proton, which week 12 showed depends on the terminal oxidase and therefore on the aeration regime. And it says nothing about where the diverted PEP actually goes — the ledger assumes a product that uses PEP directly, and a product two steps downstream may lose some of the gain to competing drains that this boundary excludes.</p>
+<h3 id="common-misconceptions">Common misconceptions</h3>
 <ul>
-<li>That measured titre is the concentration the cell experiences. A hydrophobic product partitions into the membrane, so the bilayer sees far more than the aqueous phase reports.</li>
-<li>That PTS replacement is a free doubling of yield. It restores PEP but costs an ATP and usually slows uptake, so it pays aerobically and rarely anaerobically.</li>
-<li>That moving a pathway to a yeast compartment is simply isolation. Cofactor pools differ between compartments, so NADPH supply must be checked or arranged — several published designs failed exactly here.</li>
+<li>That measured titre is the concentration the cell experiences. A hydrophobic product partitions into the membrane, so the bilayer sees far more than the aqueous phase reports.
+<ul>
+<li><em>Why attractive:</em> the titre is the number the HPLC returns, the number in the paper’s abstract and the number the process is paid for, so it acquires the status of the quantity of interest. Nothing in a fermentation report distinguishes the aqueous concentration from the exposure.</li>
+<li><em>Correction:</em> two independent mechanisms separate them. A neutral lipophile concentrates into the bilayer by its partition coefficient, which tracks logP (doi:10.1016/s0021-9258(17)37154-5), and a product awaiting export concentrates in the cytoplasm — measured at 110 mM inside against 60 mM outside for isoleucine (doi:10.1128/aem.62.12.4345-4351.1996). Both make the broth an understatement, and they call for different interventions.</li>
+<li><em>Distinguishing observation [causal hypothesis, an expected pattern]:</em> measure the intracellular concentration, by the quench-and-extract methods of week 27, and compute the membrane load from logP and the lipid content. If inside (less the computed membrane-dissolved fraction) and outside agree and the computed membrane load is modest, the ceiling is not a membrane problem and you should look elsewhere.</li>
+</ul></li>
+<li>That PTS replacement is a free doubling of yield. It restores PEP but costs an ATP and usually slows uptake, so it pays aerobically and rarely anaerobically.
+<ul>
+<li><em>Why attractive:</em> the carbon ledger is clean, correct, and permits a factor of two, and the ATP term is the only thing standing in the way — so it is tempting to treat the ATP as a detail rather than as the binding constraint.</li>
+<li><em>Correction:</em> the full cost of delivering both PEP to product is 1.30 ATP per glucose, not 1, as the anchor’s ledger shows; and the measured gain was 33% to 41% mol/mol rather than a doubling (doi:10.1021/bp0340584), while the growth rate fell from 0.7 to 0.1 h⁻¹ on PTS deletion (doi:10.1186/1475-2859-7-1).</li>
+<li><em>Distinguishing observation [causal hypothesis, an expected pattern]:</em> measure specific glucose uptake rate and volumetric productivity, not only yield. A strain whose yield rose and whose productivity fell has not been improved until the economics say so.</li>
+</ul></li>
+<li>That moving a pathway to a yeast compartment is simply isolation. Cofactor pools differ between compartments, so NADPH supply must be checked or arranged — several published designs failed exactly here.
+<ul>
+<li><em>Why attractive:</em> the compartment is drawn as a box in every figure, and a box suggests that what is inside is protected while everything else continues as before. The targeting signal makes protein import look like the whole problem.</li>
+<li><em>Correction:</em> figure 15.6’s four requirements all have to be met, and the cofactor is the one that is both invisible and routinely unmet. Working peroxisomal routes have supplied NADPH through an explicitly engineered shuttle (doi:10.1073/pnas.2220816120), and not every attempt at supplying it works: a redox shuttle raised yields where a targeted NADH kinase did not (doi:10.3390/microorganisms13010046).</li>
+<li><em>Distinguishing observation [causal hypothesis, an expected pattern]:</em> express a compartment-targeted reporter reaction that consumes the cofactor in question and read its output, as the 3-hydroxypropionate reporter was used to assay peroxisomal acetyl-CoA and NADPH availability. A pathway that fails and a reporter that also fails indict the cofactor; a reporter that works indicts the pathway.</li>
+</ul></li>
+<li>That the PTS is the energetically cheap way to take up glucose and that this is why bacteria use it. The energy difference between the PTS and a proton-driven permease is small (0.30 ATP); the difference that matters is which metabolite is consumed.
+<ul>
+<li><em>Why attractive:</em> the PTS is usually introduced as efficient, because the phosphorylation comes free with the transport, and “free phosphorylation” sounds like an energy saving. It is an easy step from there to treating a PTS host as the energetically favoured choice.</li>
+<li><em>Correction:</em> the anchor’s ledger gives net 2.00 ATP per glucose with the PTS and 1.70 with a permease and a kinase — a difference of 0.30 ATP, the imported proton. The PEP is not an extra charge; it substitutes for the hexokinase ATP. What the PTS really buys is speed and a sugar sensor, and what it costs is a C3 skeleton that a PEP-derived product wanted.</li>
+<li><em>Distinguishing observation [causal hypothesis, an expected pattern]:</em> compare the two routes in a host making a product that does <em>not</em> draw on PEP. If the PTS were chosen for energy the replacement should hurt; in fact the ledger says it costs 0.30 ATP per glucose, so any large difference you observe is a rate or regulatory effect, not an energetic one.</li>
+</ul></li>
+<li>That finding an efflux pump for a product is a design problem with a solution. For small water-miscible products there may be no pump that helps at all.
+<ul>
+<li><em>Why attractive:</em> efflux pumps are abundant, broad-specificity and well described, so the problem looks like a matter of picking the right one; and the successes are published while the failures are a sentence in a results section.</li>
+<li><em>Correction:</em> a 43-pump library tested against seven biofuels improved tolerance for five of them and for none of the pumps against n-butanol or isopentanol (doi:10.1038/msb.2011.21). The likely physical reason, a causal hypothesis since re-entry was not measured, is in idea 1: a small, water-miscible molecule re-enters by diffusion as fast as a pump can expel it, so no pump expression level fixes it. For those products the answer is process-side — in situ removal, keeping the aqueous concentration low — not genetic.</li>
+<li><em>Distinguishing observation [causal hypothesis, an expected pattern]:</em> estimate the passive re-entry rate from the compound’s logP and size before screening. If the diffusive flux at the target titre exceeds any plausible pump capacity, the screen will fail and the money should go to the extraction step instead.</li>
+</ul></li>
+<li>That because the PTS senses glucose, deleting it is the clean way to get co-utilisation. It is one way, and it couples a regulatory change to a rate penalty and to a yield change you may not want.
+<ul>
+<li><em>Why attractive:</em> the sensor and the transporter are the same machinery, so one deletion appears to fix the hierarchy at its root, and the mechanism story is satisfying.</li>
+<li><em>Correction:</em> the deletion does give simultaneous glucose and xylose use (doi:10.1007/s002530100628), and it also removes the fast glucose transporter, taking the growth rate from 0.7 to 0.1 h⁻¹ (doi:10.1186/1475-2859-7-1). It also raises PEP availability, which changes the by-product spectrum whether or not your product wanted the PEP. The alternatives trade differently: constitutive expression of the secondary sugar’s system imposes burden; a two-strain co-culture consumes both sugars in parallel (doi:10.1186/1754-1611-2-3) and makes the population ratio a process variable.</li>
+<li><em>Distinguishing observation [causal hypothesis, an expected pattern]:</em> decide first whether your process is losing time or losing sugar — the 15% productivity and 8% yield figures of idea 5 are separate ledgers. Measure the lag length and the residual xylose at harvest; convert each to its own loss (fraction of fermenter time, fraction of sugar) and let the larger loss name the intervention.</li>
+</ul></li>
 </ul>
-<h3>Check yourself before moving on</h3>
+<h3 id="check-yourself-before-moving-on">Check yourself before moving on</h3>
 <p><strong>Q.</strong> Write the PTS stoichiometry for glucose and state the yield consequence for a PEP-derived product.</p>
-<p><strong>A.</strong> PEP + glucose(out) → pyruvate + glucose-6-phosphate(in), via the EI, HPr, EIIA, EIIB, EIIC phosphorelay. One PEP is consumed per glucose imported. Since glycolysis produces 2 PEP per glucose, only 1 remains for a PEP-derived product, halving the stoichiometric ceiling from 2 to 1 mol per mol. Replacement by a permease plus glucokinase restores both PEP at the cost of 1 ATP, which pays off aerobically where respiration can supply that ATP.</p>
+<p><strong>A.</strong> PEP + glucose(out) → pyruvate + glucose-6-phosphate(in), via the EI, HPr, EIIA, EIIB, EIIC phosphorelay. One PEP is consumed per glucose imported. Since glycolysis produces 2 PEP per glucose, only 1 remains for a PEP-derived product, halving the stoichiometric ceiling from 2 to 1 mol per mol. Replacement by a permease plus glucokinase restores both PEP at the cost of 1 ATP for the kinase plus the proton (1.30 ATP per glucose in all when both PEP go to product), which pays off aerobically where respiration can supply that ATP. <em>Likeliest wrong answer:</em> saying the PTS consumes an ATP. It consumes a PEP, and the distinction is the week’s point — a PEP is a carbon skeleton as well as a phosphoryl donor, which is why this transporter and no other can move a yield ceiling.</p>
 <p><strong>Q.</strong> A hydrophobic product is limited at 8 g/L, well below its stoichiometric ceiling. Give three mechanisms and a countermeasure for each.</p>
-<p><strong>A.</strong> Membrane partitioning disordering the bilayer and dissipating the proton-motive force — countered by membrane engineering, by evolved tolerance, or by in situ product removal that keeps the aqueous concentration low. Inhibition of specific membrane proteins including transporters and respiratory complexes — countered by identifying and overexpressing the affected component, or again by ISPR. Absence of an export route, so the product accumulates intracellularly far above the measured aqueous titre — countered by screening efflux pumps or by choosing a host with relevant transporters, and diagnosed by measuring the intracellular concentration rather than inferring it.</p>
+<p><strong>A.</strong> Membrane partitioning disordering the bilayer and dissipating the proton-motive force — countered by membrane engineering, by evolved tolerance, or by in situ product removal that keeps the aqueous concentration low. Inhibition of specific membrane proteins including transporters and respiratory complexes — countered by identifying and overexpressing the affected component, or again by ISPR. Absence of an export route, so the product accumulates intracellularly far above the measured aqueous titre — countered by screening efflux pumps or by choosing a host with relevant transporters, and diagnosed by measuring the intracellular concentration rather than inferring it. <em>Likeliest wrong answer:</em> listing three variants of the first mechanism — fluidity, permeability, leakage — which are one mechanism described three ways and so leave you with one intervention. The three mechanisms above are distinguished by the measurement each one predicts, which is the test of whether you have really named three.</p>
 <p><strong>Q.</strong> Why does catabolite repression matter economically for a lignocellulosic feedstock, and what are the options?</p>
-<p><strong>A.</strong> Because the hydrolysate contains glucose and xylose, and repression causes sequential rather than simultaneous use: a diauxic lag wastes fermenter time, lowering volumetric productivity, and the xylose may be incompletely consumed, lowering yield on total sugar. Options: break the sensing by modifying or deleting PTS components, express the xylose uptake and catabolic genes constitutively, or split the sugars between two strains in co-culture. Each has a cost — PTS modification commonly reduces growth rate on glucose, constitutive expression imposes burden, and co-culture adds process complexity and stability risk.</p>
-<hr>
-
-<section class="study-transfer" aria-label="Week 15 application and teach-back">
-<h3>Apply it to your fermentation experience</h3>
+<p><strong>A.</strong> Because the hydrolysate contains glucose and xylose, and repression causes sequential rather than simultaneous use: a diauxic lag wastes fermenter time, lowering volumetric productivity, and the xylose may be incompletely consumed, lowering yield on total sugar. Options: break the sensing by modifying or deleting PTS components, express the xylose uptake and catabolic genes constitutively, or split the sugars between two strains in co-culture. Each has a cost — PTS modification commonly reduces growth rate on glucose, constitutive expression imposes burden, and co-culture adds process complexity and stability risk. <em>Likeliest wrong answer:</em> treating the lag and the residual sugar as one problem. They are separate ledgers — idea 5 puts them at 15% of productivity and 8% of yield on scenario inputs that include an arbitrary quarter of the xylose left unconsumed — and an intervention chosen without knowing which dominates is chosen at random.</p>
+<p><strong>Q.</strong> A colleague proposes expressing an efflux pump to raise the titre of ethanol in a yeast process. Say what you expect and why.</p>
+<p><strong>A.</strong> Expect it not to work, most likely for a physical reason rather than an engineering one (a causal hypothesis; the pump screen did not test re-entry). Ethanol is small and water-miscible, so it re-enters by passive diffusion at a rate set by its concentration gradient and not by any protein, and a pump therefore spends proton-motive force moving a molecule that immediately returns. The pump-library result is the empirical form of this: of 43 pumps against seven biofuels, none improved tolerance to n-butanol or isopentanol, the two most water-miscible of the fuels, which is this module’s reading and not a claim in the paper, while five of the seven fuels did benefit (doi:10.1038/msb.2011.21) — and ethanol is more water-miscible still. The interventions that do work on ethanol tolerance act on the membrane’s composition or on the stress response, not on export [unsourced here; check the ethanol-tolerance literature]. <em>Likeliest wrong answer:</em> that the pump will work if expressed strongly enough. Expression level cannot win against a diffusive back-flux that scales with the same gradient the pump is working against; this is a futile cycle, and a stronger pump makes the energetic cost worse without raising the ceiling.</p>
+<p><strong>Q.</strong> <em>Interview style.</em> Estimate the aqueous titre at which a product of molar mass 150 g/mol and logP 2.5 reaches a membrane loading of 200 mmol per kg of lipid, and say what you would check before trusting the estimate.</p>
+<p><strong>A.</strong> Take the membrane-buffer partition coefficient as approximately the octanol-water coefficient, which overstates it by up to about a factor of five, so P ≈ 10^2.5 ≈ 316 in units of mol per kg lipid over mol per litre. The aqueous concentration giving 0.200 mol/kg is 0.200/316 = 0.63 mM, which at 150 g/mol is about <strong>0.095 g/L</strong> — a titre two orders of magnitude below anything a process would call a result. Three things to check before trusting it. First, the critical loading: 200 mmol/kg is a scenario input here and has to be measured for your compound, by titrating a proton-motive-force or growth readout against membrane load rather than against broth concentration. Second, the partition coefficient: the octanol correlation is good across cyclic hydrocarbons (doi:10.1016/s0021-9258(17)37154-5) but is a correlation, not an identity. Third, whether the compound is neutral at process pH, because a charged species does not obey this argument at all. <em>Likeliest wrong answer:</em> giving the number without the critical-loading caveat. The partition coefficient is the solid part of the estimate and the toxic threshold is the soft part, so quoting a g/L ceiling as if both were known misrepresents which half of the calculation is doing the work.</p>
+<p><strong>Q.</strong> <em>Interview style.</em> You have a strain whose titre has plateaued. What would you measure to decide whether the limit is in the pathway, at the export step, or in the membrane?</p>
+<p><strong>A.</strong> Three measurements, in this order, because each one can end the investigation. First, the intracellular concentration of the product, by quench-and-extract — for a charged or hydrophilic product, if it is well above the extracellular concentration, as 110 mM against 60 mM was for isoleucine (doi:10.1128/aem.62.12.4345-4351.1996), the pathway is working and export is the limit, and no enzyme change will help; for a lipophile a whole-cell extract also contains the product dissolved in the membrane, so inside exceeds outside even with perfect export, and only the excess over the partition-predicted value points to export. Second, if inside and outside agree, compute the membrane loading from logP and the measured cellular lipid content, and test it directly by whether the plateau titre moves when you add an extractive phase: in situ removal that raises the effective titre while leaving the strain untouched identifies product toxicity as the constraint — the isoprenol case reached 10.5 g/L with an oleyl-alcohol overlay (4.2 g/L aqueous, 6.3 g/L in the overlay) and 20.4 g/L with continuous off-gas capture, about twice the effective titre; the paper compares overlay with off-gas rather than overlay with no overlay, so it shows removal helping a toxic product without isolating toxicity [figures as retrieved through a page summary; verify in the paper] (doi:10.1186/s13068-026-02764-4). Third, only if both of those come back negative, assay the pathway: enzyme activities in cell-free extract and the intermediate pools, looking for the step where the pool piles up. <em>Likeliest wrong answer:</em> starting with the pathway because that is where the tools are. The first two measurements are cheaper, and in the common case they tell you that the pathway work would have been wasted — which is this week’s framing claim stated as a protocol.</p>
+<hr />
+<h3 id="apply-it-to-your-fermentation-experience">Apply it to your fermentation experience</h3>
 <p><strong>Transfer prompt.</strong> Choose a substrate or product in your system and reason through its membrane transport. How could uptake or export become limiting even when the pathway enzymes are present?</p>
-<p class="meta">Use your actual thesis methods and results where you remember them. Mark missing information as unknown; do not assume the organisms were co-cultured, that a metabolite was measured, or that a proposed mechanism was demonstrated.</p>
-<h3>Teach it back</h3>
-<p>Explain the week's concept from memory, work one number, and name one boundary. Then use the <a href="teach-back.html">five-minute teach-back protocol</a> and log it in the tracker.</p>
-</section>
-<nav class="weeknav" aria-label="Week navigation"><a href="week-14.html">&#8592; Week 14</a><a class="idx" href="index.html">Lecture index</a><a class="idx" href="case-study.html">Case study</a><a href="week-16.html">Week 16 &#8594;</a></nav>
-</main>
-<footer class="docfoot"><a href="../metabolic-engineering-tracker.html">&#8592; Course tracker</a><span>Metabolic engineering &middot; 55 weeks</span></footer>
-<script>
-(function(){var root=document.documentElement,key="me.theme";var bs=Array.prototype.slice.call(document.querySelectorAll(".appearance button"));
-function paint(v){bs.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-appearance")===v?"true":"false");});if(v==="auto")root.removeAttribute("data-theme");else root.setAttribute("data-theme",v);}
-var saved="auto";try{saved=localStorage.getItem(key)||"auto";}catch(e){}
-bs.forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-appearance");paint(v);try{localStorage.setItem(key,v);}catch(e){}});});paint(saved);})();
-</script>
+<p>Use your actual thesis methods and results where you remember them. Mark missing information as unknown; do not assume the organisms were co-cultured, that a metabolite was measured, or that a proposed mechanism was demonstrated.</p>
+<p>Three handholds, each of which should end in an “unknown” where the thesis did not measure it. First, the substrate side is where this week bites hardest on your system: cassava starch cannot cross any membrane, so the organisms are not taking up starch at all but the products of extracellular hydrolysis, and which sugars those were — glucose, maltose, maltodextrins — is unknown unless they were measured. That matters because the transport mode differs between them, and a maltose system is not a glucose system; the oligosaccharide case in your Lactobacillus reading is exactly the point that transporter repertoire, not intracellular enzymes, sets substrate scope. Second, the three starter organisms do not share a transport repertoire, and the retting broth may be a mixed-sugar environment (the thesis measured no sugars, so this is unknown), so catabolite repression is a candidate explanation for sequential rather than simultaneous substrate use within the consortium — a hypothesis the thesis’s cell counts and pH cannot test, since neither identifies which sugar was being consumed when. Mark it as a hypothesis, not a finding. Third, the product side: the thesis measured broth pH and cyanogenic compounds, not organic acids, so whether any acid reached a concentration at which undissociated diffusion back into the cells became inhibitory is unknown — and note that this is a week 2 and week 15 question jointly, because the inhibitory species is the neutral form and its fraction is set by the pH that <em>was</em> measured. State the water-to-substrate basis you adopt before computing anything, since the thesis’s 7:1 and 1:7 notations and the methods table’s conflicting label are unresolved. Leave the other open thesis items unresolved as well: fungal identity (<em>A. oryzae</em> in most passages, <em>A. niger</em> in one starter-preparation passage); the broth-water replacement interval (25% every 8 h in the abstract and methods, every 4 h in the validation); and whiteness of 83.5 against the SNI minimum of 87, although the abstract and conclusion say the product meets SNI.</p>
+<h3 id="teach-it-back">Teach it back</h3>
+<p>Explain the week’s concept from memory, work one number, and name one boundary. Then use the five-minute teach-back protocol and log it in the tracker.</p>
+<p>A good run of this week sounds like: the five transport modes with their energy source and stoichiometry, from memory, in a table; the PTS relay written out with its one-PEP-per-glucose consequence; the anchor’s ATP ledger reconstructed far enough to say that doubling the PEP delivered to product costs 1.30 ATP per glucose and that diverting none costs 0.30; and the boundary that every number in this module is a stoichiometric or equilibrium statement with no time in it, so nothing here predicts a rate — which is why the measured collapse of growth rate on PTS deletion is not derivable from any of it. If you cannot reconstruct the ledger table, that is the part to do again; and if you cannot say in one sentence why an efflux pump fails for ethanol and works for a terpene, do idea 1 again, because the two answers are the same physics.</p>
+<hr />
+<h3 id="worked-examples">Worked examples</h3>
+<p><strong>WE-1. The membrane’s titre ceiling, computed from logP.</strong> <em>Boundary:</em> the broth and the cell membranes in it, treated as two phases at equilibrium; no cytoplasmic compartment, no export carrier. <em>Time window:</em> none — an equilibrium partition, so the result is a concentration and carries no time. <em>Conserved quantities:</em> total product mass, distributed between aqueous and membrane phases. <em>Rate basis:</em> none; concentrations per litre of broth and per kilogram of membrane lipid. <em>Outputs:</em> the membrane loading at a stated aqueous titre, the aqueous titre at a stated critical loading, and the fraction of total product that is in the membrane.</p>
+<p><em>Tagged givens.</em> Product molar mass 100 g/mol, logP 2, aqueous titre 8 g/L, all [scenario]. Membrane-buffer partition coefficient taken as 10^logP, an upper-bound convention (the regression tabulated in doi:10.1128/mr.59.2.201-222.1995 gives about one fifth of it at logP 2; units unverified), in units of mol per kg lipid over mol per litre buffer, on the correlation reported for cyclic hydrocarbons in <em>E. coli</em> phospholipid liposomes (doi:10.1016/s0021-9258(17)37154-5). Biomass 10 g dry weight per litre with 9% phospholipid [OoM; check BioNumbers before citing]. Critical membrane loading 200 mmol per kg lipid [scenario — see “what this does not establish”].</p>
+<p><em>Steps.</em> The aqueous concentration is 8 g/L ÷ 100 g/mol = 0.080 mol/L. The membrane loading is P × 0.080 = 100 × 0.080 = <strong>8.0 mol per kg lipid</strong>. Inverting the same relation at the critical loading, the aqueous concentration is 0.200 ÷ 100 = 2.0 × 10⁻³ mol/L = <strong>0.20 g/L</strong>. So the ceiling this calculation predicts is forty times below the titre the strain is being asked to reach. Now the mass fraction: the lipid phase is 10 g/L × 0.09 = 0.90 g/L = 9.0 × 10⁻⁴ kg/L, so the product held in membranes is 8.0 mol/kg × 9.0 × 10⁻⁴ kg/L = 7.2 × 10⁻³ mol/L, against 0.080 mol/L dissolved — <strong>8.3%</strong> of the total product, or 0.72 g/L out of 8.72 g/L.</p>
+<p><em>Checks (back-substitution and limit-bound, not independent).</em> Recompute the ratio of the two titres without touching the partition coefficient: 8 g/L against a 0.20 g/L ceiling is a factor of 40, and the loading ratio is 8.0 mol/kg against 0.200 mol/kg, also a factor of 40 ✓ — the two statements are the same statement, which is the point of doing it both ways. Dimension check: P has units of litre per kilogram, so P × mol/L returns mol/kg ✓; the mass-fraction step multiplies mol/kg by kg/L and returns mol/L ✓. Limiting case: at logP 0 the coefficient is 1, the membrane and the broth are at the same concentration, and the ceiling is the critical loading expressed in g/L, 20 g/L, which is the correct limit ✓.</p>
+<p><em>Assumptions.</em> Equilibrium, so no kinetic protection from brief exposure; the octanol correlation, which is a correlation and here an upper bound; linear (Henry’s law) partitioning at every loading, although 8 mol/kg is about 800 g of solute per kg of lipid and far beyond the range it was measured over; the product neutral at process pH; the critical loading as a scenario value; lipid as a single phase with one partition coefficient, ignoring the difference between the inner and outer membranes of a Gram-negative.</p>
+<p><em>What this does not establish.</em> It does not establish a toxicity threshold. The partition coefficient is the defensible half of this calculation and the 200 mmol/kg critical loading is the undefended half, so the 0.20 g/L figure is a worked illustration of a method and not a prediction for any compound. To make it one you would titrate a proton-motive-force readout, or growth, against <em>membrane</em> loading rather than against broth concentration — which means measuring the cellular lipid content in the same experiment. It also does not establish that the 8.3% mass fraction is harmless: a product balance closing to within 8% would look like a good balance and would be hiding a saturated membrane. On the regression convention the same inputs give a loading near 1.6 mol/kg, a ceiling near 1.0 g/L and a ratio near eight, not forty; the method survives and the 40× does not.</p>
+<p><strong>WE-2. A reasoning case: three candidate ceilings and the measurement that separates them.</strong> No arithmetic; the skill is choosing the order of experiments so that each one can end the investigation. <em>Boundary:</em> one strain, one fed-batch, the product measured in the broth only. <em>Outputs:</em> a ranked diagnosis and the first experiment.</p>
+<p><em>The data, as [scenario] rather than measurement.</em> A strain produces a C10 terpenoid and plateaus at 1.2 g/L after 30 h while glucose is still being consumed and the culture is still viable but not growing. Pathway enzymes assay at normal activity in cell-free extract at the end of the run. The product’s logP is about 4. Adding a dodecane overlay at inoculation raises the total product recovered to 3.1 g/L, with most of it in the organic phase.</p>
+<p><em>Reasoning.</em> Three candidates: the pathway is limited by precursor or cofactor supply; the product cannot be exported and accumulates inside; the product is in the membrane and has stopped the cell. Rank them by what the given observations already exclude. Normal enzyme activity at the end of the run weakens but does not exclude the first candidate, because activity in extract is a capacity and not a flux — precursor starvation would show the same assay. Continued glucose consumption without growth is consistent with all three. The decisive observation is the overlay: raising the total product by a factor of 2.6 while changing nothing about the strain means the limit was set by the product’s concentration in the aqueous phase, which counts strongly against the first candidate (a solvent-only control without cells must first rule out reduced evaporation) — a precursor-limited pathway does not notice an overlay. That leaves export and membrane toxicity, and at logP 4 the partitioning argument of idea 1 says the membrane loading at 1.2 g/L is far beyond any plausible critical loading (for an assumed 150 g/mol, 80 mol/kg on the upper-bound convention, itself outside the range of linear partitioning), and 1.2 g/L should be checked against the compound’s aqueous solubility, so membrane toxicity is the leading diagnosis. <em>First experiment:</em> measure the intracellular product concentration with and without the overlay. If intracellular exceeds the partition-predicted value in both (a lipophile’s whole-cell extract includes the membrane-dissolved product, so exceeding the broth concentration alone proves nothing), export is also limiting and a pump screen is justified; if intracellular matches the partition-predicted value, export is adequate and the whole constraint is partitioning, in which case the next move is process-side — characterise the overlay rather than screen pumps. <em>What not to do first:</em> screen efflux pumps. At logP 4 a pump is plausible, unlike the ethanol case, but the overlay result has already shown that the cheaper intervention works, and the pump screen found a helpful pump for five of seven fuels from 43 pumps (doi:10.1038/msb.2011.21) — a real probability of spending a month for nothing.</p>
+<p><em>Assumptions.</em> That the overlay is biocompatible and that the increase reflects relieved inhibition rather than reduced evaporative loss or reduced product degradation — both of which the overlay would also change, and both of which a solvent-only control without cells would quantify.</p>
+<p><em>What this does not establish.</em> Which membrane protein failed, or whether the arrest is proton-motive-force collapse rather than a specific inhibition. Separating those needs the proteoliposome-style measurements of idea 1 rather than a fermentation, and for a design decision it usually does not matter — the countermeasure is the same.</p>
+<h3 id="problem-set">Problem set</h3>
+<p><strong>P1 (numeric).</strong> A product of molar mass 120 g/mol and logP 1.5 is made by a strain reaching 12 g DW/L, with cellular phospholipid at 8% of dry weight. Compute the membrane loading in mmol per kg lipid at an aqueous titre of 25 g/L, the fraction of total product held in the membrane phase, and the aqueous titre that would give a loading of 150 mmol/kg. Then say which of the three numbers you would put in a design document and which you would not, and why.</p>
+<p><strong>P2 (design).</strong> You are asked to raise the yield of a PEP-derived aromatic product in <em>E. coli</em> under anaerobic conditions. Using the course’s gating order — stoichiometry and thermodynamics, then catalysis, then resources, then transport and tolerance, then industrial constraints — say at which gate the PTS question sits, decide whether a <em>galP</em>-<em>glk</em> replacement is the right move here, and give two interventions you would make instead. State the measurement that would show each one had worked.</p>
+<p><strong>P3 (critique).</strong> A manuscript reports that expressing a heterologous efflux pump raised the titre of a C4 alcohol by 35%, and concludes that “export is the principal constraint on this pathway”. Write the three questions you would put to the authors, in the order you would ask them, and say what answer to the first would end the review.</p>
+<hr />
+<h4 id="worked-solutions">Worked solutions</h4>
+<p><strong>S1.</strong> Partition coefficient P = 10^1.5 = 31.6 L/kg. Aqueous concentration = 25/120 = 0.2083 mol/L, so the loading is 31.6 × 0.2083 = 6.59 mol/kg = <strong>about 6,600 mmol/kg lipid</strong>. Lipid phase = 12 × 0.08 = 0.96 g/L = 9.6 × 10⁻⁴ kg/L, so product in membranes = 6.59 × 9.6 × 10⁻⁴ = 6.33 × 10⁻³ mol/L against 0.2083 mol/L aqueous: <strong>2.9%</strong> of the total. Inverting at 150 mmol/kg: 0.150/31.6 = 4.75 × 10⁻³ mol/L = <strong>0.57 g/L</strong>. <em>Back-substitution check:</em> the ratio of the two aqueous titres, 25/0.57 = 44, should equal the ratio of the two loadings, 6590/150 = 44 ✓. Dimension check: L/kg × mol/L = mol/kg ✓. <em>Which numbers go in the design document:</em> the mass fraction, which follows from the partition coefficient and the lipid content and can be reproduced from stated inputs, and the loading only as a statement of direction, since 6.6 mol/kg is about 790 g of solute per kg of lipid and far outside the range linear partitioning has been measured over; and not the 0.57 g/L titre, because its only novel input is the 150 mmol/kg critical loading, which is a scenario value with no source. Write the mass fraction as a derived number, the loading as an upper bound, and the titre only as “the aqueous titre corresponding to a critical loading of X, with X to be measured” — the sentence that distinguishes a defensible estimate from a fabricated specification. Note also what the 2.9% means: a carbon balance closing to 97% would be reported as closed.</p>
+<p><strong>S2.</strong> The PTS question sits at the <strong>stoichiometry and thermodynamics</strong> gate, because it changes the maximum molar yield rather than any rate or any enzyme — which is why it is normally the first intervention for an aromatic product. Under anaerobic conditions, however, the <em>galP</em>-<em>glk</em> replacement is the wrong move, and the anchor’s ledger says why: delivering both PEP to product leaves the net ATP per glucose at −0.30, so the cell cannot pay for the replacement out of substrate-level phosphorylation and there is no respiration to make up the difference. An anaerobic strain that diverts both PEP has no ATP for maintenance, let alone growth. Two interventions instead. First, stay at the same gate but buy the PEP more cheaply: attenuate rather than delete pyruvate kinase, so that some PEP is spared to the product while enough still flows to pyruvate kinase to make ATP — the ledger’s middle rows are the design space, and one PEP diverted on a PTS strain still yields +1.00 ATP per glucose. <em>Measurement:</em> specific product yield on glucose together with the intracellular ATP or the adenylate energy charge, since the point of the intervention is to buy yield without crossing into energetic infeasibility. Second, move to the resources gate and supply the second precursor: an aromatic product needs erythrose-4-phosphate as well as PEP, and week 14 showed that raising PEP without raising E4P returns nothing. <em>Measurement:</em> ¹³C flux analysis of the non-oxidative pentose phosphate branch, which says whether the E4P supply moved, rather than yield alone, which cannot say which constraint was relieved. A third option worth naming and rejecting: switching to an aerobic process solves the ATP problem by changing the question, and if the product’s economics permit aeration that is the honest answer — but it is an industrial-gate decision, not a strain-design one.</p>
+<p><strong>S3.</strong> <em>First question:</em> what is the intracellular concentration of the product, in the parent and in the pump-expressing strain? If the parent’s intracellular concentration is not substantially above its extracellular concentration, export was not the constraint (for a C4 alcohol the membrane-dissolved fraction is small, so the comparison is not confounded as it would be for a lipophile) and the 35% gain has another cause — and that would end the review, because the paper’s conclusion is then unsupported by its own mechanism. The question is first because the authors can answer it from their own strains, and because for a C4 alcohol the prior is against them: a 43-pump library improved tolerance to five of seven biofuels and to neither n-butanol nor isopentanol (doi:10.1038/msb.2011.21), the two most water-miscible on this module’s reading, so a C4 alcohol is precisely the case where the diffusive back-flux of idea 1 should, on that hypothesis, defeat a pump. <em>Second question:</em> what is the control? A pump-expressing strain differs from the parent by a membrane protein and by the burden of expressing it, so the comparison needs an inactive-pump variant — a catalytically dead point mutant — and not an empty vector, because a membrane protein’s presence changes the membrane. <em>Third question:</em> is the 35% a titre gain at fixed yield, or a yield gain? If the pump-expressing strain also grew better or longer, the extra product may be extra biomass-hours rather than relieved export, and the distinction is visible only in the specific productivity. <em>Order matters:</em> the first question can falsify the central claim from data the authors already have; the second and third refine a claim that has survived it.</p>
+<h3 id="frontier">Frontier</h3>
+<p><strong>One open problem this week makes sharp.</strong> We can predict where a neutral lipophile will sit — the partition coefficient does that, and it correlates with a tabulated logP — and we cannot predict what loading a given membrane will tolerate. That asymmetry is why product-toxicity ceilings are still discovered empirically, strain by strain and compound by compound, after the pathway has been built. The open question is whether a tolerated membrane loading is a predictable property of a lipid composition at all, or whether it is irreducibly specific to which membrane proteins the loading happens to inactivate first. The two possibilities imply different research programmes: the first says measure a few compositions and interpolate, the second says the quantity to measure is the most solvent-sensitive essential membrane protein in your host, which is a different experiment entirely. I found nothing in this week’s sources that distinguishes them, and a strain designer who could compute a tolerated titre before building would reorder the whole design sequence this week argues for.</p>
+<p><strong>One source to critique.</strong> Dunlop, Dossani, Szmidt, Chu, Lee, Keasling, Hadi and Mukhopadhyay, <em>Molecular Systems Biology</em> 7:487 (2011), doi:10.1038/msb.2011.21 — the 43-pump library against seven biofuels. Four questions to take to it:</p>
+<ol type="1">
+<li><em>Claim level.</em> The competitive growth assay measures survival in the presence of a fuel. Does the paper claim that the winning pumps export the fuel, or that they improve tolerance to it? Which of the two does the assay actually establish, and where does the paper move between them?</li>
+<li><em>Missing controls.</em> Is there an inactive-pump control that carries the same membrane and expression burden, and is pump expression level measured rather than assumed equal across the 43? Without both, a pump that “works” may be reporting an expression difference, which is week 7’s four dials arriving in a tolerance screen.</li>
+<li><em>Decisive number.</em> For the two fuels where no pump helped, is there a measurement of passive re-entry — or at least the logP and the aqueous solubility — that would show the failure to be physically necessary rather than a gap in the library? That number is what converts a negative result into a design rule.</li>
+<li><em>Test.</em> What experiment would distinguish “this pump exports the fuel” from “this pump exports something else whose accumulation was the real problem”? Direct measurement of intracellular fuel concentration in the pump-expressing and the inactive-pump strains is the obvious candidate; ask whether it was done, and for which of the five fuels.</li>
+</ol>
+<p><strong>One-sentence PhD aim building on this week.</strong> To determine, for one host and one homologous series of lipophilic products, whether the tolerated membrane loading is a function of membrane lipid composition alone or is set by the inactivation threshold of a specific essential membrane protein, using matched strains that differ only in lipid composition and a proton-motive-force readout measured against membrane loading rather than against broth titre.</p>
+<h3 id="retrieval">Retrieval</h3>
+<p>All three target weeks exist as finished modules, so no substitution from the bioprocess background is needed and none is made.</p>
+<p><strong>R1 (Week 14, N−1).</strong> Week 14’s worked anchor derived a phenylalanine ceiling of 0.550 g/g without the PTS and 0.275 g/g with it, a factor of exactly two, and concluded that the first intervention is at the membrane. This week’s anchor costs the same intervention at 1.30 ATP per glucose. Reconcile the two statements and say what a complete design decision needs that neither week supplies alone.</p>
+<blockquote>
+<p>The two weeks compute different things about one intervention and neither is a decision. Week 14’s ledger is pure carbon: it asks how many of the glucose’s six carbons can reach the product, finds that PTS uptake strands a C3 unit as pyruvate, and returns a factor of two. This week’s ledger is energy on the same boundary: it asks what the cell must pay to deliver both PEP to product and finds 1.30 ATP per glucose, which is the glucokinase ATP, the imported proton, and — the term most often forgotten — the pyruvate-kinase ATP forgone on the second PEP. The two are consistent because they are accounting in different currencies for the same event: the carbon that stops being burnt is exactly the carbon that stops making ATP. Put them together and the shape of the decision appears. Aerobically the ATP is purchasable by respiration at a small oxygen cost, so the carbon ledger dominates and the factor of two is approachable; the measured 33% to 41% mol/mol gain (doi:10.1021/bp0340584) is consistent with “approachable” but does not test the ledger (facilitator route, E4P-limited product). Anaerobically the ATP is not purchasable and the carbon ledger is a fiction, as P2 works through. What neither week supplies is the rate: both ledgers are per mole of substrate and carry no time, so neither can contain the collapse of growth rate from 0.7 to 0.1 h⁻¹ on PTS deletion (doi:10.1186/1475-2859-7-1), and a decision that weighs a 24% yield gain against a seven-fold rate loss needs week 18’s kinetics to describe it and week 52’s economics to resolve it.</p>
+</blockquote>
+<p><strong>R2 (Week 12, N−3).</strong> Week 12 gave the structural c₁₀ value of H⁺/ATP = 10/3 for the <em>E. coli</em> ATP synthase alongside the course’s 4.3 convention, and showed that H⁺/2e⁻ for the chain ranges from 4 through 2 to about 0.2 across the three terminal oxidases, with biomass yields of 0.36, 0.26 and 0.14 g/g. This week priced one imported proton at 0.30 ATP. Say what week 12 does to that price and where it would change a conclusion.</p>
+<blockquote>
+<p>It turns a constant into a range, and it does so on the supply side rather than the demand side. The 0.30 ATP figure is correct as a statement about the synthase: a proton returning through it contributes 3/10 of an ATP, and that is a property of the c₁₀ ring. What varies is the substrate cost of having pumped that proton in the first place. A cell respiring through cytochrome <em>bo</em> at H⁺/2e⁻ of 4 regenerates the gradient cheaply; one running on <em>bd</em>-II at a measured 0.2 ± 0.1 is spending roughly twenty times the electron flux — and therefore the substrate — for the same proton, which is why the biomass yields differ by a factor of two and a half across the same three strains. So a proton symporter’s true cost is a function of the aeration regime, and the honest way to write the anchor’s ledger is with the proton term as an interval rather than a value. Where it changes a conclusion: in the anchor it does not, because the limiting-case check showed the 1.30 ATP cost moving by only 4% when H⁺/ATP goes from 10/3 to 4. But in an oxygen-limited fed-batch — the regime in which most high-cell-density processes finish — a strain that imports one proton per glucose on a permease is paying for that proton at the expensive end of week 12’s range precisely when its substrate is scarcest, and a yield comparison run in a well-aerated shake flask will not see it. The contested bd-II stoichiometry (doi:10.1073/pnas.1108217108 against doi:10.1128/jb.00562-09) sits directly under this, so the width of the interval is itself unsettled.</p>
+</blockquote>
+<p><strong>R3 (Week 7, N−8).</strong> Week 7 established four dials between a gene and a working enzyme — transcript level, translation initiation, elongation, folding and degradation — and that translation initiation is usually the narrow one, so transcript abundance predicts activity poorly. Apply that to a transporter and to an efflux-pump screen.</p>
+<blockquote>
+<p>It explains a large fraction of the transporter literature’s irreproducibility, and it is the second question of this week’s Frontier critique. A transporter is a membrane protein, so week 7’s four dials are joined by a fifth — insertion into the membrane — and the fourth dial, folding and degradation, is harsher for a membrane protein than for a soluble one: a pump that does not insert is degraded, and the phenotype is indistinguishable from a pump that inserts and cannot carry the substrate. Three consequences for a screen. First, a pump scored as “not helping” may never have been present, so a library result without per-pump expression or membrane-fraction data confounds specificity with expression, which is exactly what the 43-pump screen’s negative results do not resolve. Second, week 7’s point that the same ribosome binding site gives different expression in front of different genes applies with full force across a library of 43 heterologous genes, so the library is not a controlled comparison of 43 specificities but an uncontrolled comparison of 43 expression levels. Third, the direction of the error is asymmetric and therefore misleading: failures of expression produce false negatives, so a screen’s hit rate is a lower bound on how many pumps could work, and the five-of-seven result understates the resource while saying nothing stronger about n-butanol than this week’s physical argument already says. The constructive version is week 34’s: tune the expression of the few candidates rather than trusting one level across the library, and read the membrane fraction, not the plasmid.</p>
+</blockquote>
+<h3 id="portfolio-output-and-progress-tracker">Portfolio output and progress tracker</h3>
+<p><strong>Portfolio artifact.</strong> Build the transport ledger you will reuse for the rest of the course, on one page. Columns: substrate or product; which of the five modes carries it; the energy source; the stoichiometry per solute; whether the metabolite arrives or leaves in a chemically different form; and the resulting entry in a stoichiometric matrix. Fill it for glucose by the PTS, glucose by GalP plus glucokinase, glucose by a facilitator plus glucokinase, xylose, oxygen, CO₂, a weak organic acid in both its forms, lysine by LysE, and one lipophilic product of your own choosing. Leave a cell blank wherever you do not have a defensible stoichiometry rather than filling it from a review you have not checked — the blanks are the week’s real output, because every one of them is a reaction week 20 will ask you to write with a number in it. Then add two lines at the foot: the anchor’s ATP ledger reproduced from your own arithmetic rather than from the table printed here, and the logP-to-membrane-loading calculation of WE-1 as a two-line function you can call. This page is reused in weeks 16, 20 and 40.</p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Checkpoint</th>
+<th>Complete when…</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>☐ Bilayer partitioning</td>
+<td>You can compute membrane loading and membrane mass fraction from logP and explain why a closed mass balance can hide a lethal membrane load.</td>
+</tr>
+<tr class="even">
+<td>☐ Fatty-acid cost</td>
+<td>You can derive the 8 acetyl-CoA, 7 ATP and 14 NADPH cost of C16 and compute the 0.356 vs. 0.276 g/g ceilings.</td>
+</tr>
+<tr class="odd">
+<td>☐ Five transport modes</td>
+<td>You can tabulate all five modes with their energy source, stoichiometry and effect on the stoichiometric matrix from memory.</td>
+</tr>
+<tr class="even">
+<td>☐ PTS &amp; PEP ledger</td>
+<td>You can write the EI–HPr–EIIA–EIIB–EIIC relay and reconstruct the five-row ATP ledger showing the 1.30 vs. 0.30 ATP cost.</td>
+</tr>
+<tr class="odd">
+<td>☐ Catabolite repression</td>
+<td>You can separate the productivity loss (diauxic lag) from the yield loss (unconsumed pentose) and match remedies to each currency.</td>
+</tr>
+<tr class="even">
+<td>☐ Export &amp; compartments</td>
+<td>You can explain why efflux pumps fail for water-miscible alcohols and list the four crossing requirements for compartmentalisation.</td>
+</tr>
+<tr class="odd">
+<td>☐ Ceiling diagnosis</td>
+<td>You can order the three diagnostic measurements (intracellular pool corrected for membrane partitioning, extractive overlay, pathway assay).</td>
+</tr>
+<tr class="even">
+<td>☐ Teach-back &amp; critique</td>
+<td>You have logged a five-minute teach-back and can separate survival from export and identify missing controls in Dunlop et al. 2011.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="reading-map">Reading map</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Treatment</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Berg Ch 12 §12.1–12.3</td>
+<td>Read closely</td>
+<td>Bilayer structure, fluidity and permeability. Read for the partitioning argument; the membrane protein structural detail can be skimmed.</td>
+</tr>
+<tr class="even">
+<td>Berg Ch 13 §13.1–13.3</td>
+<td>Read closely</td>
+<td>Transport modes with their energetics. Tabulate the four modes with energy source and stoichiometry as you read; that table is the week’s reference.</td>
+</tr>
+<tr class="odd">
+<td>Berg Ch 13 §13.4</td>
+<td>Skip</td>
+<td>Neuronal ion channels and action potentials. Not used anywhere in this course.</td>
+</tr>
+<tr class="even">
+<td>Berg Ch 22 §22.4</td>
+<td>Read closely</td>
+<td>The elongation cycle and its acetyl-CoA, ATP and NADPH cost. Needed for the biomass equation in week 16 and for malonyl-CoA limitation in week 46.</td>
+</tr>
+<tr class="odd">
+<td>Alberts Ch 11</td>
+<td>Skim</td>
+<td>Membrane transport with better figures than Berg. Use for the diagrams of symport and antiport; skip the mammalian physiology.</td>
+</tr>
+<tr class="even">
+<td>Alberts Ch 12</td>
+<td>Skim</td>
+<td>Compartments and protein sorting. Read the targeting-signal summary, which you need to place a pathway in a yeast compartment; skip the vesicular traffic detail.</td>
+</tr>
+<tr class="odd">
+<td>Lactobacillus Ch 3</td>
+<td>Skim</td>
+<td>Oligosaccharide utilisation as a real case where transporter repertoire, not intracellular enzymes, sets substrate scope. A useful corrective to pathway-centric thinking.</td>
+</tr>
+<tr class="even">
+<td>Sikkema et al. 1994</td>
+<td>Read closely</td>
+<td>doi:10.1016/s0021-9258(17)37154-5. The measurement that makes idea 1 quantitative: partition coefficients in <em>E. coli</em> phospholipid liposomes tracking octanol-water, and proton-motive-force dissipation tracking the partitioning. Read before WE-1.</td>
+</tr>
+<tr class="odd">
+<td>Dunlop et al. 2011</td>
+<td>Read closely</td>
+<td>doi:10.1038/msb.2011.21. The Frontier critique source. Read the two negative results as carefully as the five positive ones; they are the design rule.</td>
+</tr>
+<tr class="even">
+<td>Yi et al. 2003</td>
+<td>Read closely</td>
+<td>doi:10.1021/bp0340584. The transporter-replacement yield comparison, in one strain, one product, one table. Read with the anchor open.</td>
+</tr>
+<tr class="odd">
+<td>Gosset 2005</td>
+<td>Skim</td>
+<td>doi:10.1186/1475-2859-4-14. A review of PTS modification for strain improvement; use it as a route into the primary literature on glucose transport, not as a source for a mechanism.</td>
+</tr>
+<tr class="even">
+<td>Deutscher et al. 2006</td>
+<td>Skim</td>
+<td>doi:10.1128/MMBR.00024-06. Enormous, and not to be read end to end. Use the sections on the relay and on catabolite repression to check idea 4 and idea 5; treat it as a reference work.</td>
+</tr>
+<tr class="odd">
+<td>DeLoache et al. 2016</td>
+<td>Skim</td>
+<td>doi:10.1038/ncomms11152. Read the metabolite-permeability sections for idea 6’s four requirements; skip the targeting-signal library optimisation unless you intend to use the peroxisome.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sources">Sources</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Used for</th>
+<th>Full reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Membrane-buffer partition coefficients tracking octanol-water; proton-motive-force dissipation tracking partitioning</td>
+<td>Sikkema, de Bont &amp; Poolman, <em>J Biol Chem</em> 269:8022–8028 (1994). doi:10.1016/s0021-9258(17)37154-5</td>
+</tr>
+<tr class="even">
+<td>Tetralin’s lipid-buffer coefficient of ~1,100; membrane expansion and permeabilisation</td>
+<td>Sikkema, Poolman, Konings &amp; de Bont, <em>J Bacteriol</em> 174:2986–2992 (1992). doi:10.1128/jb.174.9.2986-2992.1992</td>
+</tr>
+<tr class="odd">
+<td>Hydrocarbon membrane toxicity, mechanism review</td>
+<td>Sikkema, de Bont &amp; Poolman, <em>Microbiol Rev</em> 59:201–222 (1995). doi:10.1128/mr.59.2.201-222.1995</td>
+</tr>
+<tr class="even">
+<td>cis-trans isomerisation of membrane fatty acids as a solvent-adaptation mechanism</td>
+<td>Heipieper, Diefenbach &amp; Keweloh, <em>Appl Environ Microbiol</em> 58:1847–1852 (1992). doi:10.1128/aem.58.6.1847-1852.1992</td>
+</tr>
+<tr class="odd">
+<td>Acetyl-CoA carboxylase overproduction raising malonyl-CoA and fatty acid synthesis rate sixfold with a thioesterase sink</td>
+<td>Davis, Solbiati &amp; Cronan, <em>J Biol Chem</em> 275:28593–28598 (2000). doi:10.1074/jbc.M004756200</td>
+</tr>
+<tr class="even">
+<td>Acyl-ACP feedback inhibition of acetyl-CoA carboxylase</td>
+<td>Davis &amp; Cronan, <em>J Bacteriol</em> 183:1499–1503 (2001). doi:10.1128/JB.183.4.1499-1503.2001</td>
+</tr>
+<tr class="odd">
+<td>Malonyl-CoA from ~0.5% to 40% of the CoA pool when a downstream enzyme is overproduced and synthesis blocked</td>
+<td>Subrahmanyam &amp; Cronan, <em>J Bacteriol</em> 180:4596–4602 (1998). doi:10.1128/jb.180.17.4596-4602.1998</td>
+</tr>
+<tr class="even">
+<td>PTS relay mechanism and its regulatory role</td>
+<td>Deutscher, Francke &amp; Postma, <em>Microbiol Mol Biol Rev</em> 70:939–1031 (2006). doi:10.1128/MMBR.00024-06</td>
+</tr>
+<tr class="odd">
+<td>Structural c₁₀ ring stoichiometry of the <em>E. coli</em> F₁Fₒ ATP synthase, giving H⁺/ATP = 10/3</td>
+<td>Jiang, Hermolin &amp; Fillingame, <em>PNAS</em> 98:4966–4971 (2001). doi:10.1073/pnas.081424898</td>
+</tr>
+<tr class="even">
+<td>Thermodynamic H⁺/ATP of 4.0 ± 0.3 for the <em>E. coli</em> enzyme</td>
+<td>Steigmiller, Turina &amp; Gräber, <em>PNAS</em> 105:3745–3750 (2008). doi:10.1073/pnas.0708356105</td>
+</tr>
+<tr class="even">
+<td>Terminal-oxidase H⁺/2e⁻ of 4, 2 and 0.2 with biomass yields 0.36, 0.26, 0.14 g/g</td>
+<td>Bekker, de Vries, Ter Beek, Hellingwerf &amp; Teixeira de Mattos, <em>J Bacteriol</em> 191:5510–5517 (2009). doi:10.1128/jb.00562-09</td>
+</tr>
+<tr class="odd">
+<td>Contested cytochrome <em>bd</em>-II proton stoichiometry</td>
+<td>Borisov, Murali, Verkhovskaya, Bloch, Han, Gennis &amp; Verkhovsky, <em>PNAS</em> 108:17320–17324 (2011). doi:10.1073/pnas.1108217108</td>
+</tr>
+<tr class="even">
+<td>Transporter replacement: 49 g/L and 33% mol/mol with PTS against 60 g/L and 41% with glf-glk</td>
+<td>Yi, Draths, Li &amp; Frost, <em>Biotechnol Prog</em> 19:1450–1459 (2003). doi:10.1021/bp0340584</td>
+</tr>
+<tr class="odd">
+<td>Growth rate 0.7 → 0.1 h⁻¹ on <em>ptsHIcrr</em> deletion; glucose co-utilisation in the evolved PTS-negative strain</td>
+<td>Martínez, de Anda, Hernández, Escalante, Gosset, Ramírez &amp; Bolívar, <em>Microb Cell Fact</em> 7:1 (2008). doi:10.1186/1475-2859-7-1</td>
+</tr>
+<tr class="even">
+<td>PTS-negative W3110 at 0.03 h⁻¹; growth restored by <em>galP</em> and <em>glk</em> expression</td>
+<td>Hernández-Montalvo, Martínez, Hernández-Chávez, Bolívar, Valle &amp; Gosset, <em>Biotechnol Bioeng</em> 83:687–694 (2003). doi:10.1002/bit.10702</td>
+</tr>
+<tr class="odd">
+<td>PTS modification for strain improvement, review</td>
+<td>Gosset, <em>Microb Cell Fact</em> 4:14 (2005). doi:10.1186/1475-2859-4-14</td>
+</tr>
+<tr class="even">
+<td>Catabolite repression mechanisms; inducer exclusion against cAMP–CRP; CcpA in Firmicutes</td>
+<td>Görke &amp; Stülke, <em>Nat Rev Microbiol</em> 6:613–624 (2008). doi:10.1038/nrmicro1932</td>
+</tr>
+<tr class="odd">
+<td><em>ptsG</em> mutation giving simultaneous glucose and pentose use at similar ethanol yield</td>
+<td>Nichols, Dien &amp; Bothast, <em>Appl Microbiol Biotechnol</em> 56:120–125 (2001). doi:10.1007/s002530100628</td>
+</tr>
+<tr class="even">
+<td>Two substrate-selective strains consuming glucose and xylose in parallel</td>
+<td>Eiteman, Lee &amp; Altman, <em>J Biol Eng</em> 2:3 (2008). doi:10.1186/1754-1611-2-3</td>
+</tr>
+<tr class="odd">
+<td>LysE, the first dedicated amino acid export carrier</td>
+<td>Vrljic, Sahm &amp; Eggeling, <em>Mol Microbiol</em> 22:815–826 (1996). doi:10.1046/j.1365-2958.1996.01527.x</td>
+</tr>
+<tr class="even">
+<td>ThrE, the threonine exporter</td>
+<td>Simic, Sahm &amp; Eggeling, <em>J Bacteriol</em> 183:5317–5324 (2001). doi:10.1128/JB.183.18.5317-5324.2001</td>
+</tr>
+<tr class="odd">
+<td>BrnFE, the isoleucine exporter, a two-gene translocator family</td>
+<td>Kennerknecht, Sahm, Yen, Pátek, Saier &amp; Eggeling, <em>J Bacteriol</em> 184:3947–3956 (2002). doi:10.1128/jb.184.14.3947-3956.2002</td>
+</tr>
+<tr class="even">
+<td>Intracellular isoleucine 110 mM against 60 mM extracellular; export as the limit</td>
+<td>Morbach, Sahm &amp; Eggeling, <em>Appl Environ Microbiol</em> 62:4345–4351 (1996). doi:10.1128/aem.62.12.4345-4351.1996</td>
+</tr>
+<tr class="odd">
+<td>43-pump library against seven biofuels; no pump helping n-butanol or isopentanol</td>
+<td>Dunlop, Dossani, Szmidt, Chu, Lee, Keasling, Hadi &amp; Mukhopadhyay, <em>Mol Syst Biol</em> 7:487 (2011). doi:10.1038/msb.2011.21</td>
+</tr>
+<tr class="even">
+<td>Peroxisomal metabolite permeability and protein targeting as a compartmentalisation platform</td>
+<td>DeLoache, Russ &amp; Dueber, <em>Nat Commun</em> 7:11152 (2016). doi:10.1038/ncomms11152</td>
+</tr>
+<tr class="odd">
+<td>Peroxisomal malate cycle and Idp2/Idp3 used to enhance peroxisomal NADPH supply in a compartmentalised fatty-alcohol route</td>
+<td>“Peroxisomal metabolic coupling improves fatty alcohol production from sole methanol in yeast”, <em>PNAS</em> 120:e2220816120 (2023); author list not retrieved. doi:10.1073/pnas.2220816120</td>
+</tr>
+<tr class="even">
+<td>Redox shuttle raising peroxisomal product yield where a targeted NADH kinase did not</td>
+<td>Fina, Àvila-Cabré, Vázquez-Pereira, Albiol &amp; Ferrer, “A rewired NADPH-dependent redox shuttle for testing peroxisomal compartmentalization of synthetic metabolic pathways in <em>Komagataella phaffii</em>”, <em>Microorganisms</em> 13:46 (2025). doi:10.3390/microorganisms13010046</td>
+</tr>
+<tr class="odd">
+<td>Overlay fermentation at 10.5 g/L isoprenol; 20.4 g/L and roughly twofold effective titre with continuous off-gas capture</td>
+<td>Araujo Barcelos, Mendez-Perez, Lee &amp; Sundstrom, “Off-gas capture: a promising strategy for removal and recovery of toxic bioproducts in aerobic fermentation”, <em>Biotechnol Biofuels Bioprod</em> 19:48 (2026). doi:10.1186/s13068-026-02764-4</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="appendix-author-side-record">APPENDIX — author-side record</h2>
+<p><em>Not required reading. Nothing in this appendix is part of the module’s subject matter.</em></p>
+<h3 id="inputs">Inputs</h3>
+<ul>
+<li><strong>Week type:</strong> conceptual (course/week-types.md).</li>
+<li><strong>Brief:</strong> none (course/week-types.md lists no Brief for week 15).</li>
+<li><strong>Base draft:</strong> course/weeks/week-15.md, read from the project. No alternative version was attached with the request, so the project version is the base draft and no restorations were needed.</li>
+<li><strong>Assumption — hour budget.</strong> The draft states no hour budget and names no session count. One session is taken as 1.5 h, and the core route is sized at three sessions (4.5 h): six core ideas with one drawn figure each at most, one anchor, and the four closing blocks. Extension is sized at two sessions (3 h).</li>
+<li><strong>Assumption — partition coefficient convention.</strong> Membrane-buffer partition coefficients are used in units of mol per kg lipid over mol per litre buffer and taken as 10^logP, an upper-bound convention. The regression tabulated in the 1995 review gives about a fifth of that at logP 2, and its units are unverified. Every membrane-loading number in the module and in P1 rests on this and carries a factor-of-five spread.</li>
+<li><strong>Assumption — critical membrane loading.</strong> 200 mmol per kg lipid in WE-1 and 150 mmol/kg in P1, both [scenario]. No source was located for a general critical loading, and the module says so at each use; S1 makes the undefended status of this input the point of the exercise.</li>
+<li><strong>Assumption — cellular phospholipid content.</strong> 9% of dry weight in idea 1 and WE-1, 8% in P1; tagged [OoM].</li>
+<li><strong>Assumption — NADPH price.</strong> About 2 ATP-equivalents per NADPH, carried from week 10 rather than re-derived.</li>
+<li><strong>Assumption — growth-associated ATP demand.</strong> Order 10² mmol ATP per gDW, used only to judge whether the palmitate cost is large; tagged [OoM], carried from week 14.</li>
+<li><strong>Assumption — idea 5 process inputs.</strong> 40 g/L glucose in 14 h, 20 g/L xylose in 12 h, 4 h lag, 0.45 g/g product yield, all [scenario]; chosen to make the two currencies separable, not to describe any process.</li>
+<li><strong>Assumption — WE-2 observations.</strong> The C10 terpenoid plateau, the overlay result and the enzyme assay are [scenario], chosen to make the three candidate ceilings distinguishable.</li>
+</ul>
+<h3 id="audit">Audit</h3>
+<ol type="1">
+<li>Draft idea 4 states the replacement costs “one ATP, which must come from somewhere”. Itemising the ledger gives 1.30 ATP per glucose when both PEP are diverted, and 0.30 when neither is. The draft sentence is kept; the anchor now derives the full figure and the misconception list carries the error explicitly.</li>
+<li>Draft idea 3 headed “Four transport modes” and then described five. Revision 1 corrected the heading to “Five”, as the draft text needs correcting in place; the added table lists all five. Draft idea 4’s “at the cost of one ATP” and the anchor’s “1 ATP short” were likewise corrected in place to the ledger’s 1.30 ATP.</li>
+<li>Draft idea 1’s countermeasure list — efflux pumps, membrane engineering, in situ product removal — gave no indication that the first fails for the most water-miscible products, which is the measured result and the one with design consequences. Supplied with its source.</li>
+<li>Draft idea 6’s “several published designs failed exactly here” was unsupported. The module now cites the engineered NADPH shuttles that working routes required, and the negative result on a targeted NADH kinase, rather than asserting unnamed failures.</li>
+<li>Draft idea 2 gives the C16 cost in acetyl-CoA, ATP and NADPH but no price and no yield ceiling, so “lipid is the most expensive cell component per gram” was an assertion. Priced at 35 ATP-equivalents and converted to two yield ceilings.</li>
+<li>Draft idea 2’s claim that malonyl-CoA limitation is why carboxylase overexpression appears in so many papers omits that the overexpression works only with a downstream sink. Both the positive and the blocking results are now given.</li>
+<li>Thin ideas in the draft: ideas 1, 2, 3 and 5 carried content but no number and no failure mode; all four now carry both.</li>
+<li>Draft worked anchor gave no header, no tagged givens, no independent check and no derivation of its ATP claim. All supplied; the ledger table is new.</li>
+<li>The draft’s figure numbering has only 15.4; there is no 15.1, 15.2, 15.3 or 15.5. The gaps are kept and nothing was renumbered. The one new figure continues from the highest draft number as 15.6.</li>
+</ol>
+<h3 id="verification">Verification</h3>
+<p>Non-trivial and changed calculations. Every value was computed in code; the last column labels each second route as independent, rearrangement, same-formula, back-substitution or limit-bound, and only some are independent.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quantity</th>
+<th>Primary route</th>
+<th>Second route</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C16 cost in ATP-equivalents</td>
+<td>7 ATP + 14 NADPH × 2 = 35</td>
+<td>Per-round: 1 ATP + 4 ATP-eq of NADPH = 5 per round × 7 = 35</td>
+<td>yes — rearrangement</td>
+</tr>
+<tr class="even">
+<td>C16 cost per gram</td>
+<td>35 mmol/mmol ÷ 256.424 g/mol × 1000 = 136.5 mmol/g</td>
+<td>35/0.256424 = 136.5</td>
+<td>yes — same-formula</td>
+</tr>
+<tr class="odd">
+<td>Palmitate carbon-only ceiling</td>
+<td>6 C ÷ 24 C = 0.2500 mol/mol → 0.3558 g/g</td>
+<td>256.424/(4 × 180.156) = 0.3558 g/g</td>
+<td>yes — rearrangement</td>
+</tr>
+<tr class="even">
+<td>Palmitate ceiling, 14 NADPH from oxidative branch</td>
+<td>24 + 7 = 31 C; 6/31 = 0.1935 mol/mol → 0.2755 g/g</td>
+<td>31/6 = 5.1667 glucose per palmitate; 256.424/(5.1667 × 180.156) = 0.2755</td>
+<td>yes — rearrangement</td>
+</tr>
+<tr class="odd">
+<td>Net ATP per glucose, PTS, no diversion</td>
+<td>2 − 1 + 1 = +2.00</td>
+<td>Textbook glycolytic net on a PTS host is 2 ATP per glucose</td>
+<td>yes — independent</td>
+</tr>
+<tr class="even">
+<td>Net ATP per glucose, GalP+Glk, 2 PEP diverted</td>
+<td>2 − 1 − 1 − 0.30 + 0 = −0.30</td>
+<td>Glycolytic ATP before transport terms = 2 − 1 + 2 = 3; minus 2 PK forgone, minus 1 Glk, minus 0.30 = −0.30</td>
+<td>yes — rearrangement</td>
+</tr>
+<tr class="odd">
+<td>Cost of doubling PEP to product</td>
+<td>(−0.300) − (+1.000) = −1.300 ATP per glucose</td>
+<td>Itemised: 1 PK ATP forgone + 1 Glk ATP + 0.30 proton = 2.30 relative to the PTS no-diversion case, less the 1 PK ATP the PTS case had already forgone = 1.30</td>
+<td>yes — rearrangement</td>
+</tr>
+<tr class="even">
+<td>Proton price, H⁺/ATP sensitivity</td>
+<td>10/3 → 0.300 ATP; ledger −0.300</td>
+<td>H⁺/ATP = 4 → 0.250 ATP; ledger −0.250, a 3.8% change in the 1.30 figure</td>
+<td>consistent — limit-bound</td>
+</tr>
+<tr class="odd">
+<td>Membrane loading, logP 2, 8 g/L, M 100</td>
+<td>100 × 0.0800 mol/L = 8.00 mol/kg</td>
+<td>8 g/L ÷ 100 = 80 mM; ×100 = 8000 mmol/kg</td>
+<td>yes — same-formula</td>
+</tr>
+<tr class="even">
+<td>Aqueous titre at 200 mmol/kg, logP 2</td>
+<td>0.200/100 = 2.00 mM = 0.200 g/L</td>
+<td>Ratio check: 8.00/0.200 = 40 loading ratio = 8/0.2 = 40 titre ratio</td>
+<td>yes — back-substitution</td>
+</tr>
+<tr class="odd">
+<td>Membrane mass fraction, 10 gDW/L at 9% lipid</td>
+<td>8.00 × 9.0×10⁻⁴ = 7.20 mmol/L of 87.2 mmol/L total = 8.3%</td>
+<td>0.72 g/L in membrane of 8.72 g/L total = 8.3%</td>
+<td>yes — same-formula</td>
+</tr>
+<tr class="even">
+<td>P1 loading, logP 1.5, 25 g/L, M 120</td>
+<td>31.62 × 0.20833 = 6.588 mol/kg = 6588 mmol/kg</td>
+<td>25/120 = 208.3 mM; ×31.62 = 6588 mmol/kg</td>
+<td>yes — same-formula</td>
+</tr>
+<tr class="odd">
+<td>P1 mass fraction and ceiling titre</td>
+<td>2.9% in membrane; 0.150/31.62 = 4.746 mM = 0.570 g/L</td>
+<td>Ratio check: 25/0.570 = 43.9 = 6588/150 = 43.9</td>
+<td>yes — back-substitution</td>
+</tr>
+<tr class="even">
+<td>WE-1 limiting case, logP 0</td>
+<td>P = 1; ceiling = 0.200 mol/L × 100 = 20.0 g/L</td>
+<td>Membrane and aqueous equal at the critical loading, so the ceiling is the critical loading expressed in g/L</td>
+<td>yes — limit-bound</td>
+</tr>
+<tr class="odd">
+<td>Diauxic productivity, sequential</td>
+<td>0.45 × 60 ÷ 30 h = 0.900 g/L/h</td>
+<td>27 g/L product ÷ 30 h = 0.900</td>
+<td>yes — same-formula</td>
+</tr>
+<tr class="even">
+<td>Diauxic productivity, lag removed</td>
+<td>0.45 × 60 ÷ 26 h = 1.038 g/L/h; gain 15.4%</td>
+<td>30/26 = 1.154, so a 15.4% gain on the same product mass</td>
+<td>yes — rearrangement</td>
+</tr>
+<tr class="odd">
+<td>Yield on total sugar, 25% and 50% xylose unconsumed</td>
+<td>0.4125 and 0.3750 g/g, i.e. 91.7% and 83.3% of 0.45</td>
+<td>(40 + 15)/60 = 0.9167 and (40 + 10)/60 = 0.8333 of the full-consumption yield</td>
+<td>yes — rearrangement</td>
+</tr>
+<tr class="even">
+<td>Interview Q5: titre at 200 mmol/kg, logP 2.5, M 150</td>
+<td>10^2.5 = 316.2; 0.200/316.2 = 0.6325 mM; ×150 = 0.0949 g/L</td>
+<td>0.095 g/L ÷ 150 = 0.633 mM; ×316.2 = 200 mmol/kg</td>
+<td>yes — back-substitution</td>
+</tr>
+<tr class="odd">
+<td>Measured yield gain, Yi et al.</td>
+<td>41/33 = 1.242, a 24.2% relative gain</td>
+<td>41 − 33 = 8 percentage points on a 33-point base = 24.2%</td>
+<td>yes — same-formula</td>
+</tr>
+<tr class="even">
+<td>Measured rate loss, <em>ptsHIcrr</em></td>
+<td>0.1/0.7 = 0.143, a 7.0-fold loss</td>
+<td>0.7/0.1 = 7.0</td>
+<td>yes — rearrangement</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Calculated figure.</strong> Figure 15.5 was not drawn. The figure that would have carried idea 1 quantitatively is the aqueous titre at which the membrane reaches its critical loading, plotted against logP: a straight line on a log axis, computed as C = L_crit/10^logP × M. Its coordinates were computed and checked — at logP 2.4 the formula gives 0.0796 g/L, and the independent route 0.200/251.19 mol/kg-per-litre = 0.796 mM × 100 g/mol = 0.0796 g/L ✓ — but the line’s position depends entirely on L_crit, which is a scenario value with no source, so the whole figure would have been a plot of an unbased number dressed as a function. Per the figure rules, it is not drawn; WE-1 states the same relation in two worked points instead, where the undefended input is visible at its place. What would have to be measured to draw it: the membrane loading at which a stated readout — proton-motive force, or growth rate — falls by half, for at least three compounds spanning logP in one host, with cellular lipid content measured in the same experiment.</p>
+<p><strong>Figures drawn.</strong> Both are schematic, so neither has plotted coordinates to check. Figure 15.4 claims only the relay order and the three-row PEP ledger (+2, −1, 1), which is exact given the mechanism. Figure 15.6 claims only a boundary and the four requirements listed in idea 6.</p>
+<p><strong>[verify] numbers, grouped.</strong> <em>Order-of-magnitude inputs with no source here:</em> cellular phospholipid fraction 8–9% of dry weight; growth-associated ATP demand ~10² mmol/gDW; bilayer thickness ~4 nm (draft). <em>Scenario values that look like measurements and are not:</em> the 200 mmol/kg and 150 mmol/kg critical membrane loadings; the product molar masses and logP values in idea 1, WE-1, WE-2, P1 and self-check Q5; all idea 5 process inputs. <em>Condition-dependent — check BioNumbers before citing:</em> phospholipid fraction, and the specific growth rates quoted as wild-type values. <em>Carried from other weeks without re-derivation:</em> the 2 ATP-equivalents per NADPH convention (week 10), the 2 NADPH per carbon released by the oxidative branch (week 10), the ATP-equivalent convention itself (week 8).</p>
+<p><strong>Citation provenance.</strong> The Sources table has 28 entries (revision 1 corrected the earlier count of 25 to 27; revision 2 added the verified Jiang et al. 2001 c₁₀-ring source carried from week 12). Entries were retrieved 2026-11-22; none came from the context pack’s SOURCES appendix, which has no entry on membranes, transport or the PTS. Revision 1 replaced the misresolved H⁺/ATP entry with Steigmiller et al. 2008 for the thermodynamic 4.0 ± 0.3 value, and revision 2 supplied Jiang et al. 2001 (doi:10.1073/pnas.081424898) for the structural c₁₀ value of 10/3. The author list of doi:10.1073/pnas.2220816120 was not retrieved. The authors of doi:10.1186/s13068-026-02764-4 came from a page summary and need confirming. All 28 are outside the pack’s SOURCES and await the course owner’s approval.</p>
+<h3 id="change-log">Change log</h3>
+<ul>
+<li><p><strong>Figure 15.4</strong> drawn as inline SVG at core idea 4, where the draft placed its placeholder. Caption preserved verbatim: “Glycolysis yields two PEP per glucose and PTS uptake spends one of them. For any product drawing on PEP the stoichiometric ceiling halves, so replacing the PTS with a permease and a kinase is a yield intervention with an ATP price rather than a transport detail.” Number unchanged. Placeholder line retained above the drawn figure, as in earlier modules. Class note added: schematic, no data.</p></li>
+<li><p><strong>Figure 15.6</strong> new, continuing from the highest draft number, at core idea 6. Schematic; no data. The number 15.5 is deliberately unused — see the Verification note on the figure that was not drawn.</p></li>
+<li><p>The draft’s figure numbering has no 15.1, 15.2, 15.3 or 15.5. The gaps are kept and nothing was renumbered.</p></li>
+<li><p><strong>Draft numbers kept unchanged:</strong> bilayer ~4 nm; alcohols above about C4 as the toxicity threshold; C16 costing 8 acetyl-CoA, 7 ATP and 14 NADPH; two NADPH per round; one ATP per solute for primary active transport; one H⁺ per solute for secondary active transport; one PEP per glucose for the PTS; 2 PEP per glucose from glycolysis; the ceiling halving from 2 to 1 mol per mol; 1 ATP for glucokinase; the 8 g/L hydrophobic-product example in self-check Q2.</p></li>
+<li><p><strong>Draft numbers corrected or refined in place:</strong> the heading “Four transport modes” (which then described five) was corrected to “Five transport modes”; and the draft’s “at the cost of one ATP” / “1 ATP short” for the PTS replacement was expanded in place to include the imported proton and the forgone pyruvate-kinase ATP (1.30 ATP per glucose in all when both PEP go to product, derived in the anchor’s ledger).</p></li>
+<li><p><strong>Measured values added beside draft statements, not replacing them:</strong> Yi et al.’s 33% against 41% mol/mol beside the draft’s claim that the replacement pays aerobically; the 0.7 → 0.1 h⁻¹ and 0.03 h⁻¹ growth rates beside the draft’s “uptake rate usually falls”; 110 mM intracellular against 60 mM extracellular isoleucine beside the draft’s claim that product accumulates intracellularly above the measured titre; the 43-pump screen’s five-of-seven result beside the draft’s “screening problem”; the sixfold fatty-acid-synthesis increase beside the draft’s claim about carboxylase overexpression.</p></li>
+<li><p><strong>Preserved in place and unaltered:</strong> the draft’s framing paragraph; all six core-idea headings and their text; the worked anchor’s narrative and its “Assumptions behind this calculation” list; the reading map table’s seven draft rows in their original order, with five retrieved primary-source rows appended; the three draft misconceptions as the first three of six; the three draft self-check questions as the first three of six; the transfer prompt including its “mark unknown, do not assume” rule; the teach-back block and its tracker reference.</p></li>
+<li><p><strong>Sections added:</strong> title line, epigraph and framing question; core route and on-the-numbers blocks; claim/mechanism/number/failure/links blocks under each core idea; the transport-mode comparison table in idea 3; the anchor’s header, tagged givens, ledger table, independent check, measurement comparison and “what this does not establish”; three misconceptions; three self-check questions including two interview-style; WE-1 and WE-2; the three-problem set with worked solutions in a separate block; Frontier; three retrieval questions; portfolio artifact; Sources table; this appendix.</p></li>
+<li><p><strong>Revision 1 (applied by the audit assistant from audit 1, not by the author; a fresh reviewer is needed).</strong> Corrected the proton price in the ledger from 0.333 to 0.30 (the cost of doubling the PEP delivered is 1.30, not 1.33); replaced the H⁺/ATP citation whose DOI resolved to a different paper; recast the partition coefficient as an upper bound with the regression spread; scoped the inside-versus-outside diagnostic to charged products and added the lipophile correction; added the kinase to the ATP-driven import; corrected “isopentenol” to “isopentanol”; restored the numbers rule and the anchor rule verbatim; corrected the draft’s “Four transport modes”; relabelled the verification routes; completed three citations. Not changed: P1 and interview question 5 still repeat WE-1’s procedure with new numbers, and WE-1 still reuses idea 1’s inputs.</p></li>
+<li><p><strong>Figures 15.4 and 15.6</strong> redrawn in revision 1 for legibility (the first drawings overlapped labels and arrows; 15.4 boxed EIIC too small to read); the wiring, ledger counts and class note are unchanged.</p></li>
+<li><p><strong>Revision 2 (targeted audit fixes).</strong> Seven fixes applied against revision 1: (i) corrected the leftover “0.33 ATP” in Core Idea 4’s failure modes to 0.30 ATP; (ii) fixed the inverted proton-to-ATP ratio in Core Idea 3’s transport table to 1/(H⁺/ATP) ATP per proton (≈ 0.30 ATP at 10/3); (iii) aligned the Core route outcome sentence with the Extension’s Frontier critique; (iv) relabelled the first Verification row from “independent” to “rearrangement”; (v) added the progress-tracker table under Portfolio output and progress tracker; (vi) supplied Jiang, Hermolin &amp; Fillingame 2001 (doi:10.1073/pnas.081424898) for the structural c₁₀ value of 10/3 and reconciled R2 with week 12’s 4.3 convention; and (vii) resolved the contradictory Change log bullet on in-place draft corrections while keeping the author-side appendix at the end of the file.</p></li>
+</ul>
 </body>
 </html>

@@ -1,650 +1,1012 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Week 7 — Nucleic acids and the central dogma — Metabolic engineering</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
-
-<style>:root{color-scheme:light;--paper:#FAF6EF;--ink:#211A12;--ink-2:#4A3C2C;--ink-3:#8A7458;
---line:#DFD2BE;--line-2:#EDE4D5;--broth:#9A6B1F;--broth-soft:#F6ECD9;
---serif:"Newsreader",Georgia,serif;--sans:"Public Sans",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#15120D;--ink:#F1E9DC;--ink-2:#CBBCA6;
---ink-3:#948872;--line:#352C22;--line-2:#2A231B;--broth:#D7A95C;--broth-soft:#241D14}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.6;
-padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-.wrap{max-width:840px;margin:0 auto;padding:40px 22px 90px}
-h1{font-family:var(--serif);font-size:clamp(28px,5vw,42px);line-height:1.1;font-weight:600;margin:0 0 6px;letter-spacing:-.02em}
-h2{font-family:var(--serif);font-size:26px;font-weight:600;margin:46px 0 10px;letter-spacing:-.01em;padding-bottom:7px;border-bottom:1px solid var(--line)}
-h3{font-family:var(--serif);font-size:20px;font-weight:600;margin:30px 0 4px;color:var(--broth)}
-h4{font-size:14px;font-weight:650;margin:18px 0 4px;color:var(--ink-3);letter-spacing:.02em;text-transform:uppercase}
-p{margin:0 0 12px;max-width:74ch}
-em{color:var(--ink-2)}
-ul{margin:0 0 14px;padding-left:1.15em;max-width:74ch}
-li{margin:.3em 0}li::marker{color:var(--ink-3)}
-hr{border:0;border-top:1px solid var(--line);margin:40px 0}
-strong{font-weight:650}
-table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:14px}
-th{text-align:left;font-weight:600;color:var(--ink-3);font-size:12.5px;padding:7px 9px;border-bottom:1.5px solid var(--line)}
-td{padding:8px 9px;border-bottom:1px solid var(--line-2);vertical-align:top}
-tr:nth-child(even) td{background:var(--broth-soft)}
-
-figure.fig{margin:22px 0 26px;padding:0;max-width:100%}
-figure.fig svg{width:100%;height:auto;display:block;background:var(--card);
-  border:1px solid var(--line-2);border-radius:10px;padding:8px 10px}
-figure.fig figcaption{font-size:13px;color:var(--ink-3);margin-top:8px;max-width:74ch;line-height:1.5}
-figure.fig .figtitle{font-family:var(--serif);font-size:15px;color:var(--ink-2);margin-bottom:6px}
-figure.fig .fig-dark{display:none}
-@media (prefers-color-scheme: dark){
-  figure.fig .fig-light{display:none}
-  figure.fig .fig-dark{display:block}
-}
-@media print{figure.fig{break-inside:avoid;page-break-inside:avoid}
-  figure.fig .fig-dark{display:none !important}
-  figure.fig .fig-light{display:block !important}}
-
-@media print{body{background:#fff}.wrap{padding:0;max-width:none}h2,h3{page-break-after:avoid}}</style><script>try{var t=localStorage.getItem("me.theme");if(t&&t!=="auto")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 7 — Nucleic acids and the central dogma</title>
 <style>
-/* ============================================================
-   COURSE LIBRARY — Apple document shell
-   ============================================================ */
-:root{
-  color-scheme:light;
-  --paper:#FFFFFF;--surface:#F5F5F7;--card:#FFFFFF;--fill:#F5F5F7;
-  --ink:#1D1D1F;--ink-2:#6E6E73;--ink-3:#6E6E73;
-  --line:rgba(0,0,0,.14);--line-2:rgba(0,0,0,.08);
-  --broth:#0071E3;--broth-soft:rgba(0,113,227,.10);
-  --nav-bg:rgba(255,255,255,.84);
-  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --serif:var(--sans);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --paper:#000000;--surface:#1C1C1E;--card:#2C2C2E;--fill:#2C2C2E;
-    --ink:#F5F5F7;--ink-2:#A1A1A6;--ink-3:#8E8E93;
-    --line:rgba(255,255,255,.16);--line-2:rgba(255,255,255,.09);
-    --broth:#5AA9FF;--broth-soft:rgba(10,132,255,.18);
-    --nav-bg:rgba(0,0,0,.74);
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --paper:#000000;--surface:#1C1C1E;--card:#2C2C2E;--fill:#2C2C2E;
-  --ink:#F5F5F7;--ink-2:#A1A1A6;--ink-3:#8E8E93;
-  --line:rgba(255,255,255,.16);--line-2:rgba(255,255,255,.09);
-  --broth:#5AA9FF;--broth-soft:rgba(10,132,255,.18);
-  --nav-bg:rgba(0,0,0,.74);
-}
+:root{--ink:#1a1a1a;--mut:#555;--line:#d6d6d6;--bg:#fff}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-body{
-  margin:0;background:var(--paper);color:var(--ink);
-  font-family:var(--sans);font-size:17px;line-height:1.62;letter-spacing:-.011em;
-  padding:0;
-}
-.docbar{
-  position:sticky;top:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:8px max(24px,calc((100vw - 1180px)/2));
-  background:var(--nav-bg);
-  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
-  border-bottom:1px solid var(--line-2);
-}
-.docback{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2);font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap}
-.docback:hover{color:var(--broth)}
-.appearance{display:inline-flex;gap:2px;padding:2px;background:var(--fill);border-radius:980px}
-.appearance button{border:0;background:none;color:var(--ink-2);font:inherit;font-size:12px;font-weight:500;line-height:1;padding:6px 11px;border-radius:980px;cursor:pointer}
-.appearance button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.wrap{max-width:900px;margin:0 auto;padding:64px 24px 96px}
-body h1{
-  font-family:var(--sans);font-size:clamp(42px,6.2vw,64px);line-height:1.04;letter-spacing:-.04em;
-  font-weight:700;margin:0 0 16px;max-width:18ch;color:var(--ink);
-}
-.doc-kicker{font-size:13px;font-weight:500;letter-spacing:0;color:var(--ink-2);margin:0 0 12px}
-body h1 + p{font-size:20px;line-height:1.55;color:var(--ink-2);max-width:68ch;margin:0 0 18px}
-body h1 + p strong{color:var(--ink);font-weight:600}
-body h2{
-  font-family:var(--sans);font-size:32px;line-height:1.15;letter-spacing:-.03em;font-weight:600;
-  color:var(--ink);margin:64px 0 14px;padding:0;border:0;
-}
-body h3{font-family:var(--sans);font-size:22px;line-height:1.25;letter-spacing:-.02em;font-weight:600;color:var(--ink);margin:36px 0 8px}
-body h4{font-size:14px;line-height:1.4;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink-2);margin:24px 0 6px}
-body p{margin:0 0 14px;max-width:72ch}
-body ul,body ol{margin:0 0 16px;padding-left:1.25em;max-width:72ch}
-body li{margin:.32em 0}
-body li::marker{color:var(--ink-3)}
-body strong{font-weight:600;color:var(--ink)}
-body em{color:var(--ink)}
-body a{color:var(--broth);text-decoration:underline;text-underline-offset:2px}
-body a:hover{text-decoration:underline}
-body hr{border:0;border-top:1px solid var(--line-2);margin:56px 0}
-body table{border-collapse:collapse;width:100%;margin:22px 0 30px;font-size:15px;line-height:1.45}
-body th{text-align:left;font-weight:600;font-size:12.5px;color:var(--ink-2);padding:10px 12px;background:var(--surface);border-bottom:1px solid var(--line)}
-body td{padding:11px 12px;border-bottom:1px solid var(--line-2);vertical-align:top}
-body tr:nth-child(even) td{background:transparent}
-body figure.fig{margin:32px 0 36px;padding:0;max-width:100%}
-body figure.fig svg{width:100%;height:auto;display:block;background:var(--surface);border:0;border-radius:20px;padding:18px}
-body figure.fig figcaption{font-size:13px;color:var(--ink-2);margin-top:10px;max-width:72ch;line-height:1.5}
-body figure.fig .figtitle{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px}
-body pre{background:var(--surface);border:1px solid var(--line-2);border-radius:16px;padding:18px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:1.55;margin:20px 0 24px}
-body code{font-family:var(--mono);font-size:.88em;background:var(--surface);border-radius:6px;padding:.12em .35em}
-body pre code{background:none;padding:0;font-size:inherit}
-body blockquote{margin:24px 0;padding:2px 0 2px 18px;border-left:3px solid var(--broth);color:var(--ink-2)}
-:root[data-theme="dark"] .fig-light{display:none!important}
-:root[data-theme="dark"] .fig-dark{display:block!important}
-:root[data-theme="light"] .fig-dark{display:none!important}
-:root[data-theme="light"] .fig-light{display:block!important}
-.docfoot{max-width:900px;margin:0 auto;padding:24px 24px 64px;border-top:1px solid var(--line-2);display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--ink-3)}
-.docfoot a{color:var(--ink-2);text-decoration:none}
-.docfoot a:hover{color:var(--broth)}
-@media (max-width:700px){
-  .docbar{padding:8px 16px}
-  .wrap{padding:40px 18px 80px}
-  body h1{font-size:clamp(38px,11vw,48px)}
-  body h1 + p{font-size:18px}
-  body h2{font-size:28px;margin-top:52px}
-  body h3{font-size:20px}
-  body p,body li{font-size:16.5px}
-  body table{font-size:14px}
-  body th,body td{padding:9px 9px}
-  .docfoot{padding:20px 18px 50px;flex-direction:column;gap:6px}
-}
+body{background:var(--bg);color:var(--ink);margin:0;padding:3rem 1.5rem 6rem;
+ font:16px/1.65 Georgia,"Iowan Old Style","Times New Roman",serif}
+main{max-width:46rem;margin:0 auto}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 .4rem;letter-spacing:-.01em}
+h2{font-size:1.35rem;margin:3rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+h3{font-size:1.15rem;margin:2.2rem 0 .6rem}
+h4{font-size:1rem;margin:1.8rem 0 .5rem;color:var(--mut);letter-spacing:.02em}
+p,li{overflow-wrap:break-word}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+blockquote{margin:1rem 0;padding:.6rem 0 .6rem 1rem;border-left:3px solid var(--line);
+ color:var(--mut);font-size:.95rem}
+table{border-collapse:collapse;width:100%;margin:1.2rem 0;font-size:.9rem;
+ font-family:-apple-system,Segoe UI,Roboto,sans-serif}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:#f4f4f4;font-weight:600}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;
+ background:#f2f2f2;padding:.1em .3em;border-radius:3px}
+svg{display:block;width:100%;height:auto;max-width:42rem;margin:1.4rem auto .4rem}
+ol,ul{padding-left:1.4rem}
+li{margin:.3rem 0}
+li>ul{margin:.3rem 0}
 @media print{
-  .docbar,.appearance,.docfoot{display:none!important}
-  body{background:#fff;color:#000;font-size:11pt}
-  .wrap{max-width:none;padding:0}
-  body h1{font-size:28pt;max-width:none}
-  body h2{font-size:16pt;page-break-after:avoid}
-  body h3{font-size:13pt;page-break-after:avoid}
-  body a{color:#000;text-decoration:none}
-  body table,body figure{break-inside:avoid}
+ body{padding:0;font-size:10.5pt}
+ main{max-width:none}
+ h2,h3,h4{page-break-after:avoid;break-after:avoid}
+ svg,table,blockquote{page-break-inside:avoid;break-inside:avoid}
+ svg{max-width:100%}
 }
-
-
-.index-actions{margin:18px 0 36px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-.index-actions a{font-size:14px;font-weight:500;color:var(--broth);text-decoration:none}
-.index-actions a:hover{text-decoration:underline}
-.phaseh{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-size:24px!important;margin:52px 0 2px!important;letter-spacing:-.02em}
-.phaseh span{font-size:12px;font-weight:400;color:var(--ink-3);letter-spacing:0;white-space:nowrap}
-.weeklist{border-top:1px solid var(--line-2);margin-bottom:8px}
-.weekrow{display:flex;align-items:center;gap:14px;min-height:50px;padding:10px 4px;border-bottom:1px solid var(--line-2);text-decoration:none;color:var(--ink)}
-.weekrow:hover{background:var(--surface)}
-.wnum{width:28px;flex:none;font-size:12px;font-weight:600;color:var(--broth);font-variant-numeric:tabular-nums}
-.wtitle{flex:1;font-size:16.5px;font-weight:500;line-height:1.35}
-.warrow{flex:none;color:var(--ink-3);font-size:16px}
-.weeknav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:52px 0 0;padding-top:22px;border-top:1px solid var(--line-2);font-size:14px}
-.weeknav a{color:var(--broth);text-decoration:none;font-weight:500}
-.weeknav a:hover{text-decoration:underline}
-.weeknav .idx{color:var(--ink-2);font-weight:400}
-.weeknav .empty{visibility:hidden}
-.case-h{max-width:22ch}
-.protocol{max-width:72ch}
-.protocol li{margin:.55em 0}
-.protocol h2{margin-top:38px}
-@media (max-width:700px){.phaseh{font-size:21px!important;margin-top:42px!important}.wtitle{font-size:15.5px}.weeknav{font-size:13px;gap:8px}}
-@media print{.weeknav,.index-actions{display:none!important}}
-</style>
-<style>.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}</style>
-</head><body>
-<header class="docbar"><a class="docback" href="index.html">&#8592; Lecture index</a><div class="appearance" role="group" aria-label="Appearance">
-<button type="button" data-appearance="auto" aria-pressed="true">Auto</button>
-<button type="button" data-appearance="light" aria-pressed="false">Light</button>
-<button type="button" data-appearance="dark" aria-pressed="false">Dark</button>
-</div></header>
-<main class="wrap">
-<p class="doc-kicker">Week 7 of 55 &middot; Molecular foundations &middot; <strong class="tier-badge">Core</strong></p>
-<h1>Nucleic acids and the central dogma</h1>
-<h2 class="sr-only">Week content</h2>
+@page{size:A4;margin:18mm 16mm}
+</style></head><body>
+<p id="module-return" style="max-width:46rem;margin:0 auto 2rem;font:13px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif"><a href="../metabolic-engineering-tracker.html" style="color:#555">← Course tracker</a> &middot; <a href="index.html" style="color:#555">All weeks</a></p><main>
+<h1>Week 7 — Nucleic acids and the central dogma</h1>
+<p><em>The information layer as four independent dials between a gene and a working enzyme, why translation initiation is usually the narrow one, and why transcript abundance is a weak predictor of flux</em></p>
+<blockquote>
+<p>You put a gene into a host and measure plenty of transcript and almost no activity. Which of the four steps between gene and folded enzyme failed, and what is the cheapest experiment that tells you?</p>
+</blockquote>
 <p>The information layer, studied for what it does to your pathway rather than for its own sake. Four dials sit between a gene and a working enzyme — transcript level, translation initiation, elongation rate, and folding or degradation — and phase 6 turns all four. The week closes with Paper 1, so budget two sessions for consolidation and two for the examination.</p>
+<p><strong>Core route — 6 h.</strong> Core ideas 1 to 5, the worked anchor, the six misconceptions, the six self-check questions, the transfer prompt, the teach-back, and the Frontier critique written out — Paper 1, the week's closing examination. Of the four sessions this assumes, two go to the content and two to Paper 1. Finishing these meets the week's four outcomes: you can state each dial's mechanism, work the transcript and protein budget, critique the Frontier paper, and name the question it opens.</p>
+<p><strong>Extension — 4 h, optional.</strong> WE-1 and WE-2, the problem set, the retrieval questions, and the expression-budget notebook of the portfolio section. Take WE-1 first if you take only one: the self-check's estimate question rests on its budget.</p>
+<p><strong>On the numbers.</strong> Every number in these modules — ribosome counts, pool sizes, half-lives, turnover times — is written from working knowledge and is an order-of-magnitude figure. Before any of them enters a notebook, a figure or a proposal, check it against BioNumbers or the primary source and cite that, not these notes. Treat the modules as a map of what matters and a scaffold for reasoning; treat the textbooks and the databases as the authority for values.</p>
+<p>Every worked anchor states the assumptions it rests on, and every figure built from simulated rather than measured values says so in its title. Treat a calculation here as a conditional inference, not a result.</p>
+<p><strong>In this module.</strong> Numbers tagged [constant] or derived from inputs stated at their place are arithmetic on those inputs, not independent measurements. Inputs labelled [scenario] are chosen to show a behaviour; they are not measurements of any gene, transcript or host. Numbers carrying a citation are measured values from the cited paper, and sixteen of the seventeen papers cited here sit outside the context pack's SOURCES list — see the Sources section.</p>
+<hr />
 <h3>Core ideas</h3>
 <p><strong>1. Transcription in bacteria, in the detail you will actually use</strong></p>
 <p>RNA polymerase holoenzyme is core plus a sigma factor; the sigma determines promoter recognition, so swapping sigma factors switches whole regulons. A σ70 promoter has a −35 and a −10 hexamer with a spacer, and promoter strength is largely how well those elements match consensus — which is why promoter libraries are built by mutating them. Termination is either intrinsic, via a GC-rich hairpin followed by a U-tract, or Rho-dependent. What matters for engineering: promoter strength spans perhaps 1,000-fold across a good library; terminators are not perfect and read-through into downstream genes is a real and frequently unnoticed artefact; and transcription and translation are coupled in bacteria, so a stalled ribosome can terminate transcription prematurely.</p>
+<p><strong>Claim.</strong> A promoter is not a number attached to a DNA fragment; it is the rate at which a particular holoenzyme initiates on a particular sequence in a particular growth state, and the three can all move without the sequence changing. Two consequences follow for anything you build: a promoter characterised in one host and medium does not carry its value into another, and the boundaries of a transcription unit are set by terminator efficiency rather than by the construct map [causal hypothesis for any named promoter; the mechanism below is standard].</p>
+<p><strong>Mechanism.</strong> Initiation is a competition for a limited pool of holoenzyme. Sigma factors compete for the same core polymerase, so the apparent strength of a σ70 promoter falls when a stress sigma is induced — a change in the measuring instrument, not in the promoter. Hexamer matches to consensus set how long the closed complex survives and how readily it opens, which is why a handful of substitutions spans orders of magnitude. At the other end, an intrinsic terminator works by folding a hairpin faster than the polymerase can move past it, and folding is a race, so termination is probabilistic: some fraction of polymerases read through and transcribe whatever lies downstream. Because bacterial translation starts on a transcript still being made, a ribosome stalled near the 5′ end exposes the nascent RNA to Rho, so a translation problem shows up as a transcription problem. Proshkin et al. measured this directly: slowing or accelerating ribosomes changes the speed of RNA polymerase to match, and genes with more rare codons are transcribed more slowly, which they attribute to the trailing ribosome preventing polymerase backtracking (doi:10.1126/science.1184939).</p>
+<p><strong>One number.</strong> Take a terminator that stops 90% of polymerases [scenario] placed after a promoter 100-fold stronger than a weak native promoter [scenario]. The 10% that read through deliver 0.10 × 100 = <strong>10 times</strong> the weak promoter's transcript to the gene downstream — a strong unintended expression of a gene you did not mean to touch, which is why read-through is "frequently unnoticed" rather than small. Terminators in series multiply, because a polymerase must read through each in turn to reach the next: three such terminators let 0.10³ = <strong>0.1%</strong> of initiations through all three, and at 99% each, 10⁻⁶. That holds only if the escapes are independent [scenario] [verify], and they may not be — a polymerase that has escaped once may be more prone to escape again — so 0.1% is a bound on what a tandem can achieve, not a prediction. The 27% that 1 − 0.9³ gives answers a different question: the chance that at least one of three separate transcription units, each ending in one 90% terminator, leaks into its neighbour. The 90% figure — a 10-fold reduction — is not pessimistic, although the measured sets bracket it only loosely: across 582 natural and synthetic <em>E. coli</em> terminators, Chen et al. found that only about 40 reduced downstream expression more than 50-fold, which is 98% termination rather than 90%, and a companion set of 61 spans roughly 800-fold in termination efficiency (doi:10.1038/nmeth.2515; doi:10.1093/nar/gkt163). Neither paper's distribution around 90% is reproduced here [verify]. Pick a terminator from a measured set, and measure the gene downstream.</p>
+<p><strong>How it fails.</strong> The picture above is σ70-centric and <em>E. coli</em>-centric. Promoter architecture, sigma complement and the balance between intrinsic and Rho-dependent termination differ across bacteria [verify per host], and the 1,000-fold library span is a property of a particular library in a particular reporter context [OoM] [verify]. Characterising a promoter with a fluorescent reporter measures the promoter together with that reporter's own initiation and folding behaviour, so the number does not transfer to your gene (idea 2); the libraries that establish the span are built and read exactly that way (Alper et al., error-prone PCR on one constitutive promoter, in <em>E. coli</em> and in yeast, doi:10.1073/pnas.0504604102). The coupling mechanism is itself contested: Zhu et al. find transcription elongation speed maintained when translation is blocked or dissociated by a nonsense mutation, and argue the coordination is indirect, through (p)ppGpp, with Rho-mediated premature termination as the consequence of losing it (doi:10.1038/s41564-019-0543-1). Both groups agree on what you will observe — a translation defect costing you full-length transcript — and disagree on why. And a promoter's strength relative to others can reverse between growth phases, so a library ranked in exponential phase can be mis-ranked in the production phase.</p>
+<p><strong>Links.</strong> Week 6 (regulation of enzyme activity is the fast loop; transcription is the slow one, and R1 maps the two), week 19 (annotation does not reliably locate promoters or terminators), week 34 (promoter libraries, insulation and burden, where this idea becomes a design method), week 35 (editing the chromosome instead of carrying a plasmid), week 36 (sigma factors and engineered regulators as sensors), week 39 (transcriptomics measures the output of this step and nothing further).</p>
 <p><strong>2. Translation initiation is the usual bottleneck</strong></p>
-<p>The ribosome binds the Shine-Dalgarno sequence roughly 8–13 bases upstream of the start codon, and initiation rate depends on how accessible that region is — meaning the mRNA&#x27;s secondary structure around the start matters as much as the SD sequence itself. This is why computational RBS design predicts expression better than promoter strength does, and why the first thing to vary in a tuning library is the 5′ untranslated region. A practical consequence worth internalising: the same RBS in front of a different gene gives a different expression level, because the folding of the start region depends on the downstream sequence. Context dependence is not noise; it is the mechanism.</p>
+<p>The ribosome binds the Shine-Dalgarno sequence roughly 8–13 bases upstream of the start codon, and initiation rate depends on how accessible that region is — meaning the mRNA's secondary structure around the start matters as much as the SD sequence itself. This is why computational RBS design predicts expression better than promoter strength does, and why the first thing to vary in a tuning library is the 5′ untranslated region. A practical consequence worth internalising: the same RBS in front of a different gene gives a different expression level, because the folding of the start region depends on the downstream sequence. Context dependence is not noise; it is the mechanism.</p>
+<p><svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two 5-prime regions, one with an accessible Shine-Dalgarno sequence and one with it sequestered in a hairpin">
+<title>Figure 7.5 — Schematic: an accessible Shine-Dalgarno sequence against one sequestered by pairing with the start of the coding sequence</title>
+<g font-family="sans-serif" font-size="12" fill="#555">
+<text x="20" y="22" font-size="13">A — SD accessible: initiation proceeds</text>
+<path d="M40 70H560" stroke="#777" stroke-width="2.5" fill="none"/>
+<text x="20" y="62">5′</text><text x="565" y="74">3′</text>
+<rect x="150" y="58" width="70" height="24" fill="#ddd" stroke="#777"/>
+<text x="185" y="74" text-anchor="middle">SD</text>
+<rect x="250" y="58" width="46" height="24" fill="#bbb" stroke="#777"/>
+<text x="273" y="74" text-anchor="middle">AUG</text>
+<rect x="296" y="58" width="240" height="24" fill="none" stroke="#777" stroke-dasharray="4 3"/>
+<text x="416" y="74" text-anchor="middle">coding sequence</text>
+<circle cx="215" cy="112" r="26" fill="none" stroke="#777" stroke-width="2.5"/>
+<text x="215" y="117" text-anchor="middle">30S</text>
+<path d="M215 86V82" stroke="#777" stroke-width="2.5"/>
+<text x="250" y="117">binds, start codon positioned</text>
+<text x="20" y="175" font-size="13">B — same SD, different downstream sequence: SD paired, initiation fails</text>
+<path d="M40 225H150" stroke="#777" stroke-width="2.5" fill="none"/>
+<text x="20" y="217">5′</text>
+<path d="M150 225 C165 225 172 206 186 206 L236 206 C252 206 258 225 272 225 L296 225" stroke="#777" stroke-width="2.5" fill="none"/>
+<path d="M150 243 C165 243 172 262 186 262 L236 262 C252 262 258 243 272 243 L296 243" stroke="#777" stroke-width="2.5" fill="none"/>
+<path d="M190 206V262M205 206V262M220 206V262M235 206V262" stroke="#777" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="212" y="199" text-anchor="middle">SD paired with first codons</text>
+<path d="M296 234H560" stroke="#777" stroke-width="2.5" fill="none"/>
+<rect x="300" y="222" width="46" height="24" fill="#bbb" stroke="#777"/>
+<text x="323" y="238" text-anchor="middle">AUG</text>
+<text x="400" y="238">coding sequence</text>
+<text x="565" y="238">3′</text>
+<circle cx="110" cy="285" r="14" fill="none" stroke="#777" stroke-width="2"/>
+<text x="110" y="290" text-anchor="middle" font-size="11">30S</text>
+<path d="M100 275 118 295M118 275 100 295" stroke="#777" stroke-width="2"/>
+<text x="134" y="290">no accessible site: initiation rate falls although the SD sequence is identical</text>
+</g></svg></p>
+<p><strong>Figure 7.5 — Schematic.</strong> <em>Caption:</em> The same Shine-Dalgarno sequence in front of two different genes. In B the first codons of the coding sequence pair with the SD region, so the site the 30S subunit must reach is folded away. Nothing about the SD sequence, the promoter or the protein has changed. <strong>Class: schematic — no data.</strong> It draws only what the caption claims: that pairing with downstream sequence can occlude an unchanged site. Base pairs are drawn as a generic stem, not as any real sequence, and no free energy, rate or expression level is implied by the drawing.</p>
+<p><strong>Claim.</strong> Initiation rate is set by the concentration of <em>accessible</em> start regions, not by the concentration of transcripts. Accessibility is a folding equilibrium involving sequence on both sides of the start codon, so the 5′ UTR and the first codons of the gene form one functional unit. This makes initiation the step that refuses to be characterised once and reused [derived from the equilibrium below]. That it also has the widest usable range of the four is not derivable from the equilibrium: it is Figure 7.4's assertion [OoM] [verify]. The comparison against promoter strength is likewise a benchmark claim rather than a derived one, and is tagged [verify] where it appears.</p>
+<p><strong>Mechanism.</strong> The 30S subunit, with initiator tRNA and the initiation factors, must base-pair its 16S rRNA anti-SD with the SD and seat the start codon in the P site. A hairpin that includes the SD or the start codon is in equilibrium with the open form, and only the open form is competent. So the effective initiation rate is the intrinsic rate times the fraction of molecules open at any moment. Because the hairpin's stability depends on whatever the SD region can pair with, and the nearest available partner is the beginning of the gene, changing the gene changes the dial without changing the dial's setting. Salis et al. built the biophysical model of exactly this and reported it accurate to within a factor of 2.3 across a 100,000-fold range, and it correctly predicted that one site reused in front of a different gene gives a different expression level (doi:10.1038/nbt.1568).</p>
+<p><strong>One number.</strong> Treat accessibility as a two-state equilibrium with folding free energy ΔG_fold, so the accessible fraction is 1/(1 + exp(−ΔG_fold/RT)), and take RT = 2.579 kJ mol⁻¹ at 310.15 K [constant, rounded]. A marginal hairpin at ΔG_fold = −5 kJ/mol leaves 12.6% accessible; one at −15 kJ/mol leaves 0.30%. That is a <strong>42-fold</strong> loss of initiation from roughly two extra base pairs of stem [scenario; the per-pair free energy is [verify]], with no change to the SD, the promoter, the protein sequence or the transcript level. Silent substitutions in the first few codons move the same dial, which is why they are a standard tuning lever rather than a cosmetic change. Kudla et al. put a number on it: 154 GFP genes differing only at synonymous sites spanned <strong>250-fold</strong> in protein, and the predictor was the folding energy of the 5′ mRNA region, not codon adaptation (doi:10.1126/science.1170160).</p>
+<p><strong>How it fails.</strong> The two-state treatment is a caricature: real 5′ regions have many partly folded states, co-transcriptional folding means the structure that matters may never be the equilibrium one, and the ribosome itself can unwind weak structure, so the equilibrium fraction is a bound rather than a rate. The numbers above are therefore illustrative of a mechanism, not predictions. Calculators built on this physics are good enough to rank variants and not good enough to hit a target, which is why the 5′ UTR is varied as a library (P2) rather than computed once. And the claim that initiation prediction beats promoter strength as a predictor is a benchmark result about particular datasets; the quantity that settles it is the variance in log protein explained by each, measured on the same constructs. The engineering answer to context dependence is not a better prediction but an insulating architecture: Mutalik et al.'s bicistronic design places the gene's start inside a short upstream cistron, and with it arbitrary genes hit a twofold target window about 93% of the time across a 1,000-fold range (doi:10.1038/nmeth.2404).</p>
+<p><strong>Links.</strong> Week 3 (RNA folding is the same physics as protein folding: marginal stabilities of a few kJ/mol decide the outcome), week 4 (the output of this step is a folded active site, not a polypeptide; see R2), week 32 (how a 5′ UTR library is actually built), week 34 (RBS calculators, bicistronic designs and insulators as the engineering answer to context dependence), week 37 (changing the protein's N-terminus changes both folding and the structure of its own start region), week 38 (sequence-to-function models trained on exactly this problem).</p>
 <p><strong>3. Elongation, codon usage, and what rare codons actually do</strong></p>
-<p>Each codon is read by a tRNA whose abundance varies hugely. A rare codon stalls the ribosome, which slows elongation, causes queuing, raises the chance of premature termination and of co-translational misfolding, and can deplete the rare tRNA pool to the host&#x27;s detriment. Codon adaptation indices quantify how well a gene matches the host&#x27;s tRNA pool. Two cautions: codon optimisation is not a universal fix, because some slow codons are functional — rare-codon clusters can act as folding pauses — and optimisation algorithms can accidentally introduce strong secondary structure or internal SD-like sequences.</p>
+<p>Each codon is read by a tRNA whose abundance varies hugely. A rare codon stalls the ribosome, which slows elongation, causes queuing, raises the chance of premature termination and of co-translational misfolding, and can deplete the rare tRNA pool to the host's detriment. Codon adaptation indices quantify how well a gene matches the host's tRNA pool. Two cautions: codon optimisation is not a universal fix, because some slow codons are functional — rare-codon clusters can act as folding pauses — and optimisation algorithms can accidentally introduce strong secondary structure or internal SD-like sequences.</p>
+<p><strong>Claim.</strong> Elongation and initiation fail in different currencies. A slow codon costs time, which matters little, and costs completed chains through abortion and misfolding, which matters a great deal. So codon usage is a narrow dial when it acts through rate and a wide one when it acts through yield per initiation — and which of the two is operating decides whether optimisation will help [derived below for a stated abortion probability].</p>
+<p><strong>Mechanism.</strong> A ribosome waits at a codon until a charged cognate tRNA arrives, so dwell time scales inversely with the charged pool. A long wait has three consequences beyond slowness: the ribosome behind it queues, which propagates the stall backwards towards the start region and can block initiation; the paused ribosome has a finite chance per unit time of dropping off or shifting frame, so each stall is a lottery on finishing; and the nascent chain emerging from the exit tunnel folds while waiting, so a pause in the wrong place lets a domain fold around the wrong partner, while a pause in the right place prevents exactly that. The host pays too: a heterologous gene hammering one rare codon can deacylate that tRNA pool, which slows every native message using it.</p>
+<p><strong>One number.</strong> Take the measured elongation rate: Dai et al. report about 16 aa/s in fast growth, falling less than twofold, to roughly 9 aa/s, as growth slows towards zero (doi:10.1038/nmicrobiol.2016.231). A 300-codon protein at 16 aa/s takes 18.75 s to elongate, a dwell of 62.5 ms per codon. Give it 10 rare codons with a 0.5 s dwell [scenario]: elongation time rises to 23.1 s, a <strong>1.23-fold</strong> slowdown — negligible against anything else in the budget, and each stall ties up a ribosome 8 times longer than a normal codon. Now price the same 10 stalls as abortion at 2% per stall [scenario]: full-length yield is 0.98¹⁰ = <strong>82%</strong>, an 18% loss. At 100 stalls and 5% abortion the yield is <strong>0.6%</strong>, a 170-fold loss. The same input moves the rate by a factor of 3.3 and the yield by a factor of a hundred and seventy, which is the whole content of "rare codons" as an engineering problem.</p>
+<p><strong>How it fails.</strong> The abortion probability per stall is the number the argument turns on and the number nobody supplies for your gene [verify]; the figures above are a sensitivity analysis, not a prediction. Codon adaptation indices compress the whole profile into one scalar and so cannot see clustering, which is what the misfolding and queuing arguments depend on — a gene with ten rare codons in a row and a gene with ten spread out share a CAI and behave differently. Optimisation also changes the mRNA everywhere, including the start region (idea 2) and any internal SD-like sequence, so a failed optimisation is uninterpretable: the one variable changed thousands of bases. And some pauses are functional, so a gain in CAI can lose activity with no loss of protein. Zhou et al. showed this is not hypothetical: <em>frq</em>, the <em>Neurospora</em> clock gene, uses non-optimal codons throughout, and optimising them raised expression while changing the protein's conformation and phosphorylation and abolishing circadian rhythms (doi:10.1038/nature11833). Codon optimisation changed what the gene made, not just how much.</p>
+<p><strong>Links.</strong> Week 3 (co-translational folding, chaperones and the folding funnel), week 4 (specific activity, which is where functional pauses are lost or kept), week 14 (amino-acid supply, the other reason a chain can stall), week 32 (synthesis and assembly of a recoded gene), week 34 (optimisation as one lever among four, and how to test it against the others), week 37 (the protein sequence is fixed in optimisation; here only the message changes), week 40 (host strains supplying rare tRNAs).</p>
 <p><strong>4. mRNA stability and why transcript level misleads</strong></p>
-<figure class="fig"><div class="figtitle">Figure 7.4 — From gene to active enzyme: four dials</div><div class="fig-light"><svg role="img" aria-label="Approximate dynamic ranges for each control point. Translation initiation spans the widest range and is usually what limits a heterologous protein." xmlns:xlink="http://www.w3.org/1999/xlink" width="509.053125pt" height="174.346141pt" viewBox="0 0 509.053125 174.346141" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <metadata>
-  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-   <cc:Work>
-    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-02T23:57:45.026577</dc:date>
-    <dc:format>image/svg+xml</dc:format>
-    <dc:creator>
-     <cc:Agent>
-      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
-     </cc:Agent>
-    </dc:creator>
-   </cc:Work>
-  </rdf:RDF>
- </metadata>
- <defs>
-  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
- </defs>
- <g id="figure_1">
-  <g id="patch_1">
-   <path d="M 0 174.346141 
-L 509.053125 174.346141 
-L 509.053125 0 
-L 0 0 
-L 0 174.346141 
-z
-" style="fill: none"/>
-  </g>
-  <g id="axes_1">
-   <g id="patch_2">
-    <path d="M 80.00568 80.604 
-L 132.44652 80.604 
-Q 138.2274 80.604 138.2274 78.6636 
-L 138.2274 58.9824 
-Q 138.2274 57.042 132.44652 57.042 
-L 80.00568 57.042 
-Q 74.2248 57.042 74.2248 58.9824 
-L 74.2248 78.6636 
-Q 74.2248 80.604 80.00568 80.604 
-z
-" clip-path="url(#p1e1d7861c4)" style="fill: #f1e9da; stroke: #dfd2be; stroke-width: 0.8; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_3">
-    <path d="M 140.70492 68.823 
-Q 147.72456 68.823 153.626166 68.823 
-" clip-path="url(#p1e1d7861c4)" style="fill: none; stroke: #8a7458; stroke-linecap: round"/>
-    <path d="M 150.026166 67.023 
-L 153.626166 68.823 
-L 150.026166 70.623 
-z
-" clip-path="url(#p1e1d7861c4)" style="fill: #8a7458; stroke: #8a7458; stroke-linecap: round"/>
-   </g>
-   <g id="patch_4">
-    <path d="M 163.0026 80.604 
-L 215.44344 80.604 
-Q 221.22432 80.604 221.22432 78.6636 
-L 221.22432 58.9824 
-Q 221.22432 57.042 215.44344 57.042 
-L 163.0026 57.042 
-Q 157.22172 57.042 157.22172 58.9824 
-L 157.22172 78.6636 
-Q 157.22172 80.604 163.0026 80.604 
-z
-" clip-path="url(#p1e1d7861c4)" style="fill: #f1e9da; stroke: #dfd2be; stroke-width: 0.8; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_5">
-    <path d="M 223.70184 68.823 
-Q 230.72148 68.823 236.623086 68.823 
-" clip-path="url(#p1e1d7861c4)" style="fill: none; stroke: #8a7458; stroke-linecap: round"/>
-    <path d="M 233.023086 67.023 
-L 236.623086 68.823 
-L 233.023086 70.623 
-z
-" clip-path="url(#p1e1d7861c4)" style="fill: #8a7458; stroke: #8a7458; stroke-linecap: round"/>
-   </g>
-   <g id="patch_6">
-    <path d="M 245.99952 80.604 
-L 298.44036 80.604 
-Q 304.22124 80.604 304.22124 78.6636 
-L 304.22124 58.9824 
-Q 304.22124 57.042 298.44036 57.042 
-L 245.99952 57.042 
-Q 240.21864 57.042 240.21864 58.9824 
-L 240.21864 78.6636 
-Q 240.21864 80.604 245.99952 80.604 
-z
-" clip-path="url(#p1e1d7861c4)" style="fill: #f1e9da; stroke: #8a5f1b; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_7">
-    <path d="M 306.69876 68.823 
-Q 313.7184 68.823 319.620006 68.823 
-" clip-path="url(#p1e1d7861c4)" style="fill: none; stroke: #8a7458; stroke-linecap: round"/>
-    <path d="M 316.020006 67.023 
-L 319.620006 68.823 
-L 316.020006 70.623 
-z
-" clip-path="url(#p1e1d7861c4)" style="fill: #8a7458; stroke: #8a7458; stroke-linecap: round"/>
-   </g>
-   <g id="patch_8">
-    <path d="M 328.99644 80.604 
-L 381.43728 80.604 
-Q 387.21816 80.604 387.21816 78.6636 
-L 387.21816 58.9824 
-Q 387.21816 57.042 381.43728 57.042 
-L 328.99644 57.042 
-Q 323.21556 57.042 323.21556 58.9824 
-L 323.21556 78.6636 
-Q 323.21556 80.604 328.99644 80.604 
-z
-" clip-path="url(#p1e1d7861c4)" style="fill: #f1e9da; stroke: #dfd2be; stroke-width: 0.8; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_9">
-    <path d="M 389.69568 68.823 
-Q 396.71532 68.823 402.616926 68.823 
-" clip-path="url(#p1e1d7861c4)" style="fill: none; stroke: #8a7458; stroke-linecap: round"/>
-    <path d="M 399.016926 67.023 
-L 402.616926 68.823 
-L 399.016926 70.623 
-z
-" clip-path="url(#p1e1d7861c4)" style="fill: #8a7458; stroke: #8a7458; stroke-linecap: round"/>
-   </g>
-   <g id="patch_10">
-    <path d="M 411.99336 80.604 
-L 464.4342 80.604 
-Q 470.21508 80.604 470.21508 78.6636 
-L 470.21508 58.9824 
-Q 470.21508 57.042 464.4342 57.042 
-L 411.99336 57.042 
-Q 406.21248 57.042 406.21248 58.9824 
-L 406.21248 78.6636 
-Q 406.21248 80.604 411.99336 80.604 
-z
-" clip-path="url(#p1e1d7861c4)" style="fill: #f1e9da; stroke: #dfd2be; stroke-width: 0.8; stroke-linejoin: miter"/>
-   </g>
-   <g id="text_1">
-    <text style="font-size: 8.6px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #211a12" x="106.2261" y="71.196062" transform="rotate(-0 106.2261 71.196062)">gene</text>
-   </g>
-   <g id="text_2">
-    <text style="font-size: 8.6px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #211a12" x="189.22302" y="71.196062" transform="rotate(-0 189.22302 71.196062)">transcript</text>
-   </g>
-   <g id="text_3">
-    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #211a12" x="272.21994" y="71.196062" transform="rotate(-0 272.21994 71.196062)">initiation</text>
-   </g>
-   <g id="text_4">
-    <text style="font-size: 8.6px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #211a12" x="355.21686" y="71.196062" transform="rotate(-0 355.21686 71.196062)">elongation</text>
-   </g>
-   <g id="text_5">
-    <text style="font-size: 8.6px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #211a12" x="438.21378" y="71.196062" transform="rotate(-0 438.21378 71.196062)">active enzyme</text>
-   </g>
-   <g id="text_6">
-    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #211a12" x="74.2248" y="22.2315" transform="rotate(-0 74.2248 22.2315)">Four independent dials sit between a gene and a working catalyst</text>
-   </g>
-   <g id="text_7">
-    <text style="font-size: 7.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="106.2261" y="92.458312" transform="rotate(-0 106.2261 92.458312)">copy number</text>
-   </g>
-   <g id="text_8">
-    <text style="font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="106.2261" y="103.711875" transform="rotate(-0 106.2261 103.711875)">1–50×</text>
-   </g>
-   <g id="text_9">
-    <text style="font-size: 7.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="189.22302" y="92.458312" transform="rotate(-0 189.22302 92.458312)">promoter</text>
-   </g>
-   <g id="text_10">
-    <text style="font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="189.22302" y="103.711875" transform="rotate(-0 189.22302 103.711875)">~1000×</text>
-   </g>
-   <g id="text_11">
-    <text style="font-size: 7.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="272.21994" y="92.458312" transform="rotate(-0 272.21994 92.458312)">RBS, 5′ structure</text>
-   </g>
-   <g id="text_12">
-    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a5f1b" x="272.21994" y="103.711875" transform="rotate(-0 272.21994 103.711875)">~100–1000×</text>
-   </g>
-   <g id="text_13">
-    <text style="font-size: 7.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="355.21686" y="92.458312" transform="rotate(-0 355.21686 92.458312)">codon usage</text>
-   </g>
-   <g id="text_14">
-    <text style="font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="355.21686" y="103.711875" transform="rotate(-0 355.21686 103.711875)">~2–10×</text>
-   </g>
-   <g id="text_15">
-    <text style="font-size: 7.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="438.21378" y="92.458312" transform="rotate(-0 438.21378 92.458312)">folding, proteolysis</text>
-   </g>
-   <g id="text_16">
-    <text style="font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="438.21378" y="103.711875" transform="rotate(-0 438.21378 103.711875)">0–100%</text>
-   </g>
-   <g id="text_17">
-    <text style="font-size: 8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a5f1b" x="272.21994" y="49.5475" transform="rotate(-0 272.21994 49.5475)">usually limiting</text>
-   </g>
-  </g>
-  <g id="text_18">
-   <text style="font-size: 8.3px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #8a7458" x="5.76" y="166.86" transform="rotate(-0 5.76 166.86)">Transcript level is itself a ratio of synthesis to a 2–8 minute half-life, so transcript abundance is a weak predictor of flux.</text>
-  </g>
- </g>
- <defs>
-  <clipPath id="p1e1d7861c4">
-   <rect x="65.9664" y="5.76" width="412.92" height="138.6"/>
-  </clipPath>
- </defs>
-</svg>
-</div><div class="fig-dark"><svg role="img" aria-label="Approximate dynamic ranges for each control point. Translation initiation spans the widest range and is usually what limits a heterologous protein." xmlns:xlink="http://www.w3.org/1999/xlink" width="509.053125pt" height="174.346141pt" viewBox="0 0 509.053125 174.346141" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <metadata>
-  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-   <cc:Work>
-    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-02T23:57:45.057386</dc:date>
-    <dc:format>image/svg+xml</dc:format>
-    <dc:creator>
-     <cc:Agent>
-      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
-     </cc:Agent>
-    </dc:creator>
-   </cc:Work>
-  </rdf:RDF>
- </metadata>
- <defs>
-  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
- </defs>
- <g id="figure_1">
-  <g id="patch_1">
-   <path d="M 0 174.346141 
-L 509.053125 174.346141 
-L 509.053125 0 
-L 0 0 
-L 0 174.346141 
-z
-" style="fill: none"/>
-  </g>
-  <g id="axes_1">
-   <g id="patch_2">
-    <path d="M 80.00568 80.604 
-L 132.44652 80.604 
-Q 138.2274 80.604 138.2274 78.6636 
-L 138.2274 58.9824 
-Q 138.2274 57.042 132.44652 57.042 
-L 80.00568 57.042 
-Q 74.2248 57.042 74.2248 58.9824 
-L 74.2248 78.6636 
-Q 74.2248 80.604 80.00568 80.604 
-z
-" clip-path="url(#pdf33845adf)" style="fill: #241c12; stroke: #3a3026; stroke-width: 0.8; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_3">
-    <path d="M 140.70492 68.823 
-Q 147.72456 68.823 153.626166 68.823 
-" clip-path="url(#pdf33845adf)" style="fill: none; stroke: #9a8872; stroke-linecap: round"/>
-    <path d="M 150.026166 67.023 
-L 153.626166 68.823 
-L 150.026166 70.623 
-z
-" clip-path="url(#pdf33845adf)" style="fill: #9a8872; stroke: #9a8872; stroke-linecap: round"/>
-   </g>
-   <g id="patch_4">
-    <path d="M 163.0026 80.604 
-L 215.44344 80.604 
-Q 221.22432 80.604 221.22432 78.6636 
-L 221.22432 58.9824 
-Q 221.22432 57.042 215.44344 57.042 
-L 163.0026 57.042 
-Q 157.22172 57.042 157.22172 58.9824 
-L 157.22172 78.6636 
-Q 157.22172 80.604 163.0026 80.604 
-z
-" clip-path="url(#pdf33845adf)" style="fill: #241c12; stroke: #3a3026; stroke-width: 0.8; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_5">
-    <path d="M 223.70184 68.823 
-Q 230.72148 68.823 236.623086 68.823 
-" clip-path="url(#pdf33845adf)" style="fill: none; stroke: #9a8872; stroke-linecap: round"/>
-    <path d="M 233.023086 67.023 
-L 236.623086 68.823 
-L 233.023086 70.623 
-z
-" clip-path="url(#pdf33845adf)" style="fill: #9a8872; stroke: #9a8872; stroke-linecap: round"/>
-   </g>
-   <g id="patch_6">
-    <path d="M 245.99952 80.604 
-L 298.44036 80.604 
-Q 304.22124 80.604 304.22124 78.6636 
-L 304.22124 58.9824 
-Q 304.22124 57.042 298.44036 57.042 
-L 245.99952 57.042 
-Q 240.21864 57.042 240.21864 58.9824 
-L 240.21864 78.6636 
-Q 240.21864 80.604 245.99952 80.604 
-z
-" clip-path="url(#pdf33845adf)" style="fill: #241c12; stroke: #d7a95c; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_7">
-    <path d="M 306.69876 68.823 
-Q 313.7184 68.823 319.620006 68.823 
-" clip-path="url(#pdf33845adf)" style="fill: none; stroke: #9a8872; stroke-linecap: round"/>
-    <path d="M 316.020006 67.023 
-L 319.620006 68.823 
-L 316.020006 70.623 
-z
-" clip-path="url(#pdf33845adf)" style="fill: #9a8872; stroke: #9a8872; stroke-linecap: round"/>
-   </g>
-   <g id="patch_8">
-    <path d="M 328.99644 80.604 
-L 381.43728 80.604 
-Q 387.21816 80.604 387.21816 78.6636 
-L 387.21816 58.9824 
-Q 387.21816 57.042 381.43728 57.042 
-L 328.99644 57.042 
-Q 323.21556 57.042 323.21556 58.9824 
-L 323.21556 78.6636 
-Q 323.21556 80.604 328.99644 80.604 
-z
-" clip-path="url(#pdf33845adf)" style="fill: #241c12; stroke: #3a3026; stroke-width: 0.8; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_9">
-    <path d="M 389.69568 68.823 
-Q 396.71532 68.823 402.616926 68.823 
-" clip-path="url(#pdf33845adf)" style="fill: none; stroke: #9a8872; stroke-linecap: round"/>
-    <path d="M 399.016926 67.023 
-L 402.616926 68.823 
-L 399.016926 70.623 
-z
-" clip-path="url(#pdf33845adf)" style="fill: #9a8872; stroke: #9a8872; stroke-linecap: round"/>
-   </g>
-   <g id="patch_10">
-    <path d="M 411.99336 80.604 
-L 464.4342 80.604 
-Q 470.21508 80.604 470.21508 78.6636 
-L 470.21508 58.9824 
-Q 470.21508 57.042 464.4342 57.042 
-L 411.99336 57.042 
-Q 406.21248 57.042 406.21248 58.9824 
-L 406.21248 78.6636 
-Q 406.21248 80.604 411.99336 80.604 
-z
-" clip-path="url(#pdf33845adf)" style="fill: #241c12; stroke: #3a3026; stroke-width: 0.8; stroke-linejoin: miter"/>
-   </g>
-   <g id="text_1">
-    <text style="font-size: 8.6px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #f1e9dc" x="106.2261" y="71.196062" transform="rotate(-0 106.2261 71.196062)">gene</text>
-   </g>
-   <g id="text_2">
-    <text style="font-size: 8.6px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #f1e9dc" x="189.22302" y="71.196062" transform="rotate(-0 189.22302 71.196062)">transcript</text>
-   </g>
-   <g id="text_3">
-    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #f1e9dc" x="272.21994" y="71.196062" transform="rotate(-0 272.21994 71.196062)">initiation</text>
-   </g>
-   <g id="text_4">
-    <text style="font-size: 8.6px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #f1e9dc" x="355.21686" y="71.196062" transform="rotate(-0 355.21686 71.196062)">elongation</text>
-   </g>
-   <g id="text_5">
-    <text style="font-size: 8.6px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #f1e9dc" x="438.21378" y="71.196062" transform="rotate(-0 438.21378 71.196062)">active enzyme</text>
-   </g>
-   <g id="text_6">
-    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #f1e9dc" x="74.2248" y="22.2315" transform="rotate(-0 74.2248 22.2315)">Four independent dials sit between a gene and a working catalyst</text>
-   </g>
-   <g id="text_7">
-    <text style="font-size: 7.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="106.2261" y="92.458312" transform="rotate(-0 106.2261 92.458312)">copy number</text>
-   </g>
-   <g id="text_8">
-    <text style="font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="106.2261" y="103.711875" transform="rotate(-0 106.2261 103.711875)">1–50×</text>
-   </g>
-   <g id="text_9">
-    <text style="font-size: 7.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="189.22302" y="92.458312" transform="rotate(-0 189.22302 92.458312)">promoter</text>
-   </g>
-   <g id="text_10">
-    <text style="font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="189.22302" y="103.711875" transform="rotate(-0 189.22302 103.711875)">~1000×</text>
-   </g>
-   <g id="text_11">
-    <text style="font-size: 7.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="272.21994" y="92.458312" transform="rotate(-0 272.21994 92.458312)">RBS, 5′ structure</text>
-   </g>
-   <g id="text_12">
-    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #d7a95c" x="272.21994" y="103.711875" transform="rotate(-0 272.21994 103.711875)">~100–1000×</text>
-   </g>
-   <g id="text_13">
-    <text style="font-size: 7.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="355.21686" y="92.458312" transform="rotate(-0 355.21686 92.458312)">codon usage</text>
-   </g>
-   <g id="text_14">
-    <text style="font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="355.21686" y="103.711875" transform="rotate(-0 355.21686 103.711875)">~2–10×</text>
-   </g>
-   <g id="text_15">
-    <text style="font-size: 7.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="438.21378" y="92.458312" transform="rotate(-0 438.21378 92.458312)">folding, proteolysis</text>
-   </g>
-   <g id="text_16">
-    <text style="font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="438.21378" y="103.711875" transform="rotate(-0 438.21378 103.711875)">0–100%</text>
-   </g>
-   <g id="text_17">
-    <text style="font-size: 8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #d7a95c" x="272.21994" y="49.5475" transform="rotate(-0 272.21994 49.5475)">usually limiting</text>
-   </g>
-  </g>
-  <g id="text_18">
-   <text style="font-size: 8.3px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #9a8872" x="5.76" y="166.86" transform="rotate(-0 5.76 166.86)">Transcript level is itself a ratio of synthesis to a 2–8 minute half-life, so transcript abundance is a weak predictor of flux.</text>
-  </g>
- </g>
- <defs>
-  <clipPath id="pdf33845adf">
-   <rect x="65.9664" y="5.76" width="412.92" height="138.6"/>
-  </clipPath>
- </defs>
-</svg>
-</div><figcaption>Approximate dynamic ranges for each control point. Translation initiation spans the widest range and is usually what limits a heterologous protein.</figcaption></figure>
-<p>Bacterial transcript half-lives are typically 2–8 minutes, set by endonucleolytic cleavage and secondary structure. A measured steady-state transcript level is therefore a ratio of synthesis to degradation, and two genes with the same level can have very different synthesis rates. Combined with the independence of the four dials, this gives the week&#x27;s key conclusion: transcript abundance is a weak predictor of flux. It is the reason week 39&#x27;s omics integration is harder than it looks, and the reason that &#x27;the gene is highly expressed&#x27; is never an adequate answer to &#x27;why is flux low&#x27;.</p>
+<p><svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four horizontal bars on a logarithmic axis showing the asserted span of each control point">
+<title>Figure 7.4 — Schematic of asserted spans: four control points between gene and active enzyme on a logarithmic axis</title>
+<g font-family="sans-serif" font-size="12" fill="#555">
+<path d="M210 250H560" stroke="#777" stroke-width="1.5" fill="none"/>
+<g text-anchor="middle">
+<path d="M210 250V256M297.5 250V256M385 250V256M472.5 250V256M560 250V256" stroke="#777"/>
+<text x="210" y="270">1×</text><text x="297.5" y="270">10×</text><text x="385" y="270">100×</text>
+<text x="472.5" y="270">1000×</text><text x="560" y="270">10⁴×</text>
+</g>
+<text x="385" y="290" text-anchor="middle">asserted span of achievable settings (log scale)</text>
+<text x="210" y="44">transcript level (promoter)</text>
+<rect x="210" y="52" width="262.5" height="20" fill="#ddd" stroke="#777"/>
+<text x="478" y="67" font-size="11">1000× (stated)</text>
+<text x="10" y="67" font-size="11">dial 1</text>
+<text x="210" y="100">translation initiation (5′ UTR, SD)</text>
+<rect x="210" y="108" width="350" height="20" fill="#bbb" stroke="#777"/>
+<text x="10" y="123" font-size="11">dial 2</text>
+<text x="214" y="123" font-size="11" fill="#222">widest, per the caption</text>
+<text x="210" y="156">elongation (codon usage)</text>
+<rect x="210" y="164" width="87.5" height="20" fill="#ddd" stroke="#777"/>
+<rect x="297.5" y="164" width="87.5" height="20" fill="none" stroke="#777" stroke-dasharray="4 3"/>
+<text x="392" y="179" font-size="11">dashed: pathological genes only (idea 3)</text>
+<text x="10" y="179" font-size="11">dial 3</text>
+<text x="210" y="212">folding and degradation</text>
+<rect x="210" y="220" width="87.5" height="20" fill="#ddd" stroke="#777"/>
+<text x="10" y="235" font-size="11">dial 4</text>
+<text x="302" y="235" font-size="11">solubility and proteolysis, host- and product-specific</text>
+</g></svg></p>
+<p><strong>Figure 7.4 — From gene to active enzyme: four dials.</strong><br />
+<em>Caption:</em> Approximate dynamic ranges for each control point. Translation initiation spans the widest range and is usually what limits a heterologous protein.</p>
+<p><strong>Class: schematic — no data, and it cannot honestly be anything else.</strong> The caption's quantity is a set of literature claims about typical ranges; the course has no measurements of them, and none can be computed from the inputs. The bars draw the asserted spans and nothing more: the promoter bar is the 1,000-fold of idea 1, the initiation bar is widest because the caption asserts it is, and the other two are one decade each because ideas 3 and 5 argue they are narrower in the ordinary case. Read off the log axis those four bars are 1,000-fold, 10,000-fold, 10-fold and 10-fold, and they are the four spans idea 4's variance calculation uses. Every bracket is [OoM] [verify]. <strong>To draw this as data</strong> you would need, for one host and one reporter-free readout, the distribution of protein output across a promoter library, across a 5′ UTR library, across recoded variants of one gene, and across solubility or protease conditions — four libraries measured on the same construct with the same quantification, which is the experiment idea 4's conclusion actually rests on.</p>
+<p>Bacterial transcript half-lives are typically 2–8 minutes, set by endonucleolytic cleavage and secondary structure. [Measured distribution: Bernstein et al. found about 80% of <em>E. coli</em> half-lives between 3 and 8 min in M9 + glucose and 99% between 1 and 18 min (doi:10.1073/pnas.112318199); Selinger et al. put total mRNA at 6.8 min and found 5′ ends degrading faster than the rest of a transcript (doi:10.1101/gr.912603). Bernstein's 99% interval, 1–18 min, contains the 2–8 min range; its 80% band, 3–8 min, does not contain the lower end, and Selinger's 6.8 min total sits inside the range.] A measured steady-state transcript level is therefore a ratio of synthesis to degradation, and two genes with the same level can have very different synthesis rates. Combined with the independence of the four dials, this gives the week's key conclusion: transcript abundance is a weak predictor of flux. It is the reason week 39's omics integration is harder than it looks, and the reason that 'the gene is highly expressed' is never an adequate answer to 'why is flux low'.</p>
+<p><svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Transcript level against time for two half-lives, rising to the same steady state and decaying after shutoff">
+<title>Figure 7.6 — Calculated, illustrative simulation: transcript level against time for half-lives of 2 and 8 minutes, scaled to one steady state</title>
+<g font-family="sans-serif" font-size="12" fill="#555">
+<path d="M70 40V270H560" fill="none" stroke="#777"/>
+<text x="34" y="274">0</text><text x="24" y="217.8">0.25</text><text x="30" y="161.5">0.50</text>
+<text x="24" y="105.2">0.75</text><text x="30" y="49">1.00</text>
+<g text-anchor="middle">
+<text x="70" y="288">0</text><text x="192.5" y="288">20</text><text x="315" y="288">40</text>
+<text x="437.5" y="288">60</text><text x="560" y="288">80</text>
+<text x="315" y="308">time (min); synthesis on at 0, switched off at 40</text>
+</g>
+<text x="12" y="30">transcript level, as a fraction of its own steady state</text>
+<text x="70" y="328">solid: half-life 2 min · long dash: half-life 8 min · dots: 90% of steady state</text>
+<path d="M70.0 270.0 L82.2 157.5 L94.5 101.2 L106.8 73.1 L119.0 59.1 L131.2 52.0 L143.5 48.5 L155.8 46.8 L168.0 45.9 L180.2 45.4 L192.5 45.2 L204.8 45.1 L217.0 45.1 L229.2 45.0 L241.5 45.0 L253.8 45.0 L266.0 45.0 L278.2 45.0 L290.5 45.0 L302.8 45.0 L313.0 45.0 L315.0 45.0 L317.0 69.5 L327.2 157.5 L339.5 213.8 L351.8 241.9 L364.0 255.9 L376.2 263.0 L388.5 266.5 L400.8 268.2 L413.0 269.1 L425.2 269.6 L437.5 269.8 L449.8 269.9 L462.0 269.9 L474.2 270.0 L486.5 270.0 L498.8 270.0 L511.0 270.0 L523.2 270.0 L535.5 270.0 L547.8 270.0 L560.0 270.0" fill="none" stroke="#777" stroke-width="2.6"/>
+<path d="M70.0 270.0 L82.2 234.2 L94.5 204.1 L106.8 178.8 L119.0 157.5 L131.2 139.6 L143.5 124.5 L155.8 111.9 L168.0 101.2 L180.2 92.3 L192.5 84.8 L204.8 78.4 L217.0 73.1 L229.2 68.7 L241.5 64.9 L253.8 61.7 L266.0 59.1 L278.2 56.8 L290.5 54.9 L302.8 53.4 L313.0 52.2 L315.0 52.0 L317.0 58.2 L327.2 86.7 L339.5 115.9 L351.8 140.4 L364.0 161.0 L376.2 178.4 L388.5 192.9 L400.8 205.2 L413.0 215.5 L425.2 224.2 L437.5 231.5 L449.8 237.6 L462.0 242.8 L474.2 247.1 L486.5 250.7 L498.8 253.8 L511.0 256.4 L523.2 258.5 L535.5 260.4 L547.8 261.9 L560.0 263.2" fill="none" stroke="#777" stroke-width="1.8" stroke-dasharray="9 4"/>
+<path d="M70 67.5H560" stroke="#777" stroke-width="0.8" stroke-dasharray="2 4"/>
+<path d="M315 270V40" stroke="#777" stroke-width="0.8" stroke-dasharray="2 4"/>
+<circle cx="110.7" cy="67.5" r="4" fill="#777"/><text x="112" y="88" font-size="11">6.6 min</text>
+<circle cx="232.8" cy="67.5" r="4" fill="#777"/><text x="234" y="88" font-size="11">26.6 min</text>
+<text x="320" y="56" font-size="11">synthesis off</text>
+</g></svg></p>
+<p><strong>Figure 7.6 — Calculated, illustrative simulation.</strong> <em>Caption:</em> Two genes whose steady-state transcript levels are identical, differing only in half-life. The one with the shorter half-life is being synthesised four times as fast and reaches and leaves its steady state four times as quickly. A single endpoint measurement cannot distinguish them; a time course after a step change can. <strong>Inputs:</strong> dm/dt = k_s − k_deg·m with k_deg = ln2/t½ for t½ = 2 and 8 min [scenario, within the 2–8 min range of idea 4]; k_s set in each case to give the same steady state, which is the figure's premise; synthesis switched on at t = 0 and off at t = 40 min; each curve plotted as m/m_ss at 43 points; mapping t → 70 + 6.125t px, m/m_ss → 270 − 225(m/m_ss) px. Growth dilution is omitted here and treated separately in the text. Every plotted coordinate is a model output; none is a measurement.</p>
+<p><strong>Claim.</strong> A steady-state pool is a ratio, not a rate. Two numbers are therefore invisible in any single transcriptomic measurement — the synthesis rate and the response time — and both are the ones an engineer wants. Add the independence of the four dials and the correlation between transcript and protein falls below usefulness for prediction on a gene-by-gene basis, while remaining real on average [derived under stated assumptions].</p>
+<p><strong>Mechanism.</strong> Transcripts are made at a rate set by initiation and removed by a first-order process combining endonucleolytic cleavage and dilution by growth, so the pool relaxes exponentially to k_s/k_deg with a time constant 1/k_deg. Nothing in that pool records which of the two rates is large. Protein output then multiplies this pool by an initiation efficiency, a completion probability and a folding or proteolysis survival term, each set by different sequence features. Independent multiplicative factors add their variances on a logarithmic scale, so the share of the variation in protein that the transcript can explain is the transcript's share of total log-variance. Bernstein et al. reached the same conclusion from the other end: across the transcriptome, greater mRNA stability did not predict greater abundance (doi:10.1073/pnas.112318199).</p>
+<p><strong>One number.</strong> Three results from the same model, all derived.</p>
+<ul>
+<li><em>The hidden synthesis rate.</em> Counting degradation only, for 10 transcripts per cell [scenario], k_s is 3.47 transcripts/min at t½ = 2 min and 0.87 at t½ = 8 min: a <strong>four-fold</strong> difference in transcription rate behind an identical measurement, exactly the ratio of the half-lives. Add the dilution term of the next bullet and the ratio falls to <strong>3.37</strong>, because dilution is common to both genes; S1 works the same comparison with dilution carried throughout.</li>
+<li><em>The hidden response time.</em> On degradation alone, time to reach 90% of a new steady state is 3.32 t½ — <strong>6.6 min</strong> against <strong>26.6 min</strong>; with dilution at a 30 min doubling time, ln10/(k_deg + μ) gives <strong>6.2 min</strong> and <strong>21.0 min</strong>. Growth dilution contributes only 6.2% of total turnover at t½ = 2 min but 21.1% at t½ = 8 min, so the slower transcript is partly a growth-rate reporter, and its response time is the more sensitive of the two to growth rate.</li>
+<li><em>The weak correlation, quantified.</em> Let log protein be the sum of four independent contributions with the spans Figure 7.4 draws: 1,000-fold (promoter library), 10,000-fold (initiation), 10-fold (elongation) and 10-fold (folding and degradation) [all scenario, read off Figure 7.4's log axis]. Variance scales as the square of the log span, so the transcript axis accounts for 9/(9 + 16 + 1 + 1) = <strong>33%</strong> of the variance in log protein, a correlation of r = <strong>0.58</strong>. Initiation alone accounts for 59%. Take the promoter span as 100-fold and initiation as 1,000-fold instead and the transcript share falls to 27%, r = 0.52; either way a correlation of 0.5 to 0.6 is real, publishable, and useless for predicting one gene's protein from its transcript. The measured comparison: Taniguchi et al. counted mRNA and protein for the same genes in single <em>E. coli</em> cells and found a gene-by-gene ensemble correlation of r = 0.77, and <strong>no correlation at all</strong> within a single cell, because the transcript's lifetime is minutes and the protein's is a generation (doi:10.1126/science.1188308). The derived 0.58 and the measured 0.77 bracket the same conclusion from different assumptions; neither licenses a per-gene prediction.</li>
+</ul>
+<p><strong>How it fails.</strong> The variance argument assumes independence, and the dials are not independent: a stronger promoter can change the transcript's structure, codon optimisation rewrites the start region, and high expression triggers proteolysis and burden. Dependence can push the correlation either way, so 33% is an illustration of a mechanism, not an estimate for any dataset. The naive product of the four spans is 10⁹-fold, which no cell delivers, because the proteome is finite — one protein cannot exceed roughly half of it [OoM] [verify], and burden caps the usable range far below that (week 34). First-order decay is also an approximation: cleavage is sequence-specific and can be ribosome-dependent, so a transcript's half-life changes when its own translation changes, which couples dials 1 and 2.</p>
+<p><strong>Links.</strong> Week 6 (a pool is not a flux: the same error as reading a metabolite concentration as a rate), week 18 (growth rate sets the dilution term and so every pool), week 27 (measuring pools properly, with quenching and internal standards), week 30 (these are the simplest possible kinetic models: one pool, one in, one out), week 34 (changing the dials deliberately), week 39 (why omics integration is hard, and what a time course after a perturbation adds that an endpoint cannot).</p>
 <p><strong>5. Operons, and the structural difference that decides host</strong></p>
-<p>Bacteria transcribe polycistronic messages: one promoter, several genes, one transcript, with independent ribosome binding sites. This is extremely convenient for pathway engineering — one promoter controls a whole module, and relative expression is set by the individual RBSs. Eukaryotes do not do this in the same way: yeast needs a promoter and terminator per gene, or a 2A peptide or internal ribosome entry strategy. Add introns, capping, polyadenylation and nuclear export, and the result is that a yeast pathway construct is substantially larger and more complex than the equivalent in E. coli. That is a real cost in the host decision, set against yeast&#x27;s compartments and P450 capability.</p>
+<p>Bacteria transcribe polycistronic messages: one promoter, several genes, one transcript, with independent ribosome binding sites. This is extremely convenient for pathway engineering — one promoter controls a whole module, and relative expression is set by the individual RBSs. Eukaryotes do not do this in the same way: yeast needs a promoter and terminator per gene, or a 2A peptide or internal ribosome entry strategy. Add introns, capping, polyadenylation and nuclear export, and the result is that a yeast pathway construct is substantially larger and more complex than the equivalent in E. coli. That is a real cost in the host decision, set against yeast's compartments and P450 capability.</p>
+<p><svg viewBox="0 0 600 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A bacterial operon compared with three separate eukaryotic expression cassettes">
+<title>Figure 7.7 — Schematic: one polycistronic operon against one expression cassette per gene</title>
+<g font-family="sans-serif" font-size="12" fill="#555">
+<text x="20" y="22" font-size="13">A — bacteria: one promoter, one transcript, three ribosome binding sites</text>
+<path d="M40 60 H80 L96 50 V70 L80 60" fill="none" stroke="#777" stroke-width="2"/>
+<text x="40" y="44" font-size="11">P</text>
+<g stroke="#777">
+<rect x="100" y="48" width="18" height="24" fill="#ddd"/><rect x="118" y="48" width="110" height="24" fill="none"/>
+<rect x="232" y="48" width="18" height="24" fill="#ddd"/><rect x="250" y="48" width="110" height="24" fill="none"/>
+<rect x="364" y="48" width="18" height="24" fill="#ddd"/><rect x="382" y="48" width="110" height="24" fill="none"/>
+<rect x="496" y="48" width="22" height="24" fill="#999"/>
+</g>
+<text x="173" y="65" text-anchor="middle">gene 1</text><text x="305" y="65" text-anchor="middle">gene 2</text><text x="437" y="65" text-anchor="middle">gene 3</text>
+<text x="507" y="65" text-anchor="middle" font-size="10">T</text>
+<text x="109" y="88" text-anchor="middle" font-size="10">RBS</text><text x="241" y="88" text-anchor="middle" font-size="10">RBS</text><text x="373" y="88" text-anchor="middle" font-size="10">RBS</text>
+<path d="M100 108H496" stroke="#777" stroke-width="2.5" stroke-dasharray="1 0"/>
+<text x="298" y="126" text-anchor="middle" font-size="11">one transcript; relative expression set by the three sites</text>
+<text x="20" y="168" font-size="13">B — yeast: one promoter and one terminator per gene, three transcripts</text>
+<g stroke="#777">
+<rect x="40" y="196" width="60" height="24" fill="#ddd"/><rect x="100" y="196" width="110" height="24" fill="none"/><rect x="210" y="196" width="34" height="24" fill="#999"/>
+<rect x="258" y="196" width="60" height="24" fill="#ddd"/><rect x="318" y="196" width="110" height="24" fill="none"/><rect x="428" y="196" width="34" height="24" fill="#999"/>
+</g>
+<text x="70" y="213" text-anchor="middle" font-size="11">P1</text><text x="155" y="213" text-anchor="middle">gene 1</text><text x="227" y="213" text-anchor="middle" font-size="10">T1</text>
+<text x="288" y="213" text-anchor="middle" font-size="11">P2</text><text x="373" y="213" text-anchor="middle">gene 2</text><text x="445" y="213" text-anchor="middle" font-size="10">T2</text>
+<g stroke="#777">
+<rect x="40" y="252" width="60" height="24" fill="#ddd"/><rect x="100" y="252" width="110" height="24" fill="none"/><rect x="210" y="252" width="34" height="24" fill="#999"/>
+</g>
+<text x="70" y="269" text-anchor="middle" font-size="11">P3</text><text x="155" y="269" text-anchor="middle">gene 3</text><text x="227" y="269" text-anchor="middle" font-size="10">T3</text>
+<path d="M100 232H210M318 232H428M100 288H210" stroke="#777" stroke-width="2.5"/>
+<text x="260" y="292" font-size="11">three transcripts, each capped, polyadenylated and exported</text>
+<text x="20" y="318" font-size="11">Shaded: regulatory DNA you must supply. Lengths are drawn to the bp budget of WE-2, not to any real construct.</text>
+</g></svg></p>
+<p><strong>Figure 7.7 — Schematic.</strong> <em>Caption:</em> The structural difference behind the host-decision cost. In bacteria the regulatory DNA is one promoter, one terminator and one short site per gene; in yeast it is a full promoter and terminator per gene, and each message is processed and exported separately. <strong>Class: schematic — no data.</strong> Box lengths follow WE-2's stated bp budget so that the proportions are not arbitrary; they are not a map of any construct, and nothing in the drawing implies an expression level.</p>
+<p><strong>Claim.</strong> The operon gives you a single transcription dial and three independent translation dials; the eukaryotic cassette gives you three of each. That is not merely more DNA — it changes which dial you tune, how many parts you assemble, and how large the tuning library has to be. The host decision therefore has an information-layer term that sits alongside the biochemical ones, and it is not the term that decides [derived for a stated pathway; the gates are the course's standard order].</p>
+<p><strong>Mechanism.</strong> One promoter driving a polycistron means the genes' transcript levels move together, so relative expression within the module is set by the ribosome binding sites alone, and a single promoter swap rescales the whole module. In a eukaryote each gene needs its own transcription unit, so relative expression is set by the promoter pair as well as by any translational feature, and the parts count rises with it. The compensations are real: nuclear compartmentalisation separates the message from the protein, capping and polyadenylation give longer-lived transcripts, and the secretory pathway and endoplasmic reticulum support the membrane-anchored cytochrome P450 enzymes that bacteria handle poorly.</p>
+<p><strong>One number.</strong> For five genes averaging 1.2 kb [scenario]: an <em>E. coli</em> operon with one 100 bp promoter, five 40 bp site-and-spacer regions and one 100 bp terminator is <strong>6.4 kb</strong>, of which <strong>400 bp</strong> is regulatory, assembled from <strong>7 parts</strong>. Five yeast cassettes with 600 bp promoters and 250 bp terminators come to <strong>10.25 kb</strong>, of which <strong>4,250 bp</strong> is regulatory, from <strong>15 parts</strong>: 1.6 times the DNA, <strong>10.6 times</strong> the regulatory DNA, and 2.1 times the parts to assemble and sequence. Promoter and terminator lengths are scenario values [verify per host and per promoter].</p>
+<p><strong>How it fails.</strong> None of this is a reason to choose a host, and treating it as one is the error the claim warns against. The gates run in order — stoichiometry and thermodynamics, then catalysis, then resources, then transport and tolerance, then industrial considerations — and construct size enters last, at the industrial gate, as development effort. A pathway needing a functional P450 fails the catalysis gate in <em>E. coli</em> and no amount of saved DNA recovers it (WE-2). The operon's convenience is also partly an illusion: genes in one transcript are coupled through read-through, polarity and segmental stability, so their expression is not independent, while separate cassettes genuinely are. And "yeast needs a promoter and terminator per gene" is the standard practice, not a law; 2A peptides and internal ribosome entry are the alternatives, each with its own cost. The cost is measurable: screening 22 2A peptides in <em>S. cerevisiae</em>, Souza-Moreira et al. found only three with high cleavage efficiency — 91% for the Equine rhinitis B virus peptide, 85% for porcine teschovirus-1, 83% for a cypovirus peptide — meaning roughly a tenth of the product stays fused even in the best case, and every upstream protein keeps a 2A tail (doi:10.1093/femsyr/foy036).</p>
+<p><strong>Links.</strong> Week 4 (the catalysis gate, which outranks everything here), week 14 (which precursors the module draws on, the stoichiometry gate), week 32 and week 33 (assembling and maintaining a multi-gene construct), week 34 (tuning the dials this architecture exposes), week 40 and week 41 (<em>E. coli</em> and the yeasts as platforms, where this comparison is made properly), week 44 (fungal and other hosts), week 53 (the capstone host decision, where the gates are applied in order).</p>
 <h3>Worked anchor</h3>
 <p>A plant gene is expressed in E. coli from a strong promoter. Transcript is abundant; protein is not. Enumerate the explanations and order the experiments.</p>
 <p>Six mechanistically distinct causes: rare codons stalling elongation; mRNA secondary structure occluding the RBS so initiation fails despite high transcript; rapid transcript turnover with high synthesis masking a short half-life; misfolding and aggregation into inclusion bodies; proteolytic degradation; and a toxic product selecting for non-expressing escape mutants that now dominate the culture.</p>
-<p>Order by information gained per day, not by elegance. First, fractionate soluble from insoluble and run a gel — one day, no new construct, and it splits the hypothesis space roughly in half between &#x27;protein made but insoluble&#x27; and &#x27;protein not made&#x27;. If insoluble: lower temperature, weaken expression, try chaperones. If not made: vary the 5′ UTR and test codon-optimised synthesis. Only then consider degradation, with a protease-deficient strain, and escape, with flow cytometry on the population.</p>
+<p>Order by information gained per day, not by elegance. First, fractionate soluble from insoluble and run a gel — one day, no new construct, and it splits the hypothesis space roughly in half between 'protein made but insoluble' and 'protein not made'. If insoluble: lower temperature, weaken expression, try chaperones. If not made: vary the 5′ UTR and test codon-optimised synthesis. Only then consider degradation, with a protease-deficient strain, and escape, with flow cytometry on the population.</p>
 <p>That ordering principle is the answer interviewers want, more than the list itself.</p>
 <p><strong>Assumptions behind this calculation</strong></p>
 <ul>
-<li>the promoter performs as specified and the transcript measurement is sound</li>
-<li>the six causes are not mutually exclusive and may act together</li>
-<li>ranking is by information per day for this host, not in general</li>
+<li>
+<p>the promoter performs as specified and the transcript measurement is sound</p>
+</li>
+<li>
+<p>the six causes are not mutually exclusive and may act together</p>
+</li>
+<li>
+<p>ranking is by information per day for this host, not in general</p>
+</li>
 </ul>
-<h3>Reading map</h3>
-<table><thead><tr><th>Source</th><th>Treatment</th><th>Why</th></tr></thead><tbody><tr><td>Berg Ch 4</td><td>Read closely</td><td>DNA, RNA and the flow of genetic information. The single best overview; read end to end.</td></tr><tr><td>Berg Ch 29</td><td>Skim</td><td>RNA synthesis and processing. Read the bacterial transcription initiation and termination mechanisms closely; skip the eukaryotic splicing detail, which this course does not use.</td></tr><tr><td>Berg Ch 30</td><td>Skim</td><td>Protein synthesis. Read the initiation section closely — that is where the engineering lever is — and skim elongation and termination.</td></tr><tr><td>Alberts Ch 6</td><td>Skim</td><td>Basic genetic mechanisms, with the best figures for replication. Use it for the diagrams; the text duplicates Berg.</td></tr><tr><td>Microbiology Ch 10</td><td>Read closely</td><td>Biochemistry of the genome at the right level, with review questions worth answering in writing.</td></tr><tr><td>Microbiology Ch 11.1–11.4</td><td>Skim</td><td>Replication fidelity and repair. Skim now; it becomes load-bearing in week 19 for mutation rates and in week 35 for repair pathways in editing.</td></tr></tbody></table>
+<p><svg viewBox="0 0 600 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decision tree from a solubility gel to three branches of next experiments">
+<title>Figure 7.8 — Schematic: the anchor's diagnostic tree, ordered by information gained per day</title>
+<g font-family="sans-serif" font-size="12" fill="#555">
+<rect x="150" y="20" width="300" height="42" fill="#eee" stroke="#777"/>
+<text x="300" y="38" text-anchor="middle">transcript abundant, activity low</text>
+<text x="300" y="54" text-anchor="middle" font-size="11">six candidate causes</text>
+<path d="M300 62V88" stroke="#777" stroke-width="2"/>
+<rect x="150" y="88" width="300" height="42" fill="#ddd" stroke="#777"/>
+<text x="300" y="106" text-anchor="middle">fractionate soluble / insoluble, run a gel</text>
+<text x="300" y="122" text-anchor="middle" font-size="11">1 day · no new construct · splits the space</text>
+<path d="M300 130V150M80 150H520M80 150V176M300 150V176M520 150V176" fill="none" stroke="#777" stroke-width="2"/>
+<g stroke="#777" fill="#f6f6f6">
+<rect x="10" y="176" width="180" height="56"/><rect x="210" y="176" width="180" height="56"/><rect x="410" y="176" width="180" height="56"/>
+</g>
+<text x="100" y="196" text-anchor="middle" font-size="11">band, insoluble</text>
+<text x="100" y="212" text-anchor="middle" font-size="11">made, not folded</text>
+<text x="100" y="226" text-anchor="middle" font-size="11">rules out dials 1–3</text>
+<text x="300" y="196" text-anchor="middle" font-size="11">no band either fraction</text>
+<text x="300" y="212" text-anchor="middle" font-size="11">not made, or destroyed</text>
+<text x="300" y="226" text-anchor="middle" font-size="11">rules out aggregation</text>
+<text x="500" y="196" text-anchor="middle" font-size="11">soluble band present</text>
+<text x="500" y="212" text-anchor="middle" font-size="11">expression axis clear</text>
+<text x="500" y="226" text-anchor="middle" font-size="11">look downstream</text>
+<path d="M100 232V252M300 232V252M500 232V252" stroke="#777" stroke-width="2"/>
+<g stroke="#777" fill="none">
+<rect x="10" y="252" width="180" height="72"/><rect x="210" y="252" width="180" height="72"/><rect x="410" y="252" width="180" height="72"/>
+</g>
+<text x="20" y="270" font-size="11">lower temperature</text><text x="20" y="286" font-size="11">weaken expression</text><text x="20" y="302" font-size="11">chaperones</text><text x="20" y="318" font-size="11">fusion or refolding</text>
+<text x="220" y="270" font-size="11">vary the 5′ UTR (library)</text><text x="220" y="286" font-size="11">recoded gene</text><text x="220" y="302" font-size="11">protease-deficient strain</text><text x="220" y="318" font-size="11">then population by flow</text>
+<text x="420" y="270" font-size="11">cofactor, substrate supply</text><text x="420" y="286" font-size="11">thermodynamic feasibility</text><text x="420" y="302" font-size="11">inhibition, compartment</text><text x="420" y="318" font-size="11">specific activity assay</text>
+<text x="300" y="344" text-anchor="middle" font-size="11">Each branch is one day's information, then a new question — not a list to work through in order.</text>
+</g></svg></p>
+<p><strong>Figure 7.8 — Schematic.</strong> <em>Caption:</em> The anchor's ordering, drawn as the decision it actually is. The first experiment is chosen because every outcome eliminates something, and each branch leads to a different next question. <strong>Class: schematic — no data.</strong> It draws the anchor's reasoning and nothing more; no outcome probability, cost or duration beyond the stated one day is implied.</p>
+<p><strong>Worked out.</strong></p>
+<ul>
+<li><strong>Boundary:</strong> one strain in one induction condition; the gene, promoter and medium fixed. The question is diagnostic, not quantitative: no flux, titer or yield is computed.</li>
+<li><strong>Time window:</strong> one experiment per day, decisions taken between days; the culture is assumed to behave the same way on repetition.</li>
+<li><strong>Conserved quantities:</strong> the hypothesis space. Each experiment must remove part of it, and the six causes are the whole of it until a seventh is proposed.</li>
+<li><strong>Rate basis:</strong> information per experiment-day. Protein is read as a band in a fraction, not as a concentration; activity, when measured, is specific activity (U per mg total protein).</li>
+<li><strong>Outputs:</strong> the ordered experiment sequence, what each outcome eliminates, and the information rate that justifies the order.</li>
+</ul>
+<p><strong>Tagged givens.</strong> Six causes, taken as the complete and equally plausible set [scenario; equal priors are an assumption, not knowledge]; the gel costs 1 day [scenario]; a codon-optimised synthesis costs about 10 days [scenario, order of magnitude].</p>
+<p><strong>Steps.</strong></p>
+<ol>
+<li>Group the six causes by what a solubility gel would show. Insoluble band: misfolding and aggregation. No band: initiation failure, elongation failure, transcript turnover, proteolysis, escape mutants. Soluble band: none of the six — the protein is there and the problem is downstream of this week.</li>
+<li>Price the gel in information, on step 1's own partition: an insoluble band isolates one cause of the six, no band leaves five, and a soluble band falls outside the six altogether. Under equal priors the expected gain is (1/6)log₂6 + (5/6)log₂(6/5) = <strong>0.65 bits</strong>, in 1 day.</li>
+<li>Price the alternative first move. A codon-optimised synthesis splits the same six the same way — rare codons alone if it works, the other five if it does not — so it carries the same expected <strong>0.65 bits</strong>, and takes 10 days: 0.065 bits/day.</li>
+<li>Ratio: the gel delivers <strong>10 times</strong> the information per day, and under equal priors the whole of that advantage is cost rather than resolving power, because the two experiments partition the hypothesis space identically. Two things widen the gap and neither is arithmetic: the gel needs no new construct, and it is the only one of the two that can return the soluble-band outcome, which sends the investigation downstream of this week entirely.</li>
+<li>Note what the gel cannot do. "No band" leaves five causes, so the second day's experiment must split <em>that</em> space: a 5′ UTR variant set and a protease-deficient strain run in parallel separate initiation from degradation, while transcript turnover is settled by the time course of Figure 7.6 rather than by any endpoint.</li>
+<li>Escape mutants are placed last not because they are unlikely but because the test is cheap only once the others are excluded: a population measurement on a culture that was never making protein tells you nothing about selection.</li>
+</ol>
+<p><strong>Checks.</strong> Two, and the first is the load-bearing one. <em>Dominance, no arithmetic:</em> the gel is cheaper than every alternative <em>and</em> informative under every outcome, so no ordering that places something else first can be better, whatever the priors. <em>Sensitivity on the priors — the same formula with different inputs, not an independent route:</em> information gain is the difference of entropies, H_before − E[H_after], not a ratio of them. With misfolding carrying 90% of the prior and the other five 2% each, H_before = 0.70 bits, the gel gains <strong>0.47 bits</strong> in 1 day and the synthesis <strong>0.14 bits</strong> in 10, so the ratio rises from 10 to about <strong>33</strong>. The ordering holds under both prior sets; only the size of the margin moves.</p>
+<p><strong>What this does not establish.</strong> It does not establish that any of the six causes is operating; it establishes an order of enquiry. It does not price laboratory reality: a gel that shows a faint band at the wrong size begins a different investigation, and equal priors are indefensible for a specific gene with a known codon profile. It says nothing about how much protein you would need, which is a flux question (week 31), and nothing about whether the enzyme would work once folded, which is week 4's.</p>
 <h3>Common misconceptions</h3>
+<p>Each <em>distinguishing observation</em> below is the pattern its correction predicts [causal hypothesis], not a result in hand.</p>
 <ul>
 <li>That a strong promoter guarantees expression. Initiation of translation, not transcription, is usually what limits a heterologous protein.</li>
-<li>That codon optimisation always helps. It can remove functional pause sites and can introduce secondary structure; it is a hypothesis to test, not a fix to apply.</li>
-<li>That an abundant transcript means an abundant protein. Four independent steps and a degradation rate sit in between, which is why flux and transcript correlate so weakly.</li>
+<li><em>Why attractive:</em> the promoter is the part you chose, the part with a published strength, and the only one most construct maps label; and in the cases where it does work, it works spectacularly.</li>
+<li><em>Correction:</em> initiation operates on the transcript's folded state, not its abundance, and spans the wider range (idea 2, Figure 7.4). An 8- to 12-fold transcript increase buying 20% more product implies a sensitivity of about 0.08 (P3) — the promoter was never the limitation.</li>
+<li>
+<p><em>Distinguishing observation:</em> quantify the protein, not the transcript. High transcript with low protein locates the failure at or after initiation; both high with low activity locates it at folding or catalysis.</p>
+</li>
+<li>
+<p>That codon optimisation always helps. It can remove functional pause sites and can introduce secondary structure; it is a hypothesis to test, not a fix to apply.</p>
+</li>
+<li><em>Why attractive:</em> it is a one-off cost, it comes with a score that improves, and the score is the only number in the whole chain that a vendor will quote.</li>
+<li><em>Correction:</em> the dial is narrow when it acts through rate — 10 rare codons cost 1.23-fold in elongation time at the measured 16 aa/s — and wide when it acts through yield per initiation or through folding (idea 3), where optimising a gene's codons has been shown to change the protein's conformation and abolish its function (doi:10.1038/nature11833). An optimisation that raises mass while rewriting the start region and any functional pause can lower specific activity, and because thousands of bases changed at once the outcome is uninterpretable either way.</li>
+<li>
+<p><em>Distinguishing observation:</em> report units per mg alongside mg per litre for the native and recoded genes. Mass up and activity per mass down is the signature of a lost folding pause; both up is a genuine elongation limitation.</p>
+</li>
+<li>
+<p>That an abundant transcript means an abundant protein. Four independent steps and a degradation rate sit in between, which is why flux and transcript correlate so weakly.</p>
+</li>
+<li><em>Why attractive:</em> transcriptomics is cheap, genome-wide and quantitative, and the correlation across a whole transcriptome is real and positive, which makes it feel predictive for one gene.</li>
+<li><em>Correction:</em> with the spans of Figure 7.4 the transcript axis accounts for about 33% of the variance in log protein, a correlation near 0.6 (idea 4). A correlation of 0.6 is useful for a population of genes and useless for the gene in front of you.</li>
+<li>
+<p><em>Distinguishing observation:</em> measure protein for a set of constructs that share a promoter and differ only in their 5′ regions. Transcript barely moves; protein moves over decades — which cannot happen if transcript were the predictor.</p>
+</li>
+<li>
+<p>That transcription and translation are separate steps you can tune one at a time in a bacterium.</p>
+</li>
+<li><em>Why attractive:</em> they are separate steps in the diagram, separate chapters in the textbook, and genuinely separate in a eukaryote, where a membrane lies between them.</li>
+<li><em>Correction:</em> in bacteria translation begins on a transcript still being synthesised, so a ribosome stalled near the 5′ end exposes the nascent RNA and permits Rho-dependent premature termination, and transcript stability depends on ribosome occupancy. A translation defect then presents as a transcription defect: less full-length transcript, from a promoter that is working perfectly (idea 1).</li>
+<li>
+<p><em>Distinguishing observation:</em> probe the transcript at its 5′ and 3′ ends separately. A 5′-biased signal means transcripts are being started and not finished, which points at coupling rather than at initiation of transcription; a uniform signal at a low level points at the promoter.</p>
+</li>
+<li>
+<p>That a terminator terminates, so a transcription unit ends where the construct map says it does.</p>
+</li>
+<li><em>Why attractive:</em> the map draws a box labelled "T", and the annotation in every sequence viewer draws a hard boundary there.</li>
+<li><em>Correction:</em> intrinsic termination is a race between hairpin folding and polymerase translocation, so it is probabilistic. A 90% terminator after a promoter 100-fold stronger than a weak native one delivers 10-fold that promoter's transcript to whatever lies downstream, and even three in series would pass 0.1% of initiations at best, if their escapes were independent, which is a bound and not a boundary (idea 1).</li>
+<li>
+<p><em>Distinguishing observation:</em> measure transcript for the gene immediately downstream of your construct, which nobody does by default. Expression of a gene you did not touch, scaling with your promoter's strength, is read-through unless a shared regulator or a supercoiling change explains it — and read-through is the first of the three to test.</p>
+</li>
+<li>
+<p>That a measured level — transcript, protein, or metabolite — reports the rate of anything.</p>
+</li>
+<li><em>Why attractive:</em> levels are what instruments return, the units look quantitative, and a level that doubles feels like a rate that doubled.</li>
+<li><em>Correction:</em> a steady-state pool is a ratio of production to removal. Two genes at 10 transcripts per cell differ four-fold in transcription rate if their half-lives differ four-fold (idea 4), and a 20% rise in product titer can be a rise in biomass rather than in specific productivity. Pools are states; rates need a time course or a labelled tracer.</li>
+<li><em>Distinguishing observation:</em> perturb and watch. Switch synthesis off and fit the decay for a removal rate; switch it on and fit the approach for a response time; or supply a labelled precursor and measure its appearance (week 28). An endpoint cannot be made to yield a rate by any amount of normalisation.</li>
 </ul>
 <h3>Check yourself before moving on</h3>
 <p><strong>Q.</strong> Where between gene and active enzyme is the rate most often limited, and what is the evidence for your answer?</p>
-<p><strong>A.</strong> Translation initiation. The evidence: ribosome profiling shows initiation, not elongation, as the step with the widest dynamic range between genes; RBS and 5′ UTR variation produces larger expression changes than promoter variation across comparable libraries; and computational models of initiation predict protein level better than transcript level does. The caveat worth stating is that this is the modal answer rather than the universal one — for a codon-pathological heterologous gene, elongation can dominate, and for an aggregation-prone product the limit is after translation entirely.</p>
+<p><strong>A.</strong> Translation initiation. The evidence: ribosome profiling measures absolute synthesis rates gene by gene and finds them set at the level of translation, with members of a complex made in proportion to their stoichiometry (Li et al., doi:10.1016/j.cell.2014.02.033); synonymous variation that leaves the promoter and the protein untouched spans 250-fold in protein through the 5′ structure alone (Kudla et al., doi:10.1126/science.1170160); and a biophysical model of initiation predicts expression within a factor of 2.3 over five decades (Salis et al., doi:10.1038/nbt.1568). The caveat worth stating is that this is the modal answer rather than the universal one — for a codon-pathological heterologous gene, elongation can dominate, and for an aggregation-prone product the limit is after translation entirely.</p>
+<blockquote>
+<p><em>Most likely wrong answer:</em> "transcription, because that is where expression is controlled." It confuses where the cell regulates with where the engineered construct is limited, and it is refuted directly by Kudla's library: one promoter, one protein, 250-fold in output.</p>
+</blockquote>
 <p><strong>Q.</strong> Why does the same RBS give different expression in front of different genes?</p>
 <p><strong>A.</strong> Because initiation rate depends on the accessibility of the ribosome binding site and start codon, and accessibility depends on the secondary structure of the whole 5′ region — which includes the first tens of bases of the coding sequence. A downstream sequence that pairs with the SD region occludes it. This is why RBS strength is context-dependent rather than an intrinsic property, why RBS calculators take the coding sequence as input, and why silent substitutions in the first few codons are a standard tuning lever.</p>
+<blockquote>
+<p><em>Most likely wrong answer:</em> "because the second gene is translated less efficiently overall, or its codons are worse." That moves the explanation to elongation, which does not act on initiation and would predict a change in ribosome density along the message rather than at the start. The occlusion account predicts something the codon account does not: silent substitutions in the first few codons, which change no codon's rarity materially, will move expression substantially.</p>
+</blockquote>
 <p><strong>Q.</strong> You have one day to diagnose high transcript and low activity. What do you do, and what does each outcome rule out?</p>
 <p><strong>A.</strong> Fractionate soluble from insoluble protein and run a gel, because it costs a day, needs no new construct, and splits the hypothesis space roughly in half. Insoluble protein present rules out transcription, translation and degradation, pointing at expression rate, temperature or chaperones. No protein in either fraction rules out aggregation, pointing at translation initiation, codon usage or proteolysis. Abundant soluble protein rules out the whole expression axis and points downstream — cofactor, substrate supply, thermodynamic infeasibility or inhibition — each of which has its own next experiment.</p>
-<hr>
-
-<section class="study-transfer" aria-label="Week 7 application and teach-back">
+<blockquote>
+<p><em>Most likely wrong answer:</em> "order a codon-optimised synthesis, since that is the usual cause." It splits the six exactly as the gel does, one cause against five, so it buys the same information at ten times the cost per bit under equal priors and thirty-odd times if misfolding is the favourite (anchor, steps 2 to 4) — and if it works you still do not know why, because the recoded gene differs from the original everywhere, including its start region.</p>
+</blockquote>
+<p><strong>Q (interview — estimate).</strong> A gene on a plasmid gives about 20 transcripts per cell. Estimate the protein copies per cell at steady state, and say which input your estimate is most sensitive to.</p>
+<p><strong>A.</strong> Three inputs and two constants. Take a transcript half-life of 4 min, so a mean lifetime of 5.8 min; an initiation every 3 s, giving about 115 proteins per transcript; and 20 transcripts, giving 400 proteins per minute. With a 30 min doubling time and a stable protein, dilution is the only loss, so the steady state is 400/0.0231 ≈ <strong>17,000 copies per cell</strong>, roughly 0.4 to 0.6% of the proteome on Milo's range (WE-1 works the same budget at half this transcript level). The estimate is most sensitive to the initiation interval, because it is the least constrained of the three and it enters linearly — and it is precisely the quantity that the 5′ region sets and that cannot be read off a part's datasheet. A second sensitivity worth naming aloud: the assumption that every initiation yields a folded protein, which sets dials 3 and 4 to one and makes the answer an upper bound.</p>
+<blockquote>
+<p><em>Most likely wrong answer:</em> multiplying transcripts by a "proteins per mRNA" constant taken as a universal figure, usually a few hundred. It hides the two quantities that actually vary — the initiation interval and the transcript lifetime — and it cannot produce the decade-wide differences that 5′ UTR libraries routinely show. The other common error is to omit the dilution term and quote the synthesis rate, 400 per minute, as if it were a level.</p>
+</blockquote>
+<p><strong>Q (interview — what would you measure).</strong> A three-gene pathway runs at a fraction of its target. You must decide whether one gene's expression is too low or whether the three are merely out of balance, before committing to a tuning campaign. What do you measure, and what would each result tell you?</p>
+<p><strong>A.</strong> Measure the three proteins and the pathway intermediates, in the same samples. The protein measurement must be quantitative and per gene — a targeted proteomic method or calibrated immunoblots — because the question is about relative amounts, and it must be paired with specific productivity rather than titer so that biomass differences do not enter. Three readings. One protein near the detection limit with the others abundant, and the intermediate upstream of it accumulating: one gene is too low, and a single-gene fix is justified. All three abundant with an intermediate accumulating anyway: the limitation is not expression at all — it is catalysis, a cofactor, thermodynamics or inhibition at that step, and a tuning campaign would waste the effort. All three present in comparable amounts with no single intermediate dominating: a balance problem, which is what a combinatorial 5′ UTR library over all three genes is for (P2). The intermediate pools are what separate the second reading from the other two, and they are the measurement most often skipped.</p>
+<blockquote>
+<p><em>Most likely wrong answer:</em> "measure transcript for all three by RT-qPCR, since they are in one operon and it is quick." In an operon the transcripts are coupled by construction and will usually be roughly equal, which is exactly the uninformative result; equal transcripts are compatible with every one of the three readings above, because the dials that differ between the genes lie downstream of transcription.</p>
+</blockquote>
+<p><strong>Q (transfer).</strong> A production strain gives good specific productivity for the first 10 hours of a fed-batch and half of it by hour 20, with the inducer maintained and the transcript still high at harvest. Walk through the possibilities and name the measurement that separates them.</p>
+<p><strong>A.</strong> Four candidates, each at a different layer. First, population: plasmid loss or non-expressing escape mutants, which accumulate with time under selection and which a bulk transcript average cannot resolve — it cannot separate 30% of cells expressing at three times the level from every cell expressing at one. Second, physiology: growth rate falls through a fed-batch, so ribosome content and initiation capacity fall with it, and long-lived transcripts rise through the loss of the dilution term alone (P1b), which is one reason transcript at harvest can look healthy while synthesis has dropped. Third, dial 4: sustained high expression raises proteases and the stress response, so completed protein is lost after translation, and inclusion bodies accumulate. Fourth, the process rather than the cell: inducer, oxygen or substrate gradients at the feed point, which are week 49 and week 50's subject. The measurement that separates them is a single-cell readout of expression alongside a plating assay for the construct, taken at hours 5, 10, 15 and 20, with growth rate and specific activity per mg of total protein recorded at each point. A falling expressing fraction is the population answer; a constant fraction with falling activity per mg is the proteolysis or folding answer; both constant with falling specific productivity tracks growth rate and points at physiology or the process.</p>
+<blockquote>
+<p><em>Most likely wrong answer:</em> "the inducer was depleted or degraded, so add more." It is testable and cheap, which is a reason to check it, but it does not survive the stated observation that transcript is still high at harvest — the promoter is evidently still being read. More inducer would also worsen the two candidates that are driven by sustained expression.</p>
+</blockquote>
+<hr />
 <h3>Apply it to your fermentation experience</h3>
 <p><strong>Transfer prompt.</strong> For one organism in your study, trace a fermentation phenotype back through protein, RNA, and DNA. Which layer did your thesis measure, and which links in the chain remained inferred?</p>
-<p class="meta">Use your actual thesis methods and results where you remember them. Mark missing information as unknown; do not assume the organisms were co-cultured, that a metabolite was measured, or that a proposed mechanism was demonstrated.</p>
+<p>Use your actual thesis methods and results where you remember them. Mark missing information as unknown; do not assume the organisms were co-cultured, that a metabolite was measured, or that a proposed mechanism was demonstrated.</p>
+<p><strong>Week-specific scaffolding</strong> (each item is a question, not a finding):</p>
+<ul>
+<li><strong>Name the phenotype at the level it was measured.</strong> The case supplies broth pH, species-specific counts for <em>L. plantarum</em> and <em>B. subtilis</em>, gravimetric <em>A. oryzae</em>, cyanogenic compounds, flour yield, moisture, swelling power and whiteness. Every one of these is a process or population measurement. None is a protein, an RNA or a DNA measurement, so the entire chain this week describes is unmeasured in the thesis — which is the honest answer to the prompt's second question.</li>
+<li><strong>Which organism, and is its identity even settled?</strong> The chain runs from a genome, and the fungal genome here is unresolved: most passages name <em>A. oryzae</em>, one starter-preparation passage names <em>A. niger</em>, and no strain identifiers or independent identity check are given. A DNA-layer account of amylase expression cannot be written for an organism whose species is unresolved. Say that rather than choosing the majority name silently.</li>
+<li><strong>Separate three "amylase" statements that sound alike.</strong> Less starch hydrolysis could mean fewer fungal cells (a population measurement, which the thesis made gravimetrically), less amylase secreted per cell (a protein measurement, not made), or less activity per amylase molecule at the broth's pH (a catalysis measurement, not made, and week 4's subject). This week's four dials sit between the second and the first, and only the second is a question about expression.</li>
+<li><strong>What would a DNA-to-protein trace actually require?</strong> At minimum: a strain whose identity is confirmed by sequencing; the gene sequence for the enzyme in question; transcript measurement by a method with an internal standard, at more than one time point, since a single endpoint cannot separate synthesis from turnover (idea 4, Figure 7.6); secreted and cell-associated protein quantified separately, because a secreted enzyme's rate-limiting step may be export rather than any of this week's dials; and activity on starch at process pH and temperature. The thesis has none of these, so each link is marked unknown.</li>
+<li><strong>The confound the moving-tray format adds.</strong> Trays at an 8-hour residence time with broth circulation and periodic replacement mean cells of different ages experience different conditions at the same instant, so a single sample is a mixture over the residence-time distribution. Any transcript measurement in such a system reports an average over physiological states, and the replacement interval is itself unresolved in the source (25% at every residence time in the abstract and methods, 25% every four hours in the validation procedure). Resolve the interval from laboratory records before designing any sampling scheme.</li>
+<li><strong>Two further unresolved items in the source, to carry rather than resolve.</strong> The whiteness result is 83.5 against the SNI minimum of 87 in Table 4.8, while the abstract and conclusion say the product meets SNI; and the water-to-substrate notation is unresolved (7:1 in the abstract, 1:7 in the methods narrative, a methods table headed water-to-substrate listing 1:7 and 1:12, Table 4.1 Run 2 at 1:8). Neither bears on this week's dials, and neither should be silently normalised in anything you write from the case.</li>
+<li><strong>A level-of-explanation check.</strong> If you write that the consortium's starch hydrolysis supplied glucose for acidification, mark which layers that claim crosses: it asserts an enzyme activity, a metabolite flux and a downstream metabolic route, none measured. The pH record is compatible with it and does not establish it, and pH identifies neither which acids were produced nor their rates.</li>
+</ul>
 <h3>Teach it back</h3>
-<p>Explain the week's concept from memory, work one number, and name one boundary. Then use the <a href="teach-back.html">five-minute teach-back protocol</a> and log it in the tracker.</p>
-</section>
-<nav class="weeknav" aria-label="Week navigation"><a href="week-06.html">&#8592; Week 6</a><a class="idx" href="index.html">Lecture index</a><a class="idx" href="case-study.html">Case study</a><a href="week-08.html">Week 8 &#8594;</a></nav>
-</main>
-<footer class="docfoot"><a href="../metabolic-engineering-tracker.html">&#8592; Course tracker</a><span>Metabolic engineering &middot; 55 weeks</span></footer>
-<script>
-(function(){var root=document.documentElement,key="me.theme";var bs=Array.prototype.slice.call(document.querySelectorAll(".appearance button"));
-function paint(v){bs.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-appearance")===v?"true":"false");});if(v==="auto")root.removeAttribute("data-theme");else root.setAttribute("data-theme",v);}
-var saved="auto";try{saved=localStorage.getItem(key)||"auto";}catch(e){}
-bs.forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-appearance");paint(v);try{localStorage.setItem(key,v);}catch(e){}});});paint(saved);})();
-</script>
-</body>
-</html>
+<p>Explain the week's concept from memory, work one number, and name one boundary. Then use the five-minute teach-back protocol and log it in the tracker.</p>
+<p><strong>Minimum teach-back content for Week 7:</strong>
+- name the four dials in order and say which currency each one fails in — rate, yield per initiation, or activity per molecule;
+- state why a steady-state transcript level cannot report a synthesis rate, and derive the four-fold synthesis difference, degradation only, behind one identical measurement from two half-lives;
+- compute the time to 90% of a new steady state from a half-life, and say what that implies for a sampling interval;
+- explain, with the two-state accessibility expression, why the same site gives a different initiation rate in front of a different gene;
+- state the two currencies of a rare codon and work the abortion arithmetic for a stated probability per stall;
+- reproduce the anchor's ordering and say in one sentence why the gel comes first under any priors;
+- name one boundary: the independence assumption behind the 33% variance share, the equal priors behind the anchor's bit count, or the equilibrium treatment of a co-transcriptionally folding 5′ region.</p>
+<hr />
+<h3>Extended worked examples</h3>
+<h4>WE-1 — The four dials as a multiplicative budget: from one gene to protein copies per cell</h4>
+<ul>
+<li><strong>Boundary:</strong> one <em>E. coli</em> cell at balanced growth, one gene on a construct whose promoter and site are fixed. Transcription, translation, dilution; no proteolysis, no plasmid loss, no burden feedback.</li>
+<li><strong>Time window:</strong> steady state at a 30 min doubling time, with one step change examined separately. Rates are per cell.</li>
+<li><strong>Conserved quantities:</strong> transcripts (synthesis minus degradation minus dilution) and protein molecules (synthesis minus dilution). At steady state each balance closes.</li>
+<li><strong>Rate basis:</strong> transcripts per cell and per minute; protein copies per cell. These are not titer, not volumetric productivity and not qP; converting to any of those needs the biomass and the time course (week 18).</li>
+<li><strong>Outputs:</strong> the transcript pool and its hidden synthesis rate; proteins per transcript; protein copies per cell and the proteome fraction; and which dial a ten-fold output change should be taken from.</li>
+</ul>
+<p><strong>Tagged givens.</strong> 10 transcripts per cell [scenario, OoM]; transcript half-life 4 min [scenario, mid-range of the 2–8 min of idea 4]; one initiation per 3 s per transcript [scenario, OoM]; doubling time 30 min [scenario]; protein stable, so removed only by dilution [scenario]; total protein about 3 × 10⁶ molecules per cell (Milo estimates 2–4 million proteins per µm³, so 3–4 million for a 1 µm³ <em>E. coli</em>, doi:10.1002/bies.201300066).</p>
+<p><strong>Steps.</strong></p>
+<ol>
+<li>Degradation constant: k_deg = ln2/4 = 0.173 min⁻¹. Mean transcript lifetime 1/k_deg = 5.77 min = 346 s.</li>
+<li>Hidden synthesis rate: k_s = k_deg × 10 = <strong>1.73 transcripts/min</strong>. Nothing in the measured pool of 10 reports this; at a 2 min half-life the same pool would require 3.47/min.</li>
+<li>Proteins per transcript: one initiation per 3 s over a 346 s mean lifetime gives <strong>115 proteins per transcript</strong>. This is the quantity a 5′ UTR change moves, and it moves without touching step 2. <em>Measured bracket:</em> Taniguchi et al. report 100 to 10,000 proteins per mRNA across <em>E. coli</em> genes (doi:10.1126/science.1188308), so this scenario sits at the bottom of the observed range — a deliberately conservative construct.</li>
+<li>Protein synthesis rate: 10 transcripts × 20 initiations/min = <strong>200 proteins/min</strong>.</li>
+<li>Dilution constant: μ = ln2/30 = 0.0231 min⁻¹. Steady state: P = 200/0.0231 = <strong>8,660 copies/cell</strong>, which is 0.22 to 0.29% of the proteome on Milo's 3–4 million.</li>
+<li>Which dial for a ten-fold increase? Step 3 is the widest (idea 2), and like dials 3 and 4 it changes the output without changing the transcript burden on the cell — it is the widest of the three that leave that burden alone, not the only one of the four. A ten-fold promoter increase would instead raise the RNA polymerase and nucleotide demand ten-fold for the same protein gain.</li>
+<li>What a ten-fold increase would cost: 86,600 copies is 2.2 to 2.9% of the proteome on Milo's range, which is within reach; a hundred-fold is 22 to 29%, which is not, and at that level burden and proteolysis dominate the budget and this model stops applying (week 34).</li>
+</ol>
+<p><strong>Checks.</strong> Two, neither of them independent. <em>Rearrangement:</em> a per-generation balance gives transcripts made in one generation = 1.73 × 30 = 52, each yielding 115 proteins, so 5,980 ≈ <strong>6,000</strong> proteins made per generation, and at steady state a cell must make exactly the protein it dilutes in one generation, ln2 × P = 0.693 × 8,660 = <strong>6,000</strong> ✓. The agreement is algebraic rather than evidential: k_deg cancels and both sides reduce to 200 proteins/min × 30 min, so it confirms the arithmetic and not the model. <em>Dimensions:</em> on step 5, (proteins min⁻¹)/(min⁻¹) = proteins ✓, and the proteome fraction is dimensionless ✓. The one genuinely independent comparison in this example is step 3's measured bracket of 100–10,000 proteins per mRNA.</p>
+<p><strong>Assumptions.</strong>
+- first-order transcript degradation, independent of translation;
+- a constant initiation interval over the whole transcript lifetime, with no ribosome queuing;
+- every initiation yields a full-length folded protein, so dials 3 and 4 are set to 1;
+- protein removed only by dilution: no proteolysis, no secretion, no inclusion bodies;
+- balanced growth, one plasmid copy number, no burden feedback on growth rate.</p>
+<p><strong>What this does not establish.</strong> It does not establish any of the five inputs for a real construct; all are scenario values and the result moves with each of them. It does not predict titer or specific productivity, which need biomass and time (week 18). It does not establish that the output is limited by any of these dials rather than by the enzyme's own catalysis (week 4) or by precursor supply (week 14). And because every dial was set to its idealised value, the 8,660 copies is an upper bound on what this construct could give, not an expectation.</p>
+<h4>WE-2 — The same five-gene pathway in <em>E. coli</em> and in yeast: what the information layer costs, and why it does not decide</h4>
+<ul>
+<li><strong>Boundary:</strong> one pathway of five enzymes, one host at a time. The comparison covers construct architecture, parts count and tuning handles; the biochemistry of the pathway is given.</li>
+<li><strong>Time window:</strong> construction and one round of tuning; no fermentation.</li>
+<li><strong>Conserved quantities:</strong> the five enzyme activities the pathway requires, which must be delivered in either host; the base pairs and junctions needed to deliver them.</li>
+<li><strong>Rate basis:</strong> base pairs, parts and library size. No rate, flux or yield is computed, and none of these numbers is a performance prediction.</li>
+<li><strong>Outputs:</strong> the DNA and parts budget in each host; the number of independent dials each architecture exposes; the library size a balanced tuning round implies; and the host decision under the course's gates, with the construct cost placed where it belongs.</li>
+</ul>
+<p><strong>Tagged givens.</strong> Five genes averaging 1.2 kb [scenario]; <em>E. coli</em>: one 100 bp promoter, 40 bp of site and spacer per gene, one 100 bp terminator [all scenario, OoM]; yeast: one 600 bp promoter and one 250 bp terminator per gene [scenario, OoM] [verify per promoter]; one of the five enzymes is a cytochrome P450 requiring a membrane anchor and a redox partner [scenario, the condition that decides the case].</p>
+<p><strong>Steps.</strong></p>
+<ol>
+<li><em>E. coli</em> budget: 100 + 5 × 40 + 5 × 1,200 + 100 = <strong>6,400 bp</strong>, of which 400 bp is regulatory; parts = 1 promoter + 5 genes + 1 terminator = <strong>7</strong>.</li>
+<li>Yeast budget: 5 × 600 + 5 × 1,200 + 5 × 250 = <strong>10,250 bp</strong>, of which 4,250 bp is regulatory; parts = 5 × (promoter + gene + terminator) = <strong>15</strong>.</li>
+<li>Ratios: 1.60-fold total DNA, <strong>10.6-fold</strong> regulatory DNA, 2.14-fold parts (15/7). "Substantially larger and more complex" is mostly the regulatory term, not the total.</li>
+<li>Dials exposed. <em>E. coli</em>: one transcription dial for the module plus five translation dials. Yeast: five transcription dials plus five translation dials. More independent control, more parameters to set.</li>
+<li>Library size for a balanced tuning round. Four variants per translation dial over three genes is 4³ = 64 combinations; screening 100 clones gives a 79% chance of seeing any particular combination and about 51 of the 64 distinct ones, while full coverage at 95% confidence needs about 458 clones. Extending the same four variants to five genes gives 1,024 combinations and about 10,200 clones for the same coverage — the operon's five translation dials are not free either, and this is why modular designs tune two or three genes at a time rather than all five.</li>
+<li>Now apply the gates in order, which is where the case is actually decided. <em>Stoichiometry and thermodynamics</em>: assume both hosts can supply the precursor; no decision. <em>Catalysis</em>: one enzyme is a P450 needing a membrane and a redox partner, which yeast's endoplasmic reticulum supplies and <em>E. coli</em> generally does not — this gate selects yeast. <em>Resources</em>: NADPH demand for the P450, to be checked against each host's supply (week 10). <em>Transport and tolerance</em>: product export and toxicity. <em>Industrial</em>: here, and only here, the 1.6-fold DNA and 2.14-fold parts cost enters, as development time.</li>
+<li>Conclusion: yeast, decided at the catalysis gate, with the construct cost accepted as a consequence. Had the pathway been five soluble bacterial enzymes, no gate above the industrial one would have separated the hosts and the construct budget would have decided — which is the only circumstance in which this week's content chooses a host.</li>
+</ol>
+<p><strong>Checks — both rearrangements, not independent routes.</strong> First, recompute each total as coding plus regulatory: 6,000 + 400 = 6,400 ✓ and 6,000 + 4,250 = 10,250 ✓, and the difference between hosts, 3,850 bp, equals the difference in regulatory DNA, 4,250 − 400 = 3,850 ✓, confirming that the coding term is common. Second, on the library arithmetic: the chance of missing one particular combination in 100 draws from 64 is (1 − 1/64)¹⁰⁰ = 0.21, so the chance of seeing it is 0.79 ✓, and the expected number of distinct combinations, 64 × 0.79 = 50.6, matches the 51 quoted ✓.</p>
+<p><strong>Assumptions.</strong>
+- one promoter and terminator length per host, the same for every gene;
+- a gene is delivered as a single uninterrupted coding sequence, with no intron removal or codon rewriting counted;
+- each translation dial has four usable settings, and variants are drawn uniformly and independently when the library is screened;
+- no copy-number, chromosomal-locus or marker DNA is counted, which would add to both hosts;
+- the pathway's biochemistry is as stated, including the P450 requirement, which is what the gates then act on.</p>
+<p><strong>What this does not establish.</strong> It does not establish either host's performance: no titer, rate or yield appears, and none follows from a DNA budget. It does not establish that four variants per dial span the needed range, which is exactly what idea 2 says cannot be assumed. It takes the gate order as given from the course and does not test it. And the screening arithmetic assumes an assay that can rank 100 to 500 clones, which for many products is the real constraint and would change the design before the DNA budget did (week 38).</p>
+<h3>Problem set</h3>
+<p><strong>P1 (numeric).</strong> Two genes in one strain give the same measured steady-state transcript level, 20 copies per cell. Gene A's transcript has a half-life of 2 min, gene B's 8 min. The doubling time is 40 min.</p>
+<p>(a) Compute the transcription rate of each gene, in transcripts per cell per minute, and state which quantity in the measurement reported it.
+(b) Compute the fraction of each transcript's total removal that is growth dilution rather than degradation, and say which gene's level is more sensitive to a change in growth rate.
+(c) Induction is switched on at t = 0. At what times does each transcript reach 90% of its new steady state? If you sample every 15 min, what do you conclude about each gene, and what have you missed?
+(d) Protein from both genes is stable and removed only by dilution. How long after induction does protein reach 90% of its new level, and what does your answer imply about using transcript as a proxy for protein in a 2-hour induction experiment?</p>
+<p><strong>P2 (design).</strong> You have a three-gene operon in <em>E. coli</em> producing a measurable product at 15% of the titer you need. Transcript levels for all three genes are high and roughly equal. You may run one tuning campaign.</p>
+<p>(a) Which dial do you vary, and why not the others? State the quantity you are trying to move and the quantity you will measure.
+(b) Design the library: how many variants per gene, how many genes at once, how many clones to screen, and what your screen must be able to rank. Justify the numbers.
+(c) Your colleague proposes instead to swap the single promoter for one ten-fold stronger, arguing that it is one cloning step. Give the two reasons this may not raise the product and the one measurement that would decide it in advance.
+(d) After the campaign the best clone gives 60% of target, and its middle gene's protein is now barely detectable while the product has risen. Explain how that is possible, and say what it tells you about where to go next.</p>
+<p><strong>P3 (critique).</strong> A paper states: "To improve flux through the heterologous pathway we replaced the native promoter with a strong constitutive promoter, raising transcript levels of all three genes by 8- to 12-fold as measured by RT-qPCR at harvest. Product titer increased by 20%. Because transcript abundance increased for every gene and titer followed, the pathway is transcription-limited; we therefore recommend further promoter engineering as the primary route to higher flux."</p>
+<p>Identify the claim level of each assertion, the missing controls, the single number that would most change the conclusion, and the test.</p>
+<h4>Worked solutions</h4>
+<p><strong>S1.</strong></p>
+<p>(a) k_deg = ln2/t½: 0.3466 min⁻¹ for A, 0.0866 min⁻¹ for B; growth adds μ = ln2/40 = 0.01733 min⁻¹ to each. Steady state requires k_s = (k_deg + μ)m: A gives (0.3466 + 0.01733) × 20 = <strong>7.28 transcripts/min</strong>, B gives (0.0866 + 0.01733) × 20 = <strong>2.08/min</strong>, a 3.5-fold difference [derived]. Nothing in the measurement reported it: the measured pool is the ratio k_s/(k_deg + μ), and the half-life had to be measured separately — by a transcription shutoff and a time course — for either rate to be computable.</p>
+<p>(b) Dilution share is μ/(k_deg + μ): <strong>4.8%</strong> for A and <strong>16.7%</strong> for B [derived]. Gene B's level is the more growth-sensitive: a slower-growing culture removes its transcript more slowly and raises the pool, with no change in transcription. A transcriptomic comparison between two conditions that differ in growth rate therefore reports partly a growth artefact, and it reports it unequally across genes — one of the reasons week 39's comparisons need growth-matched controls.</p>
+<p>(c) t to 90% is ln10/(k_deg + μ) = 2.303/0.3639 = <strong>6.33 min</strong> for A and 2.303/0.1039 = <strong>22.2 min</strong> for B [derived]. Sampling every 15 min, gene A is already at steady state in the first sample — it looks instantaneous and you learn nothing about its dynamics — while gene B is at 1 − e^(−0.1039 × 15) = 79% at 15 min and 96% at 30 min, so you see it rise. The conclusion "A responds faster than B" is correct; what you have missed is everything about A, whose entire transient falls inside one sampling interval, including any overshoot. Resolving A needs sampling at intervals comparable to 1/(k_deg + μ) ≈ 3 min.</p>
+<p>(d) Protein removed only by dilution has an effective half-life equal to the doubling time, so t to 90% is ln10/μ = 2.303/0.01733 = <strong>133 min</strong> [derived], and the transcript's own transient (6 to 22 min) is a small correction to it. Implication: in a 2-hour induction the protein has not reached steady state, so protein and transcript are on completely different clocks and a transcript measurement at harvest is not a proxy for the protein present during most of the run. <em>Check:</em> 133 min = 3.32 × 40 min, the same 3.32-half-lives rule used for the transcripts ✓.</p>
+<p><strong>S2.</strong></p>
+<p>(a) Vary translation initiation — the 5′ UTR and ribosome binding site of each gene. The reasons the others are excluded: transcript is already high and roughly equal, so the transcription dial is not where the deficit is; the three genes' transcript levels are coupled in one operon, so a promoter change rescales all three together and cannot rebalance them against one another, which is what a 15%-of-target pathway with equal transcripts most likely needs; and recoding changes thousands of bases at once, so a failure would be uninterpretable (idea 3). The quantity you are moving is the relative initiation rate of each gene, which sets relative enzyme amounts; the quantities you measure are product titer and, for the best and worst clones, the three protein levels, because the point of the campaign is to learn which gene the pathway wanted more of.</p>
+<p>(b) Four variants per gene spanning roughly a decade each, on all three genes at once, is 4³ = 64 combinations; screen about 300 clones, which gives a 99% chance of including any particular combination and about 63 of the 64 distinct combinations [derived]. All three genes at once rather than one at a time, because the pathway's requirement is a ratio and a one-at-a-time search finds a local optimum of the ratio; three is also the largest number that keeps the library screenable, since five genes at four variants would need about 10,200 clones for the same coverage (WE-2, step 5). The screen must rank product titer across 300 clones with a resolution better than the differences you care about — a factor of 1.5 — which usually means a plate-based or growth-coupled assay rather than chromatography, and it must be validated against the real assay on a handful of clones before the campaign, not after.</p>
+<p>(c) Two reasons the promoter swap may not raise product. First, with transcript already high, initiation and not transcription is likely to be limiting, so more transcript buys little (idea 2); the 10-fold promoter and the 1.6-fold product is the standard disappointment. Second, a stronger promoter raises all three genes together, which cannot change their ratio, and it raises burden — polymerase, nucleotides, ribosomes and proteome share — which can lower growth and therefore volumetric productivity even where specific productivity rises (week 34). The measurement that decides it in advance: quantify the three <em>proteins</em>, not the transcripts. If the proteins are present in substantial and roughly balanced amounts, neither transcription nor translation is the deficit and both proposals are wrong; if protein is low despite high transcript, the dial is initiation and the promoter swap is the wrong lever.</p>
+<p>(d) It is possible because the middle enzyme was in excess and is not where control sits: lowering it freed proteome and precursor capacity for the other two, and the pathway's flux rose. This is week 6's point in a new setting — the amount of an enzyme and its control over flux are different quantities — and it says the next move is a titration rather than another library: vary the middle gene's expression alone over a range spanning the new level, measure product at each, and find the point at which it starts to cost. Expect a flat region and then a decline; the useful setting is at the knee, and it tells you how much proteome the pathway can give back.</p>
+<p><strong>S3.</strong></p>
+<ul>
+<li><em>Claim levels.</em> "We replaced the native promoter" is a construction statement. "Raising transcript levels 8- to 12-fold as measured by RT-qPCR at harvest" is an [observation], conditional on a reference gene whose own stability across the two strains is not reported, and taken at a single time point. "Titer increased by 20%" is an [observation], although titer conflates specific productivity with biomass unless growth was equal. "The pathway is transcription-limited" is a [causal hypothesis] and the inference is invalid as stated: an 8- to 12-fold input giving a 1.2-fold output is evidence <em>against</em> transcription as the limiting step, since it implies a flux control coefficient of about ln1.2/ln10 = <strong>0.08</strong> [derived]. "Further promoter engineering as the primary route" is a recommendation resting entirely on that inverted inference.</li>
+<li><em>Missing controls.</em> No protein measurement, so the four dials are not separated and the most likely explanation — transcript up, initiation unchanged — is untested. No intermediate pools, so a pathway bottleneck cannot be located. A single harvest time point, which cannot distinguish a higher synthesis rate from a longer-lived transcript (idea 4) and cannot see whether the strains were in the same physiological state. No growth or biomass report, so titer and qP are conflated. No intermediate promoter strengths: two points cannot establish a slope, and the response may be saturated across the whole range tested. No reference-gene validation for the RT-qPCR, and no replicate interval on the 8- to 12-fold range.</li>
+<li><em>The decisive number.</em> The flux control coefficient of transcription for this pathway, obtained by titration — d ln(qP)/d ln(transcript). The paper's own two points already estimate it at 0.08, and that number reverses the recommendation: at C ≈ 0.08 a further ten-fold transcript increase would buy about 20% more product, for a burden cost that is likely to be larger. The second most valuable number is the protein level per gene, which would say whether the transcript gain reached the proteome at all.</li>
+<li><em>The test.</em> Build a promoter series of at least five strengths spanning roughly 0.3 to 30 times the native level, inducible rather than by promoter swap so that one strain is used throughout, and for each level measure: transcript with a validated reference and at two time points, the three proteins by a quantitative method, specific productivity (not titer), biomass and growth rate, and the pathway intermediates. Plot ln qP against ln protein, taking the slope at the operating point. Predicted outcomes: a slope near 0.1 against transcript, a flat protein response despite rising transcript, and intermediates accumulating at one step — which together would withdraw the paper's recommendation and name the real target. The contrary outcome that would support the paper is a slope near 1 against transcript with protein rising proportionally, which the existing 20% result already makes unlikely.</li>
+</ul>
+<h3>Frontier</h3>
+<p><strong>Open problem.</strong> Every tuning method in phase 6 rests on an assumption this week shows to be false: that the four dials can be set independently and that a part characterised once keeps its value. Initiation depends on the gene downstream of it, recoding a gene changes its own start region, transcript stability depends on the ribosomes translating it, and expression level feeds back on the host's capacity to transcribe and translate anything. The open question is how far this context dependence can be engineered away rather than screened around — whether insulating elements, bicistronic designs and sequence-to-function models can make a part's measured value transferable to a new construct with a stated error bar, and what that error bar actually is across hosts and growth conditions. The practical form of the question is sharp: how many clones must still be screened after the best available computational design, and has that number fallen over the last decade? If it has not, the design methods are ranking variants rather than predicting them, which is a different and more modest claim than the literature usually makes. Week 34 is where the engineering answers are attempted, week 38 where the data-driven ones are, and the gap between a predicted and a measured expression level is where the research question sits.</p>
+<p><strong>Source to critique.</strong> Ajikumar et al., <em>Science</em> 330:70–74 (2010), doi:10.1126/science.1191652 — the taxadiene entry in the context pack's SOURCES. It is chosen because the engineering variable in it is the balance of expression between pathway modules rather than the presence or absence of genes, which is exactly this week's subject made quantitative. Read the paper first; do not take any account of what it contains from this module. Then answer:</p>
+<ol>
+<li><em>What claim level is each step of the argument?</em> Separate the measured product titers, which are [observation], from the expression levels claimed for each module, asking in each case whether a transcript, a protein or only a promoter and copy-number setting was measured — a promoter identity is a construction statement, not an expression measurement. Mark every statement about why a particular balance worked as a [causal hypothesis] unless a protein level, an intermediate pool or a flux supports it.</li>
+<li><em>What controls are missing?</em> Ask whether expression was varied over a continuous range or switched between discrete settings; whether the proteins were quantified or inferred from the parts used; whether pathway intermediates were measured so that the limiting step could be located rather than deduced from titer; and whether growth and biomass were reported so that titer and specific productivity can be separated.</li>
+<li><em>Which number would change the conclusion?</em> For every pair of reported settings in which both an expression change and a titer change can be extracted, compute ln(titer ratio)/ln(expression ratio) and compare the resulting sensitivity with the paper's narrative about which module was limiting. A sensitivity well below one, as in P3, would mean the reported improvement came from something other than the dial the authors turned.</li>
+<li><em>How would you test it?</em> Propose a titration of the one or two modules the paper identifies as decisive, using an inducible system in a single strain rather than a set of constructs, with protein quantification at each level, intermediate pools, and specific productivity rather than titer. State in advance which slope would support the paper's account of where the limitation sat and which would refute it.</li>
+</ol>
+<p>Record the full citation and DOI in the paper log, with one line on why it matters.</p>
+<p><strong>PhD aim (one sentence).</strong> Quantify how much of a ribosome binding site's measured strength transfers between genes and between growth conditions in one host, by measuring protein output for a fixed set of 5′ untranslated regions in front of several coding sequences at two growth rates, and test whether a model that includes the coding sequence's contribution to start-region accessibility predicts the transferable fraction better than the site's own reported strength does.</p>
+<h3>Retrieval</h3>
+<p>Only six earlier weeks exist, so there is no week N−8. R1 draws on week 6, R2 on week 4, R3 on your bioprocess background.</p>
+<p><strong>R1 (Week 6, N−1).</strong> Week 6 ended by noting that feedback usually acts at two levels — allosteric inhibition of the enzyme and repression of its synthesis — and that removing one leaves the other. Using this week's numbers, compare the two loops' time constants and say what the comparison implies for an engineered dynamic controller.</p>
+<blockquote>
+<p>Allosteric inhibition acts on the enzyme already present, so its time constant is that of ligand binding and the conformational transition: sub-second to seconds. The synthesis loop has to change a transcript pool and then a protein pool in series. With a 4 min transcript half-life the transcript reaches 90% of a new level in 13.3 min (idea 4), and a stable protein diluted at a 30 min doubling time takes 3.32 × 30 = <strong>100 min</strong> to reach 90% [derived]. Taking the fast loop at a second or less, the two loops therefore differ by three to four orders of magnitude in speed, which has three consequences. A cell can use the fast loop for metabolite homeostasis and the slow one for committing proteome to a pathway, and the two do not interfere. Removing feedback inhibition by a resistant allele changes the fast loop and leaves the slow one, so the deregulated strain still loses its enzyme over an hour or two if the product represses synthesis — week 6's warning, now with a number on it. And an engineered dynamic controller built on transcription (week 36) cannot respond faster than tens of minutes unless the output is made unstable on purpose, which means paying for continuous synthesis; a sensor that gates an existing enzyme's activity is the only route to seconds.</p>
+</blockquote>
+<p><strong>R2 (Week 4, N−3).</strong> Week 4 established that catalytic power comes from a precisely arranged active site and that a correctly folded enzyme can reach diffusion-limited efficiency. Where does this week's chain actually end, and what does that imply about which measurement you report?</p>
+<blockquote>
+<p>It ends at a folded active site, not at a polypeptide. Dial 4 is the one that converts a completed chain into catalysis, and it is the only one whose failure leaves all three upstream measurements looking perfect: an aggregated enzyme has a normal transcript, a normal initiation rate, a normal full-length chain and zero activity. Two implications for reporting. First, the only measurement that integrates the whole chain is specific activity on the enzyme's own substrate — units per mg of total protein, or per mg of the purified enzyme if you want kcat — and a gel band is a weaker claim than it looks, since it reports mass and not function. Second, the interaction runs backwards too: because folding happens co-translationally, dial 3 can decide dial 4, which is why recoding a gene for faster elongation can lower specific activity while raising protein mass (idea 3). A campaign that reports mg/L of protein and never reports units/mg cannot distinguish the two, and the number a flux calculation needs is units, not milligrams.</p>
+</blockquote>
+<p><strong>R3 (bioprocess background).</strong> You have run fed-batch fermentations and seen productivity fall over a run while the induction was unchanged. Map the possibilities onto this week's dials and say which measurement separates them.</p>
+<blockquote>
+<p>Four candidates, in the order the information rate favours. <em>Population change</em> — plasmid loss or escape mutants under selection, which the anchor places last for a diagnostic question but first for a declining run, because the cause is cumulative in time; the measurement is the fraction of the population carrying and expressing the construct, by plating with and without selection or by a single-cell readout, not by a bulk average, which a 10% expressing population can mimic. <em>Physiological state</em> — growth rate falls through a fed-batch, so every pool's dilution term falls and the long-lived transcripts rise while synthesis does not (P1b), and ribosome content falls with growth rate, so initiation capacity falls with it; the measurement is growth rate alongside the expression readout, and the comparison must be growth-matched. <em>Burden and proteolysis</em> — sustained high expression raises the stress response and protease activity, so dial 4 degrades over the run; the measurement is specific activity against protein mass over time, as R2 argues. <em>Substrate or inducer depletion</em> at the cell, which is a feed and mixing question rather than an expression one (week 49 and week 50). Note what the thesis case adds: in a semi-continuous tray system with periodic broth replacement, the population composition is itself a process variable, so the first candidate is not a failure mode there but the system's normal behaviour.</p>
+</blockquote>
+<h3>Portfolio output and progress tracker</h3>
+<p><strong>Portfolio artifact.</strong> Paper 1, the week's closing examination: the first full paper critique in the paper log, structured on the Frontier's four questions. Write it on Ajikumar et al. 2010, with the full citation and DOI, and keep the claim-level separation explicit: one list of what was measured, one of what was constructed, one of what was inferred. Alongside it, build an expression budget notebook: implement WE-1's balance so that the transcript pool, proteins per transcript and protein copies per cell follow from the five inputs rather than from the numbers printed here, reproduce Figure 7.6 from your own implementation, and add a one-page note on one gene you might express, stating its length, its codon profile against the intended host, what is known about its 5′ region, and which of the four dials you would vary first and why. Record every database value with its identifier.</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Complete when…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>☐ Four dials</td>
+<td>You can name them in order and say which currency each fails in.</td>
+</tr>
+<tr>
+<td>☐ Pool against rate</td>
+<td>You can show that a steady-state transcript level cannot report a synthesis rate, and derive the synthesis ratio from two half-lives.</td>
+</tr>
+<tr>
+<td>☐ Response time</td>
+<td>You can compute time to 90% from a half-life and say what sampling interval it demands.</td>
+</tr>
+<tr>
+<td>☐ Context dependence</td>
+<td>You can explain with the accessibility equilibrium why one site gives two initiation rates in front of two genes.</td>
+</tr>
+<tr>
+<td>☐ Codon arithmetic</td>
+<td>You can price a rare-codon profile in both currencies and say which dominates.</td>
+</tr>
+<tr>
+<td>☐ Correlation</td>
+<td>You can derive the transcript's share of log-protein variance from stated spans and state the assumption it rests on.</td>
+</tr>
+<tr>
+<td>☐ Anchor</td>
+<td>You can reproduce the diagnostic ordering and defend the first experiment under any priors.</td>
+</tr>
+<tr>
+<td>☐ Architecture</td>
+<td>You can compute the construct budget in both hosts and place it at the right gate.</td>
+</tr>
+<tr>
+<td>☐ Library</td>
+<td>You can size a tuning library and the screen it implies.</td>
+</tr>
+<tr>
+<td>☐ Evidence</td>
+<td>You can say what a transcript measurement does and does not establish about flux.</td>
+</tr>
+</tbody>
+</table>
+<h3>Reading map</h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Treatment</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Berg Ch 4</td>
+<td>Read closely</td>
+<td>DNA, RNA and the flow of genetic information. The single best overview; read end to end.</td>
+</tr>
+<tr>
+<td>Berg Ch 29</td>
+<td>Skim</td>
+<td>RNA synthesis and processing. Read the bacterial transcription initiation and termination mechanisms closely; skip the eukaryotic splicing detail, which this course does not use.</td>
+</tr>
+<tr>
+<td>Berg Ch 30</td>
+<td>Skim</td>
+<td>Protein synthesis. Read the initiation section closely — that is where the engineering lever is — and skim elongation and termination.</td>
+</tr>
+<tr>
+<td>Alberts Ch 6</td>
+<td>Skim</td>
+<td>Basic genetic mechanisms, with the best figures for replication. Use it for the diagrams; the text duplicates Berg.</td>
+</tr>
+<tr>
+<td>Microbiology Ch 10</td>
+<td>Read closely</td>
+<td>Biochemistry of the genome at the right level, with review questions worth answering in writing.</td>
+</tr>
+<tr>
+<td>Microbiology Ch 11.1–11.4</td>
+<td>Skim</td>
+<td>Replication fidelity and repair. Skim now; it becomes load-bearing in week 19 for mutation rates and in week 35 for repair pathways in editing.</td>
+</tr>
+<tr>
+<td>Kudla et al. 2009</td>
+<td>Read closely</td>
+<td>doi:10.1126/science.1170160. One promoter, one protein, 250-fold in output from synonymous changes. The single most useful paper of the week; read it before idea 3.</td>
+</tr>
+<tr>
+<td>Salis et al. 2009</td>
+<td>Read closely</td>
+<td>doi:10.1038/nbt.1568. The initiation model and its accuracy. Read the model section with idea 2; skip the circuit application.</td>
+</tr>
+<tr>
+<td>Taniguchi et al. 2010</td>
+<td>Skim</td>
+<td>doi:10.1126/science.1188308. Read the mRNA-protein correlation figures and the text around them; skip the noise decomposition unless you want it.</td>
+</tr>
+<tr>
+<td>Proshkin et al. 2010 and Zhu et al. 2019</td>
+<td>Skim</td>
+<td>doi:10.1126/science.1184939 and doi:10.1038/s41564-019-0543-1. Read as a pair: the same observation, two mechanisms. Good practice for the Frontier's first question.</td>
+</tr>
+<tr>
+<td>Ajikumar et al. 2010</td>
+<td>Read closely</td>
+<td>doi:10.1126/science.1191652. The Frontier critique source and Paper 1. Read with idea 4, P3 and WE-2 open; it is a campaign about expression balance, which is this week's content applied.</td>
+</tr>
+</tbody>
+</table>
+<h3>Sources</h3>
+<p>Primary papers are grouped by the mechanism they support, so you can go from a claim in the text to the evidence for it. Record each in the paper log with one line on why it matters.
+
+<strong>Status against the context pack.</strong> The pack's SOURCES list carries no entry on transcription, translation, termination, codon usage or expression tuning, so sixteen of the seventeen primary papers below sit outside it; only Ajikumar et al. (entry 17, the pack's taxadiene entry) is in SOURCES. They were retrieved for this module and are cited at the mechanisms they support, which means two things until the course owner adds the rows: treat each as a lead you confirm yourself before quoting it onward, and read every number attributed to them as imported rather than checked by this course. The numbers that depend on them are the measured elongation rate, the terminator and half-life distributions, the initiation model's accuracy, the synonymous-variant and mRNA–protein correlations, the proteins-per-cell total and the 2A cleavage efficiencies.</p>
+<p><strong>Transcription, termination and coupling (idea 1)</strong></p>
+<ol>
+<li>Alper, Fischer, Nevoigt &amp; Stephanopoulos, <em>PNAS</em> 102:12678–12683 (2005). doi:10.1073/pnas.0504604102 — promoter libraries by mutagenesis, in <em>E. coli</em> and yeast; the source of the "span a library" claim.</li>
+<li>Chen, Liu, Nielsen, Brophy, Clancy, Peterson &amp; Voigt, <em>Nat Methods</em> 10:659–664 (2013). doi:10.1038/nmeth.2515 — 582 terminators measured; how few are strong.</li>
+<li>Cambray, Guimaraes, Mutalik, Lam, Mai, Thimmaiah, Carothers, Arkin &amp; Endy, <em>Nucleic Acids Res</em> 41:5139–5148 (2013). doi:10.1093/nar/gkt163 — 61 terminators spanning ~800-fold; read-through quantified.</li>
+<li>Proshkin, Rahmouni, Mironov &amp; Nudler, <em>Science</em> 328:504–508 (2010). doi:10.1126/science.1184939 — translation rate sets transcription rate; rare codons slow both.</li>
+<li>Zhu, Mori, Hwa &amp; Dai, <em>Nat Microbiol</em> 4:2347–2356 (2019). doi:10.1038/s41564-019-0543-1 — the contrary result: elongation speed maintained without translation, coordination indirect via (p)ppGpp, Rho-mediated premature termination on disruption.</li>
+</ol>
+<p><strong>Translation initiation and context dependence (idea 2)</strong></p>
+<ol start="6">
+<li>Salis, Mirsky &amp; Voigt, <em>Nat Biotechnol</em> 27:946–950 (2009). doi:10.1038/nbt.1568 — the biophysical model; accurate to a factor of 2.3 over 100,000-fold; predicts context dependence.</li>
+<li>Kudla, Murray, Tollervey &amp; Plotkin, <em>Science</em> 324:255–258 (2009). doi:10.1126/science.1170160 — 154 synonymous GFP variants, 250-fold in protein, 5′ folding energy and not CAI the predictor.</li>
+<li>Mutalik, Guimaraes, Cambray, Lam, Christoffersen, Mai, Tran, Paull, Keasling, Arkin &amp; Endy, <em>Nat Methods</em> 10:354–360 (2013). doi:10.1038/nmeth.2404 — bicistronic design; twofold target window ~93% of the time. Companion method paper: doi:10.1038/nmeth.2403.</li>
+</ol>
+<p><strong>Elongation and codon usage (idea 3)</strong></p>
+<ol start="9">
+<li>Dai, Zhu, Warren, Balakrishnan, Patsalo, Okano, Williamson, Fredrick, Wang &amp; Hwa, <em>Nat Microbiol</em> 2:16231 (2016). doi:10.1038/nmicrobiol.2016.231 — measured elongation rate and its growth dependence; ~16 aa/s falling to ~9 aa/s.</li>
+<li>Zhou, Guo, Cha, Chae, Chen, Barral, Sachs &amp; Liu, <em>Nature</em> 495:111–115 (2013). doi:10.1038/nature11833 — codon optimisation of <em>frq</em> raises expression and breaks the protein's structure and function.</li>
+</ol>
+<p><strong>Transcript level, turnover and the transcript-protein relation (idea 4)</strong></p>
+<ol start="11">
+<li>Bernstein, Khodursky, Lin, Lin-Chao &amp; Cohen, <em>PNAS</em> 99:9697–9702 (2002). doi:10.1073/pnas.112318199 — genome-wide <em>E. coli</em> half-lives; stability does not predict abundance.</li>
+<li>Selinger, Saxena, Cheung, Church &amp; Rosenow, <em>Genome Res</em> 13:216–223 (2003). doi:10.1101/gr.912603 — total mRNA half-life 6.8 min; positional patterns of degradation.</li>
+<li>Taniguchi, Choi, Li, Chen, Babu, Hearn, Emili &amp; Xie, <em>Science</em> 329:533–538 (2010). doi:10.1126/science.1188308 — mRNA and protein per gene in single cells; ensemble r = 0.77, no single-cell correlation; 100–10,000 proteins per mRNA.</li>
+<li>Li, Burkhardt, Gross &amp; Weissman, <em>Cell</em> 157:624–635 (2014). doi:10.1016/j.cell.2014.02.033 — absolute synthesis rates by ribosome profiling; proportional synthesis within complexes.</li>
+<li>Milo, <em>BioEssays</em> 35:1050–1055 (2013). doi:10.1002/bies.201300066 — 2–4 million proteins per µm³; the number WE-1's proteome fraction rests on.</li>
+</ol>
+<p><strong>Construct architecture and host (idea 5)</strong></p>
+<ol start="16">
+<li>Souza-Moreira, Navarrete, Chen, Zanelli, Valentini, Furlan, Nielsen &amp; Krivoruchko, <em>FEMS Yeast Res</em> 18:foy036 (2018). doi:10.1093/femsyr/foy036 — 22 2A peptides screened in <em>S. cerevisiae</em>; three above 80% cleavage.</li>
+</ol>
+<p><strong>Frontier and Paper 1</strong></p>
+<ol start="17">
+<li>Ajikumar, Xiao, Tyo, Wang, Simeon, Leonard, Mucha, Phon, Pfeifer &amp; Stephanopoulos, <em>Science</em> 330:70–74 (2010). doi:10.1126/science.1191652 (context pack SOURCES: taxadiene) — the critique source.</li>
+</ol>
+<p><strong>Textbooks, for definitions and orientation only</strong></p>
+<ol start="18">
+<li>Berg, Tymoczko &amp; Stryer, <em>Biochemistry</em>, Ch 4, Ch 29, Ch 30 (7th edn per the editions appendix; locate by title).</li>
+<li>Alberts et al., <em>Molecular Biology of the Cell</em>, Ch 6 (edition not stated; locate by title).</li>
+<li>OpenStax, <em>Microbiology</em>, Ch 10 and Ch 11.1–11.4 (check the revision date before citing).</li>
+<li>BioNumbers, for every value tagged [verify]; record the entry identifier and its primary source.</li>
+</ol>
+<p><strong>One gap remains.</strong> <em>locate:</em> a measured probability of ribosome drop-off or frameshifting per stalled codon in a bacterial expression host. Idea 3's yield arithmetic turns on this number and the retrieval pass did not close it; treat the 2% and 5% per stall as a sensitivity analysis until you do.</p>
+<hr />
+<h2>Appendix — provenance, audit and verification</h2>
+<p>Author-side record. Nothing here is required reading for the week.</p>
+<h3>Inputs</h3>
+<p><strong>Week type:</strong> conceptual (from <code>course/week-types.md</code>). <strong>Brief:</strong> none (from <code>course/week-types.md</code>). <strong>Base draft:</strong> <code>course/weeks/week-07.md</code> (framing, core ideas 1–5, Figure 7.4 placeholder at core idea 4, worked anchor with <em>Assumptions behind this calculation</em>, reading map, three misconceptions, three self-check questions, transfer prompt, teach-back). No alternative version was attached, so the project draft is the base draft and nothing is restored from elsewhere.</p>
+<h3>Audit</h3>
+<ol>
+<li>Inputs: type conceptual and "Brief: none" from <code>course/week-types.md</code>; base draft <code>course/weeks/week-07.md</code>; no second version, so no restoration log. The draft framing says the week "closes with Paper 1"; no specification of Paper 1 exists anywhere in the inputs, so the portfolio section assumes it means the first full paper critique written into the paper log, and states that assumption in place.</li>
+<li>Figures: the draft has only <strong>Figure 7.4</strong> (placeholder). Its caption is preserved verbatim at core idea 4 and its number is unchanged; gaps at 7.1–7.3 are kept and nothing is renumbered. Four figures are added from 7.5 upward: <strong>7.5</strong> (RBS occlusion, idea 2), <strong>7.6</strong> (calculated transcript dynamics, idea 4), <strong>7.7</strong> (operon against per-gene cassettes, idea 5), <strong>7.8</strong> (the anchor's decision tree). Document order therefore runs 7.5, 7.4, 7.6, 7.7, 7.8; 7.4 sits where the draft put it.</li>
+<li>Figure 7.4 cannot honestly be drawn as a data figure. "Approximate dynamic ranges" are literature claims, not quantities computable from stated inputs, and the course has no measurements of them. It is drawn as a <strong>schematic</strong> of the claims the draft itself makes, with each bracket tagged, and the one bracket the draft states in numbers (promoter, 1000-fold) marked as the draft's. What would have to be measured to draw it as data is stated at its place.</li>
+<li>Thin ideas in the draft, now extended: every core idea had claim-level text but no mechanism statement, no number, no failure mode and no week links. Idea 4's central conclusion — transcript abundance is a weak predictor of flux — was asserted without the two quantities that make it true (the synthesis/degradation ratio and the independence of the dials), both of which are now computed.</li>
+<li>Draft scope, idea 1: "promoter strength spans perhaps 1,000-fold across a good library" is a library-dependent claim with no source in the inputs; kept, tagged [OoM] [verify]. Same for "half-lives are typically 2–8 minutes" and "8–13 bases upstream", both kept and tagged.</li>
+<li>Draft claim needing its evidence named, idea 2: "computational RBS design predicts expression better than promoter strength does". Kept verbatim; the comparison is a published benchmark result not supplied by the inputs, so it is tagged [verify] and the quantity that would settle it is named.</li>
+<li>No draft number was changed. The draft states no arithmetic, so there was nothing to correct; every number in this module is derived from inputs stated at its place or tagged. This claim, and every other claim of draft fidelity in this appendix, rests on the base draft, which is not in the review project: a reviewer working from the module alone cannot check any of them, and they are the author's record rather than a verified statement.</li>
+<li>Unbased numbers now tagged: transcript half-lives, the Shine-Dalgarno window, promoter and initiation dynamic ranges, elongation rate, initiation interval, transcripts per cell, proteins per cell, abortion probability per stall, promoter and terminator lengths, the 1.2 kb average gene. Every one is a scenario input or an order-of-magnitude figure, and each worked example says so.</li>
+<li>SOURCES: no entry treats transcription, translation or expression tuning directly. The taxadiene entry (Ajikumar et al. 2010) is used for the Frontier because it is a campaign in which expression balance across modules was the engineering variable; what it reports is to be established by reading it, not from this module.</li>
+<li>Retrieval: week N−8 does not exist. R1 uses week 6 (N−1), R2 week 4 (N−3), R3 the student's bioprocess background, as the floor's N&lt;9 clause allows. Length exceeds twice the draft because the draft supplied no worked examples beyond the anchor, no derived numbers, three of six misconceptions, three of six self-check items, and none of floors 5, 6 or 7.</li>
+</ol>
+<h3>Verification</h3>
+<h4>Calculation cross-checks</h4>
+<table>
+<thead>
+<tr>
+<th>Calculation</th>
+<th>Result</th>
+<th>Second route</th>
+<th>Check type</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>k_deg from t½ = 2, 4, 8 min</td>
+<td>0.3466, 0.1733, 0.0866 min⁻¹</td>
+<td>ln2/t½; each halves as t½ doubles</td>
+<td>same-formula</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Synthesis rate for m = 10, t½ = 2 / 4 / 8 min</td>
+<td>3.466 / 1.733 / 0.866 tx/min</td>
+<td>k_deg × m; ratio 2 vs 8 min = 4.000 = ratio of half-lives, degradation only. Carrying μ at t_d = 30 min the ratio is 3.368</td>
+<td>same-formula</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Time to 90% of steady state, degradation only</td>
+<td>6.64 / 13.29 / 26.58 min</td>
+<td>ln10/k_deg against 3.3219 × t½: identical to 3 s.f.</td>
+<td>rearrangement</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Time to 90% with dilution, t_d = 30 min</td>
+<td>6.23 and 20.98 min (t½ 2 and 8 min)</td>
+<td>ln10/(k_deg + μ), μ = 0.02310 min⁻¹; the figures idea 4 now quotes as 6.2 and 21.0</td>
+<td>same-formula</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Growth-dilution share, t_d = 30 min</td>
+<td>6.2% (t½ 2 min), 21.1% (t½ 8 min)</td>
+<td>μ/(μ + k_deg); effective half-lives 1.88 and 6.32 min</td>
+<td>rearrangement</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Figure 7.6 shutoff point, t½ = 8 min</td>
+<td>0.9688 of steady state at 40 min</td>
+<td>1 − 2^(−40/8) = 1 − 2⁻⁵ = 0.96875</td>
+<td>rearrangement</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Figure 7.6, t½ = 8 min at t = 20 min</td>
+<td>0.8232</td>
+<td>1 − 2^(−20/8) = 0.82322 against 1 − e^(−k·20) = 0.82322</td>
+<td>rearrangement</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Figure 7.6, t½ = 2 min at t = 60 min</td>
+<td>0.00098</td>
+<td>y(40) × 2^(−20/2) = 0.999999 × 2⁻¹⁰ = 0.000977</td>
+<td>rearrangement</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>RBS accessibility, ΔG_fold = −5 / −10 / −15 / −20 kJ/mol</td>
+<td>0.1258 / 0.0203 / 0.0030 / 0.0004</td>
+<td>1/(1 + exp(−ΔG/RT)) with RT = 2.5786 kJ/mol; equivalently 1/(1 + e^(10/2.5786)) = 1/49.4 at −10</td>
+<td>same-formula</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Accessibility loss from −5 to −15 kJ/mol</td>
+<td>42-fold</td>
+<td>0.00300/0.12584 = 0.0238 = 1/42.0; the large-ΔG limit exp(10/RT) = 48.3 is higher because the −5 state is only 1/8 open</td>
+<td>limit-bound</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Elongation time, 300 codons at 16 aa/s</td>
+<td>18.75 s</td>
+<td>300 × 0.0625 s; dwell 1/16 s. Rate measured, doi:10.1038/nmicrobiol.2016.231 — outside SOURCES</td>
+<td>same-formula</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Slowdown, 10 / 30 / 100 rare codons at 0.5 s</td>
+<td>1.233 / 1.700 / 3.333×</td>
+<td>closed form ((300 − n) × 0.0625 + 0.5n)/18.75 = 1 + 0.02333n; stall/normal dwell = 8</td>
+<td>rearrangement</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Full-length yield, n stalls at p = 0.02 / 0.05</td>
+<td>n = 10: 81.7% / 59.9%; n = 100: 13.3% / 0.6%</td>
+<td>(1 − p)ⁿ; log route exp(10 ln0.98) = 0.8171</td>
+<td>rearrangement</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Variance share of transcript, Figure 7.4's spans 10³/10⁴/10/10</td>
+<td>33.3%, r = 0.577</td>
+<td>(log10 1000)²/Σ(log10 span)² = 9/27; initiation 16/27 = 59.3%, post-translational 2/27 = 7.4%; shares sum to 1</td>
+<td>rearrangement</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Same, on the 100 / 1,000 / 10 / 10 sensitivity</td>
+<td>26.7%, r = 0.516</td>
+<td>4/15; the alternative idea 4 quotes beside the headline figure</td>
+<td>same-formula</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Naive product of Figure 7.4's four spans</td>
+<td>10⁹-fold</td>
+<td>10³ × 10⁴ × 10 × 10 = 10⁹; 10⁷ on the 100 / 1,000 / 10 / 10 sensitivity</td>
+<td>same-formula</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>WE-1 proteins per transcript</td>
+<td>115</td>
+<td>(1/3 s⁻¹) × 346 s mean lifetime, 1/k_deg = 5.771 min = 346.2 s, is arithmetic only. The independent comparison is the measured bracket of 100–10,000 per mRNA, doi:10.1126/science.1188308 — outside SOURCES — whose floor this scenario sits at</td>
+<td>independent</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>WE-1 protein steady state</td>
+<td>8,660 copies/cell</td>
+<td>200 min⁻¹/0.02310 min⁻¹; per-generation cross-check in the row below</td>
+<td>rearrangement</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>WE-1 per-generation balance</td>
+<td>6,000 proteins</td>
+<td>1.733 tx/min × 30 min × 115 prot/tx = 5,980 against ln2 × 8,660 = 6,003. k_deg cancels and both sides reduce to 200 min⁻¹ × 30 min, so this is algebra, not evidence</td>
+<td>rearrangement</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>WE-1 proteome fraction</td>
+<td>0.22–0.29%</td>
+<td>8,660 against Milo's measured 3–4 × 10⁶ per cell, doi:10.1002/bies.201300066 — outside SOURCES</td>
+<td>independent</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Q4 estimate at 20 transcripts per cell</td>
+<td>17,300 copies/cell, 0.43–0.58% of the proteome</td>
+<td>400 min⁻¹/0.02310 min⁻¹; WE-1's budget at twice the transcript level, so twice its 8,660</td>
+<td>rearrangement</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Read-through, 90% terminator after a 100× promoter</td>
+<td>10× the weak promoter</td>
+<td>0.10 × 100. One multiplication; there is no second route to give</td>
+<td>same-formula</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Three 90% terminators in series, independent escapes</td>
+<td>0.1% read through all three; 10⁻⁶ at 99% each</td>
+<td>0.10³ and 0.01³; a bound, since escapes may be correlated. The 27.1% of 1 − 0.9³ is the different case of three separate units with at least one leaking</td>
+<td>same-formula</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>WE-2 <em>E. coli</em> budget</td>
+<td>6,400 bp, 400 bp regulatory, 7 parts</td>
+<td>100 + 200 + 6,000 + 100; coding 6,000 + regulatory 400; parts 1 + 5 + 1 = 7</td>
+<td>rearrangement</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>WE-2 yeast budget</td>
+<td>10,250 bp, 4,250 bp regulatory, 15 parts</td>
+<td>3,000 + 6,000 + 1,250; coding 6,000 + regulatory 4,250; parts 5 × 3 = 15</td>
+<td>rearrangement</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>WE-2 ratios</td>
+<td>1.60× total, 10.6× regulatory, 2.14× parts</td>
+<td>10,250/6,400; 4,250/400; 15/7 = 2.143; difference 3,850 bp = 4,250 − 400</td>
+<td>rearrangement</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Library coverage, N = 64, 100 clones</td>
+<td>P(given variant) 0.79; 51 distinct</td>
+<td>1 − (1 − 1/64)¹⁰⁰ = 0.792; expected distinct 64 × 0.792 = 50.7</td>
+<td>rearrangement</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Library coverage, N = 64, 300 clones</td>
+<td>P 0.99; 63 distinct</td>
+<td>1 − (63/64)³⁰⁰ = 0.991</td>
+<td>same-formula</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Clones for 95% full coverage, N = 64 / 1,024</td>
+<td>458 / 10,165</td>
+<td>N(ln N + ln 20) coupon-collector estimate, asymptotic in N</td>
+<td>limit-bound</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Anchor information rate, equal priors</td>
+<td>0.65 bit/day (gel) against 0.065 (synthesis), ratio 10</td>
+<td>(1/6)log₂6 + (5/6)log₂(6/5) = 0.650 bits for both experiments, since both split the six into 1 and 5; the ratio is therefore the cost ratio, 10 d / 1 d</td>
+<td>rearrangement</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Anchor information rate, 0.9 prior on misfolding</td>
+<td>0.47 bit/day against 0.014, ratio 33</td>
+<td>H_before − E[H_after] with H_before = 0.701 bits; H = 2.322 bits on the five-cause branch</td>
+<td>same-formula</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>P1 synthesis rates, t_d = 40 min</td>
+<td>7.28 and 2.08 tx/min, ratio 3.5</td>
+<td>(k_deg + μ) × 20 with μ = 0.01733; ratio 0.3639/0.1039 = 3.50</td>
+<td>same-formula</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>P1 dilution shares</td>
+<td>4.8% and 16.7%</td>
+<td>μ/(k_deg + μ)</td>
+<td>same-formula</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>P1 times to 90%</td>
+<td>6.33 and 22.2 min</td>
+<td>ln10/(k_deg + μ)</td>
+<td>same-formula</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>P1 gene B at 15 and 30 min</td>
+<td>79% and 96%</td>
+<td>1 − e^(−0.1039t)</td>
+<td>same-formula</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>P1 protein time to 90%</td>
+<td>133 min</td>
+<td>ln10/μ = 2.303/0.01733; also 3.3219 × 40 min = 132.9</td>
+<td>rearrangement</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>P3 implied control coefficient</td>
+<td>0.08</td>
+<td>ln1.20/ln10 = 0.1823/2.3026</td>
+<td>same-formula</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>R1 protein response time</td>
+<td>100 min</td>
+<td>3.3219 × 30 min doubling time</td>
+<td>rearrangement</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key to the check types.</strong> <em>independent</em> — a different formula, method or dataset; <em>limit-bound</em> — a limiting case that brackets the result rather than reproducing it; <em>rearrangement</em> — the same model regrouped algebraically; <em>same-formula</em> — the same expression re-evaluated, usually at different inputs. Two rows are independent and both lean on papers outside the pack's SOURCES list; every other row checks arithmetic, not substance. A ✓ therefore means the arithmetic reproduces, never that the number has been verified against the world. Rows corrected in revision 1, after the first audit: the yeast parts count and the parts ratio, the variance shares and the product of the spans, the anchor's information rates, and the two rows that separate degradation-only from dilution-carrying response times. Revision 2 corrected the series-terminator row, which had applied a parallel-units formula to gates in series.</p>
+
+<h4>Calculated figures</h4>
+<ul>
+<li><strong>Figure 7.6</strong> — the only calculated figure in this module. <strong>Inputs:</strong> dm/dt = k_s − k_deg·m, k_deg = ln2/t½ for t½ = 2 and 8 min, k_s chosen in each case to give the same steady state; synthesis on at t = 0, off at t = 40 min; growth dilution excluded; 43 plotted points per curve from a 241-point grid; mapping t → 70 + 6.125t px and m/m_ss → 270 − 225(m/m_ss) px. <strong>Plotted quantity:</strong> transcript level as a fraction of its own steady state, against time. <strong>Second-route check on one plotted point:</strong> the t½ = 8 min curve at t = 20 min has m/m_ss = 1 − e^(−0.08664 × 20) = 0.82322, and by the independent route 1 − 2^(−20/8) = 0.82322; this maps to (192.5, 84.8) px, which is the path vertex at that time ✓. The two marked points are the 90% crossings at 6.64 and 26.58 min, computed as ln10/k_deg and marked at y = 67.5 px = 0.90 ✓.</li>
+<li><strong>Figures 7.4, 7.5, 7.7 and 7.8</strong> are schematics and contain no plotted data. Figure 7.4's bar lengths are the draft's own asserted spans on a log axis, every one tagged [OoM] [verify], with the experiment that would make it a data figure stated at its place. Figure 7.7's box lengths follow WE-2's stated bp budget so the proportions are not arbitrary, and nothing in it implies an expression level.</li>
+</ul>
+<h4>Numbers tagged [verify]</h4>
+<ul>
+<li><strong>Transcript turnover:</strong> the 2–8 min range is now bracketed by measurement (3–8 min for 80% of genes, 1–18 min for 99%, doi:10.1073/pnas.112318199; 6.8 min total mRNA, doi:10.1101/gr.912603) and is condition- and gene-dependent. The 10 and 20 transcripts per cell used in WE-1 and P1 remain scenario values.</li>
+<li><strong>Translation:</strong> the 8–13 base Shine-Dalgarno window and the one-initiation-per-3-s interval remain [verify]. The per-base-pair folding free energy behind idea 2's "two extra base pairs" is [verify]. The initiation model's accuracy is now sourced (doi:10.1038/nbt.1568); the head-to-head variance comparison against promoter strength is still not, and the text says so.</li>
+<li><strong>Elongation:</strong> the rate is now measured (16 aa/s fast growth, ~9 aa/s slow, doi:10.1038/nmicrobiol.2016.231) and is no longer tagged. Still assumed: the 0.5 s rare-codon dwell, and above all the abortion probability per stall, which idea 3's yield arithmetic turns on and which the retrieval pass did not close.</li>
+<li><strong>Dynamic ranges:</strong> the 1,000-fold promoter library span is the draft's, [OoM], and the nearest measured anchors are the library papers (doi:10.1073/pnas.0504604102; doi:10.1038/nmeth.2404, 1,000-fold observed range) and Kudla's 250-fold from synonymous changes alone (doi:10.1126/science.1170160). The four spans drawn in Figure 7.4 remain asserted orderings, not one measured dataset.</li>
+<li><strong>Cell composition:</strong> 3–4 × 10⁶ protein molecules per cell is now sourced (doi:10.1002/bies.201300066) and no longer tagged.</li>
+<li><strong>Construct parts:</strong> 100 bp bacterial promoter, 40 bp site and spacer, 100 bp terminator, 600 bp yeast promoter, 250 bp yeast terminator, 1.2 kb average gene. All scenario values; promoter and terminator lengths vary widely per host and per element.</li>
+<li><strong>Host and architecture facts:</strong> 2A peptide cleavage efficiencies in yeast are now sourced (doi:10.1093/femsyr/foy036). Still [verify]: the relative prevalence of intrinsic against Rho-dependent termination outside <em>E. coli</em>; internal ribosome entry in yeast; host strains supplying rare tRNAs.</li>
+<li><strong>Scenario inputs, not measurements:</strong> the anchor's six equally likely causes, its 1-day and 10-day costs; WE-1's five inputs; WE-2's bp budget, four-variants-per-dial library and the P450 condition; P1's, P2's and P3's scenarios.</li>
+<li><strong>Figure 7.6:</strong> every coordinate is a model output from the stated equation.</li>
+<li><strong>Sources:</strong> editions and section numbers of draft sources 2–5, and every <em>locate:</em> item in the source list.</li>
+</ul>
+<h4>Citation provenance</h4>
+<p>Every citation in this module was retrieved on 2026-11-21 except the taxadiene entry, which comes from the context pack's SOURCES appendix and was already checked there. Each DOI, year, journal, volume and page above appeared in a retrieval result from this session rather than being written from memory; a reader cannot verify that from the module, so treat it as the author's provenance note and not as a guarantee, and re-resolve any DOI before citing it onward. Sixteen of the seventeen are outside the pack's SOURCES list, as the Sources section now states. Eleven <em>locate:</em> placeholders in the previous version were closed by retrieval and one remains open, named in the Sources section.</p>
+<p>Retrieved this session: doi:10.1073/pnas.0504604102 · doi:10.1038/nmeth.2515 · doi:10.1093/nar/gkt163 · doi:10.1126/science.1184939 · doi:10.1038/s41564-019-0543-1 · doi:10.1038/nbt.1568 · doi:10.1126/science.1170160 · doi:10.1038/nmeth.2404 · doi:10.1038/nmeth.2403 · doi:10.1038/nmicrobiol.2016.231 · doi:10.1038/nature11833 · doi:10.1073/pnas.112318199 · doi:10.1101/gr.912603 · doi:10.1126/science.1188308 · doi:10.1016/j.cell.2014.02.033 · doi:10.1002/bies.201300066 · doi:10.1093/femsyr/foy036.</p>
+<p>From the context pack SOURCES: doi:10.1126/science.1191652.</p>
+<p>Open: a measured per-stall ribosome drop-off or frameshifting probability. Idea 3's yield arithmetic is a sensitivity analysis until it is closed.</p>
+<h4>Change log</h4>
+<ol>
+<li><strong>Inputs.</strong> Type conceptual and "Brief: none" from <code>course/week-types.md</code>; base draft <code>course/weeks/week-07.md</code>; no attached version, so no restoration log. One assumption stated in one line, in AUDIT and again in the portfolio section: "Paper 1", named in the draft framing with no specification anywhere in the inputs, is taken to mean the first full paper critique in the paper log.</li>
+<li><strong>Section order.</strong> Draft order kept for its own sections; <em>Reading map</em> moved from between <em>Worked anchor</em> and <em>Common misconceptions</em> to after the new sections, per the required closing order. Its six rows are unchanged; one row is added (Ajikumar et al. 2010).</li>
+<li><strong>Figure 7.4 — drawn, as a schematic.</strong> Caption preserved verbatim at core idea 4, number unchanged, the placeholder line retained above the caption as the draft wrote it. Numbering gaps at 7.1–7.3 kept; nothing renumbered. It is drawn as a schematic of the draft's own asserted spans rather than as a data figure, because the course has no measurements of dynamic ranges and none can be computed from the inputs; the class note at its place says so, tags every bracket, and states the four-library experiment that would be needed to draw it as data.</li>
+<li><strong>Figure 7.5 — added.</strong> New figure at core idea 2, numbered from the highest draft number; schematic; added because the occlusion of an unchanged site by downstream sequence is a structure, which neither a sentence nor a table carries.</li>
+<li><strong>Figure 7.6 — added.</strong> At core idea 4; calculated, illustrative simulation, inputs and mapping stated beneath it and one point cross-checked in VERIFY; added because the shape of the approach to and departure from steady state is what shows that an identical endpoint hides two different synthesis rates and two different response times.</li>
+<li><strong>Figure 7.7 — added.</strong> At core idea 5; schematic; added because the difference between one polycistron and five cassettes is an architecture, and its box lengths are tied to WE-2's stated budget so the proportions are not invented.</li>
+<li><strong>Figure 7.8 — added.</strong> At the worked anchor; schematic; added because the anchor is a decision tree and the project's figure rules name a decision tree as a form a figure may carry.</li>
+<li><strong>Core ideas 1–5.</strong> Draft text of each kept verbatim as its opening, with no sentence shortened or reordered; each extended with claim, mechanism, one number derived from inputs stated at its place, a failure mode, and links to earlier and later weeks by number. Conceptual week type, so no first-principles derivation block is required; the arithmetic that each number rests on is shown inline and cross-checked in VERIFY.</li>
+<li><strong>No draft number changed.</strong> The draft states no arithmetic. Its three quantitative assertions — the 1,000-fold promoter span, the 8–13 base window, the 2–8 min half-life range — are kept verbatim and tagged rather than altered.</li>
+<li><strong>Draft claims flagged, not changed.</strong> Idea 2's benchmark claim about initiation prediction against promoter strength, flagged with the quantity that would settle it; idea 1's library-dependent 1,000-fold span; idea 5's "yeast needs a promoter and terminator per gene", flagged as standard practice rather than a law, with the draft's own alternatives named.</li>
+<li><strong>"Assumptions behind this calculation."</strong> All three draft items preserved verbatim, in place, before the anchor's extension.</li>
+<li><strong>Misconceptions.</strong> Three draft items kept verbatim and extended with why-attractive, correction and distinguishing observation; three added (transcription and translation as separable steps in bacteria; a terminator as a boundary; a measured level read as a rate).</li>
+<li><strong>Self-check.</strong> Three draft Q&amp;A kept verbatim, each with its likeliest wrong answer added; three added, of which two are interview-style (an estimate of protein copies per cell; what to measure to decide between a single-gene and a balance limitation) and one a transfer case (declining productivity over a run).</li>
+<li><strong>Transfer prompt</strong> preserved verbatim with its "mark unknown, do not assume" rule; six scaffolding items added, each traceable to the context pack — the unresolved fungal identity, the absence of any protein, RNA or DNA measurement, the unresolved replacement interval, the residence-time mixing, and the levels-of-explanation check.</li>
+<li><strong>Teach-back reference</strong> preserved from the draft, with a seven-item minimum content list added. The tracker and paper log appear in the portfolio section, as in weeks 5 and 6.</li>
+<li><strong>New sections</strong> after <em>Teach it back</em>: WE-1, WE-2, the problem set with solutions in a separate block after all three problems, Frontier, Retrieval, portfolio and tracker.</li>
+<li><strong>Non-duplication.</strong> Anchor: hypothesis enumeration and experiment ordering, priced in information per day. WE-1: the multiplicative budget from gene to protein copies. WE-2: architecture, parts, library size and the host gates. P1: transcript and protein dynamics and what a sampling interval misses. P2: designing a tuning campaign and reading an unexpected result. P3: claim-level critique of an inverted inference. The six self-check items test naming, mechanism, one-day experimental design, an estimate, a measurement choice and a transfer case — no two at the same skill and level.</li>
+<li><strong>Figure count and classes.</strong> Five figures: one calculated (7.6), four schematic (7.4, 7.5, 7.7, 7.8). Every caption that existed in the draft is preserved verbatim; every new figure carries its own caption and class note. No figure implies an experimental result the course does not have.</li>
+<li><strong>Retrieval pass.</strong> Seventeen primary papers retrieved and cited at the mechanisms they support; eleven <em>locate:</em> placeholders closed, one left open and named. Two numbers changed as a result, both logged: the elongation rate from an assumed 20 codons/s to the measured 16 aa/s, which moves the 10-rare-codon slowdown from 1.30× to 1.23×; and the proteome fraction from a single 3 × 10⁶ to the measured 3–4 × 10⁶ range, which gives 0.22–0.29% instead of 0.29%. No draft number was changed: the draft's 2–8 min half-life range sits inside the measured 99% interval of 1–18 min, though its lower end is below the 3–8 min band reported for 80% of genes, and it is kept with both figures beside it.</li>
+<li><strong>Restructure.</strong> Audit, verification and change log moved from the head of the module to this appendix. Author-side meta removed from the body: references to the draft, the brief, the floors and the "(new)" figure labels. A core route with an hour budget added under the framing paragraph; the draft states no hours, so one session is taken as 1.5 h and the draft's four sessions as the 6 h core route.</li>
+<li><strong>Revision 1, after audit 1 (21 Nov 2026).</strong> Eight must-fix, fourteen should-fix and six nit items, all but two of the nits acted on. Corrected numbers: the yeast parts count, 5 × 3 = <strong>15</strong> not 16, and the parts ratio 2.14× not 2.3× (idea 5, WE-2 steps 2 and 3, VERIFY); the variance share, now computed on the spans Figure 7.4 actually draws — 10³, 10⁴, 10, 10 — giving <strong>33%</strong> and r = <strong>0.58</strong> in place of 27% and 0.52, with the old spans kept as a stated sensitivity (idea 4, misconception 3, teach-back, VERIFY); the product of those spans, <strong>10⁹</strong> not 10⁸; and the anchor's information rates, now priced on step 1's own 1-against-5 partition, giving <strong>0.65 bits</strong> and a <strong>10-fold</strong> rather than 38-fold advantage, with a prior sensitivity reaching 33-fold (anchor steps 2 to 4, self-check Q3, VERIFY). Scope added where two conventions had been mixed: idea 4's synthesis ratio and response times now say whether dilution is carried, and give both forms. Check types: every VERIFY row is labelled independent, limit-bound, rearrangement or same-formula, with a key stating that only two rows are independent; the three worked examples' checks are relabelled accordingly, since the per-generation balance and the budget recomputations are rearrangements and were headed "Independent check". Claim levels: the misconceptions' distinguishing observations are marked as predicted patterns; idea 2's "widest usable range" is separated from what the equilibrium derives; the half-of-the-proteome ceiling is tagged. PRESERVE: the pack's numbers rule and anchor rule are restored verbatim, with this module's tagging convention moved to a separate paragraph, and the transfer scaffolding now carries the whiteness-against-SNI and ratio-notation items as well as the fungal identity and the replacement interval. Sources: a status paragraph records that sixteen of the seventeen primary papers sit outside the pack's SOURCES list and what depends on them; the provenance note no longer claims more than a reader can check, and the draft-fidelity claims in this appendix are marked as the author's record, the base draft not being in the review project. Smaller corrections: Chen's 50-fold threshold is distinguished from the 90% scenario; the bulk-average claim in the transfer self-check is corrected, since a bulk average scales with the expressing fraction and hides the distribution, not the fraction; "read-through and nothing else" gains its two alternatives; WE-1's widest dial is no longer called the only one that spares transcript burden; the proteome fractions are quoted across Milo's range; the self-check estimate is moved to 20 transcripts per cell so that it is no longer WE-1's arithmetic repeated; RT is tagged [constant, rounded]; Figure 7.4's heading no longer reads "placeholder" over a drawn figure, and the figure's own class note states the four spans it draws. Structure: Paper 1 and the Frontier critique move into the core route, which is what the four sessions and the week's fourth outcome already assumed; the extension keeps the two worked examples, the problem set, the retrieval questions and the budget notebook. Not acted on: the choice between citing the sixteen papers and carrying them as leads is the course owner's, and this revision discloses rather than resolves it; the base draft is still unavailable, so draft fidelity remains uncheckable.</li>
+<li><strong>Revision 2, after an outside review of revision 1 (23 Nov 2026).</strong> Three confirmed errors fixed in both files, none of them caused by the first audit's findings except where noted. The series-terminator model: three 90% terminators in series let 0.10³ = <strong>0.1%</strong> through all three, not the 27% that 1 − 0.9³ gives, which is the chance that at least one of three separate units leaks; the tandem figure is marked a bound because escapes may be correlated, and the correction appears in idea 1, misconception 5 and the verification table. This error was in the original module and was passed by the first audit, which checked the arithmetic and not the model. Two stale numbers left by revision 1's search-and-replace: WE-2 step 6's 2.3-fold junction cost is now the 2.14-fold parts cost, and idea 4's "27% is an illustration" is now 33%. The verification key's italic markup, which rendered as stray asterisks in the HTML, is regenerated. Not acted on: renumbering Figure 7.4 into sequence, because the figure number is kept from the base draft; the base draft is still not in the review project.</li>
+</ol>
+</main></body></html>

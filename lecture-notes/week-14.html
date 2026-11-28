@@ -1,803 +1,404 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Week 14 — Biosynthesis and the precursor tree — Metabolic engineering</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Week 14 — Biosynthesis and the precursor tree</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 
-
-<style>:root{color-scheme:light;--paper:#FAF6EF;--ink:#211A12;--ink-2:#4A3C2C;--ink-3:#8A7458;
---line:#DFD2BE;--line-2:#EDE4D5;--broth:#9A6B1F;--broth-soft:#F6ECD9;
---serif:"Newsreader",Georgia,serif;--sans:"Public Sans",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#15120D;--ink:#F1E9DC;--ink-2:#CBBCA6;
---ink-3:#948872;--line:#352C22;--line-2:#2A231B;--broth:#D7A95C;--broth-soft:#241D14}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.6;
-padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-.wrap{max-width:840px;margin:0 auto;padding:40px 22px 90px}
-h1{font-family:var(--serif);font-size:clamp(28px,5vw,42px);line-height:1.1;font-weight:600;margin:0 0 6px;letter-spacing:-.02em}
-h2{font-family:var(--serif);font-size:26px;font-weight:600;margin:46px 0 10px;letter-spacing:-.01em;padding-bottom:7px;border-bottom:1px solid var(--line)}
-h3{font-family:var(--serif);font-size:20px;font-weight:600;margin:30px 0 4px;color:var(--broth)}
-h4{font-size:14px;font-weight:650;margin:18px 0 4px;color:var(--ink-3);letter-spacing:.02em;text-transform:uppercase}
-p{margin:0 0 12px;max-width:74ch}
-em{color:var(--ink-2)}
-ul{margin:0 0 14px;padding-left:1.15em;max-width:74ch}
-li{margin:.3em 0}li::marker{color:var(--ink-3)}
-hr{border:0;border-top:1px solid var(--line);margin:40px 0}
-strong{font-weight:650}
-table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:14px}
-th{text-align:left;font-weight:600;color:var(--ink-3);font-size:12.5px;padding:7px 9px;border-bottom:1.5px solid var(--line)}
-td{padding:8px 9px;border-bottom:1px solid var(--line-2);vertical-align:top}
-tr:nth-child(even) td{background:var(--broth-soft)}
-
-figure.fig{margin:22px 0 26px;padding:0;max-width:100%}
-figure.fig svg{width:100%;height:auto;display:block;background:var(--card);
-  border:1px solid var(--line-2);border-radius:10px;padding:8px 10px}
-figure.fig figcaption{font-size:13px;color:var(--ink-3);margin-top:8px;max-width:74ch;line-height:1.5}
-figure.fig .figtitle{font-family:var(--serif);font-size:15px;color:var(--ink-2);margin-bottom:6px}
-figure.fig .fig-dark{display:none}
-@media (prefers-color-scheme: dark){
-  figure.fig .fig-light{display:none}
-  figure.fig .fig-dark{display:block}
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
 }
-@media print{figure.fig{break-inside:avoid;page-break-inside:avoid}
-  figure.fig .fig-dark{display:none !important}
-  figure.fig .fig-light{display:block !important}}
-
-@media print{body{background:#fff}.wrap{padding:0;max-width:none}h2,h3{page-break-after:avoid}}</style><script>try{var t=localStorage.getItem("me.theme");if(t&&t!=="auto")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<style>
-/* ============================================================
-   COURSE LIBRARY — Apple document shell
-   ============================================================ */
-:root{
-  color-scheme:light;
-  --paper:#FFFFFF;--surface:#F5F5F7;--card:#FFFFFF;--fill:#F5F5F7;
-  --ink:#1D1D1F;--ink-2:#6E6E73;--ink-3:#6E6E73;
-  --line:rgba(0,0,0,.14);--line-2:rgba(0,0,0,.08);
-  --broth:#0071E3;--broth-soft:rgba(0,113,227,.10);
-  --nav-bg:rgba(255,255,255,.84);
-  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --serif:var(--sans);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --paper:#000000;--surface:#1C1C1E;--card:#2C2C2E;--fill:#2C2C2E;
-    --ink:#F5F5F7;--ink-2:#A1A1A6;--ink-3:#8E8E93;
-    --line:rgba(255,255,255,.16);--line-2:rgba(255,255,255,.09);
-    --broth:#5AA9FF;--broth-soft:rgba(10,132,255,.18);
-    --nav-bg:rgba(0,0,0,.74);
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --paper:#000000;--surface:#1C1C1E;--card:#2C2C2E;--fill:#2C2C2E;
-  --ink:#F5F5F7;--ink-2:#A1A1A6;--ink-3:#8E8E93;
-  --line:rgba(255,255,255,.16);--line-2:rgba(255,255,255,.09);
-  --broth:#5AA9FF;--broth-soft:rgba(10,132,255,.18);
-  --nav-bg:rgba(0,0,0,.74);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-body{
-  margin:0;background:var(--paper);color:var(--ink);
-  font-family:var(--sans);font-size:17px;line-height:1.62;letter-spacing:-.011em;
-  padding:0;
-}
-.docbar{
-  position:sticky;top:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:8px max(24px,calc((100vw - 1180px)/2));
-  background:var(--nav-bg);
-  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
-  border-bottom:1px solid var(--line-2);
-}
-.docback{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2);font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap}
-.docback:hover{color:var(--broth)}
-.appearance{display:inline-flex;gap:2px;padding:2px;background:var(--fill);border-radius:980px}
-.appearance button{border:0;background:none;color:var(--ink-2);font:inherit;font-size:12px;font-weight:500;line-height:1;padding:6px 11px;border-radius:980px;cursor:pointer}
-.appearance button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.wrap{max-width:900px;margin:0 auto;padding:64px 24px 96px}
-body h1{
-  font-family:var(--sans);font-size:clamp(42px,6.2vw,64px);line-height:1.04;letter-spacing:-.04em;
-  font-weight:700;margin:0 0 16px;max-width:18ch;color:var(--ink);
-}
-.doc-kicker{font-size:13px;font-weight:500;letter-spacing:0;color:var(--ink-2);margin:0 0 12px}
-body h1 + p{font-size:20px;line-height:1.55;color:var(--ink-2);max-width:68ch;margin:0 0 18px}
-body h1 + p strong{color:var(--ink);font-weight:600}
-body h2{
-  font-family:var(--sans);font-size:32px;line-height:1.15;letter-spacing:-.03em;font-weight:600;
-  color:var(--ink);margin:64px 0 14px;padding:0;border:0;
-}
-body h3{font-family:var(--sans);font-size:22px;line-height:1.25;letter-spacing:-.02em;font-weight:600;color:var(--ink);margin:36px 0 8px}
-body h4{font-size:14px;line-height:1.4;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink-2);margin:24px 0 6px}
-body p{margin:0 0 14px;max-width:72ch}
-body ul,body ol{margin:0 0 16px;padding-left:1.25em;max-width:72ch}
-body li{margin:.32em 0}
-body li::marker{color:var(--ink-3)}
-body strong{font-weight:600;color:var(--ink)}
-body em{color:var(--ink)}
-body a{color:var(--broth);text-decoration:underline;text-underline-offset:2px}
-body a:hover{text-decoration:underline}
-body hr{border:0;border-top:1px solid var(--line-2);margin:56px 0}
-body table{border-collapse:collapse;width:100%;margin:22px 0 30px;font-size:15px;line-height:1.45}
-body th{text-align:left;font-weight:600;font-size:12.5px;color:var(--ink-2);padding:10px 12px;background:var(--surface);border-bottom:1px solid var(--line)}
-body td{padding:11px 12px;border-bottom:1px solid var(--line-2);vertical-align:top}
-body tr:nth-child(even) td{background:transparent}
-body figure.fig{margin:32px 0 36px;padding:0;max-width:100%}
-body figure.fig svg{width:100%;height:auto;display:block;background:var(--surface);border:0;border-radius:20px;padding:18px}
-body figure.fig figcaption{font-size:13px;color:var(--ink-2);margin-top:10px;max-width:72ch;line-height:1.5}
-body figure.fig .figtitle{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px}
-body pre{background:var(--surface);border:1px solid var(--line-2);border-radius:16px;padding:18px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:1.55;margin:20px 0 24px}
-body code{font-family:var(--mono);font-size:.88em;background:var(--surface);border-radius:6px;padding:.12em .35em}
-body pre code{background:none;padding:0;font-size:inherit}
-body blockquote{margin:24px 0;padding:2px 0 2px 18px;border-left:3px solid var(--broth);color:var(--ink-2)}
-:root[data-theme="dark"] .fig-light{display:none!important}
-:root[data-theme="dark"] .fig-dark{display:block!important}
-:root[data-theme="light"] .fig-dark{display:none!important}
-:root[data-theme="light"] .fig-light{display:block!important}
-.docfoot{max-width:900px;margin:0 auto;padding:24px 24px 64px;border-top:1px solid var(--line-2);display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--ink-3)}
-.docfoot a{color:var(--ink-2);text-decoration:none}
-.docfoot a:hover{color:var(--broth)}
-@media (max-width:700px){
-  .docbar{padding:8px 16px}
-  .wrap{padding:40px 18px 80px}
-  body h1{font-size:clamp(38px,11vw,48px)}
-  body h1 + p{font-size:18px}
-  body h2{font-size:28px;margin-top:52px}
-  body h3{font-size:20px}
-  body p,body li{font-size:16.5px}
-  body table{font-size:14px}
-  body th,body td{padding:9px 9px}
-  .docfoot{padding:20px 18px 50px;flex-direction:column;gap:6px}
-}
-@media print{
-  .docbar,.appearance,.docfoot{display:none!important}
-  body{background:#fff;color:#000;font-size:11pt}
-  .wrap{max-width:none;padding:0}
-  body h1{font-size:28pt;max-width:none}
-  body h2{font-size:16pt;page-break-after:avoid}
-  body h3{font-size:13pt;page-break-after:avoid}
-  body a{color:#000;text-decoration:none}
-  body table,body figure{break-inside:avoid}
-}
-
-
-.index-actions{margin:18px 0 36px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-.index-actions a{font-size:14px;font-weight:500;color:var(--broth);text-decoration:none}
-.index-actions a:hover{text-decoration:underline}
-.phaseh{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-size:24px!important;margin:52px 0 2px!important;letter-spacing:-.02em}
-.phaseh span{font-size:12px;font-weight:400;color:var(--ink-3);letter-spacing:0;white-space:nowrap}
-.weeklist{border-top:1px solid var(--line-2);margin-bottom:8px}
-.weekrow{display:flex;align-items:center;gap:14px;min-height:50px;padding:10px 4px;border-bottom:1px solid var(--line-2);text-decoration:none;color:var(--ink)}
-.weekrow:hover{background:var(--surface)}
-.wnum{width:28px;flex:none;font-size:12px;font-weight:600;color:var(--broth);font-variant-numeric:tabular-nums}
-.wtitle{flex:1;font-size:16.5px;font-weight:500;line-height:1.35}
-.warrow{flex:none;color:var(--ink-3);font-size:16px}
-.weeknav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:52px 0 0;padding-top:22px;border-top:1px solid var(--line-2);font-size:14px}
-.weeknav a{color:var(--broth);text-decoration:none;font-weight:500}
-.weeknav a:hover{text-decoration:underline}
-.weeknav .idx{color:var(--ink-2);font-weight:400}
-.weeknav .empty{visibility:hidden}
-.case-h{max-width:22ch}
-.protocol{max-width:72ch}
-.protocol li{margin:.55em 0}
-.protocol h2{margin-top:38px}
-@media (max-width:700px){.phaseh{font-size:21px!important;margin-top:42px!important}.wtitle{font-size:15.5px}.weeknav{font-size:13px;gap:8px}}
-@media print{.weeknav,.index-actions{display:none!important}}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
 </style>
-<style>.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}</style>
-</head><body>
-<header class="docbar"><a class="docback" href="index.html">&#8592; Lecture index</a><div class="appearance" role="group" aria-label="Appearance">
-<button type="button" data-appearance="auto" aria-pressed="true">Auto</button>
-<button type="button" data-appearance="light" aria-pressed="false">Light</button>
-<button type="button" data-appearance="dark" aria-pressed="false">Dark</button>
-</div></header>
-<main class="wrap">
-<p class="doc-kicker">Week 14 of 55 &middot; Quantitative physiology &middot; <strong class="tier-badge">Core</strong></p>
-<h1>Biosynthesis and the precursor tree</h1>
-<h2 class="sr-only">Week content</h2>
+  <style type="text/css">body{font-family:Georgia,'Times New Roman',serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#222}
+h1{font-size:1.8rem}h2,h3,h4{font-family:sans-serif}
+table{border-collapse:collapse;width:100%;font-size:.85rem;margin:1rem 0}th,td{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top;text-align:left}
+blockquote{border-left:3px solid #bbb;margin-left:0;padding-left:1rem;color:#444}
+svg{max-width:100%;height:auto;display:block;margin:1rem auto}
+@media print{body{max-width:none;margin:0;font-size:10.5pt}svg,table{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<p id="module-return" style="max-width:46rem;margin:0 auto 2rem;font:13px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif"><a href="../metabolic-engineering-tracker.html" style="color:#555">← Course tracker</a> &middot; <a href="index.html" style="color:#555">All weeks</a></p>
+<h1 id="week-14-biosynthesis-and-the-precursor-tree">Week 14 — Biosynthesis and the precursor tree</h1>
+<p><em>Every amino acid has a price list, the price list is what sets a theoretical yield, and the ceiling you quote depends on which line of it you are willing to pay</em></p>
+<blockquote>
+<p>A recruiter tells you their lysine strain reaches 0.55 g/g and asks what fraction of theoretical that is. Before you answer, work out why “two thirds”, “four fifths” and “ninety per cent” can all be computed from the same measurement, which assumption each one is smuggling in, and which of them survive an electron balance.</p>
+</blockquote>
 <p>Biosynthesis is where industrial metabolic engineering began and where most of its money still is. It is also the source of every coefficient in a biomass equation, so this week does double duty: it teaches the pathways you may engineer, and it generates the numbers week 16 needs. Treat it as a costing exercise — each amino acid has a price in precursors, NADPH and ATP, and that price is what decides a theoretical yield.</p>
-<h3>Core ideas</h3>
+<p><strong>Core route — 4.5 h.</strong> Core ideas 1 to 6, the worked anchor, the six misconceptions, the six self-check questions, the transfer prompt and the teach-back. Finishing these meets the week’s first two outcomes: you can derive the week’s key results and work its numbers (add the Frontier block from the Extension below to meet the remaining two outcomes: critiquing a primary paper on feedback-resistant strain design and stating the research question it opens).</p>
+<p><strong>Extension — 3 h, optional.</strong> WE-1 and WE-2, the problem set, the Frontier critique written out, the retrieval questions and the portfolio artifact. Take WE-1 first if you take only one: it is the answer to the question at the head of this module, and it turns the single phrase “theoretical yield” into three numbers spanning a third, the top one of which an electron balance rules out.</p>
+<p><strong>On the numbers.</strong> Every number in these modules — ribosome counts, pool sizes, half-lives, turnover times — is written from working knowledge and is an order-of-magnitude figure. Before any of them enters a notebook, a figure or a proposal, check it against BioNumbers or the primary source and cite that, not these notes. Treat the modules as a map of what matters and a scaffold for reasoning; treat the textbooks and the databases as the authority for values. Every worked anchor states the assumptions it rests on, and every figure built from simulated rather than measured values says so in its title. Treat a calculation here as a conditional inference, not a result. Within this module, [constant] marks a physical or molar-mass constant, [stoichiometry] a count that follows from a stated mechanism, and [derived] a value computed from inputs stated at its place; inputs labelled [scenario] are chosen to show a behaviour and are not measurements of any strain or process; numbers carrying a citation are measured values from the cited work unless tagged [model output].</p>
+<hr />
+<h3 id="core-ideas">Core ideas</h3>
 <p><strong>1. Nitrogen enters by two routes with different prices</strong></p>
 <p>Glutamate dehydrogenase aminates 2-oxoglutarate directly using NADPH, costs no ATP, and has a high Km for ammonium — so it works only when nitrogen is plentiful. The glutamine synthetase–glutamate synthase couple (GS-GOGAT) first makes glutamine at the cost of one ATP, then transfers the amide nitrogen to 2-oxoglutarate, consuming NADPH. The net is one extra ATP per ammonium assimilated, bought in exchange for a far lower Km. That is a clean example of a pattern you will meet repeatedly: the cell pays energy for affinity. Once nitrogen is in glutamate and glutamine, transaminases distribute it, which is why these two metabolites are the nitrogen hub and why glutamate is the most abundant intracellular metabolite in most bacteria at 50–100 mM.</p>
+<p><strong>Claim.</strong> The two routes catalyse the same net reaction, so they are not two pathways but one reaction offered at two prices, and which price the cell pays is set by the ammonium concentration rather than by anything about the carbon skeleton.</p>
+<p><strong>Mechanism.</strong> Write both as net reactions on one ammonium. Glutamate dehydrogenase: 2-oxoglutarate + NH₄⁺ + NADPH → glutamate + NADP⁺ + H₂O. GS-GOGAT in two steps: glutamate + NH₄⁺ + ATP → glutamine + ADP + Pi, then glutamine + 2-oxoglutarate + NADPH → 2 glutamate + NADP⁺. Add the second pair and cancel the glutamate that appears on both sides, and the net is 2-oxoglutarate + NH₄⁺ + NADPH + ATP → glutamate. The two nets differ in exactly one term, the ATP [stoichiometry, given the two mechanisms]. The affinity difference is structural rather than thermodynamic: glutamine synthetase activates ammonium by first phosphorylating the γ-carboxylate of glutamate, so it does not need a high ammonium concentration to drive an imine-forming condensation the way the dehydrogenase does.</p>
+<p><strong>One number.</strong> If biomass is about 12% nitrogen by weight, a gram of dry cells contains roughly 8.6 mmol of assimilated nitrogen [OoM; check BioNumbers before citing], so routing all of it through GS-GOGAT rather than glutamate dehydrogenase costs about 8.6 mmol extra ATP per gram of dry cells — a term large enough to show up in an energy balance and small enough that it is routinely left out of one. The pool side of the same idea has been measured directly: in glucose-fed, exponentially growing <em>E. coli</em>, glutamate is the single most abundant metabolite and the total measured intracellular metabolite pool is about 300 mM, with glutamate at 96 mM (doi:10.1038/nchembio.186). That measurement sits inside the draft’s 50–100 mM range rather than replacing it, and it tells you the hub is a hub by mass, not only by topology. Flux through the hub has also been measured rather than inferred: kinetic flux profiling with ¹⁵N-ammonium showed glutamate’s nitrogen turning over more slowly than glutamine’s while still carrying slightly the larger flux, because its pool is so much bigger (doi:10.1038/nchembio816).</p>
+<p><strong>How it fails.</strong> The clean “GDH when nitrogen is plentiful, GS-GOGAT when it is scarce” story is a statement about which route is <em>favoured</em>, not about which is <em>on</em>. Both are expressed across a wide range of ammonium, glutamine synthetase is covalently modified as well as allosterically regulated, and a quantitative account of the switch needs active-site competition for ammonium between the two enzymes rather than a threshold (doi:10.1038/msb.2009.60). So if you are writing an ATP balance for a nitrogen-limited fed-batch, you cannot assume all nitrogen takes the expensive route; you can only bound the ATP term between the two extremes computed above.</p>
+<p><strong>Links.</strong> The affinity-for-energy trade is loosely analogous to week 6’s cooperativity-for-switch-sharpness trade (an analogy, not an identity), and the ATP term computed here is one of the maintenance-adjacent terms that week 16’s biomass equation and week 17’s reconciliation have to account for. Week 12’s electron balance is where the NADPH consumed here shows up as an oxygen demand.</p>
 <p><strong>2. The amino acid families, organised by precursor</strong></p>
-<figure class="fig"><div class="figtitle">Figure 14.2 — Twelve precursors, and what each one builds</div><div class="fig-light"><svg role="img" aria-label="A lookup rather than a memory exercise: find your target's precursor and you know which part of central metabolism you are about to fight." xmlns:xlink="http://www.w3.org/1999/xlink" width="541.338828pt" height="200.122141pt" viewBox="0 0 541.338828 200.122141" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <metadata>
-  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-   <cc:Work>
-    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-02T23:57:45.871431</dc:date>
-    <dc:format>image/svg+xml</dc:format>
-    <dc:creator>
-     <cc:Agent>
-      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
-     </cc:Agent>
-    </dc:creator>
-   </cc:Work>
-  </rdf:RDF>
- </metadata>
- <defs>
-  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
- </defs>
- <g id="figure_1">
-  <g id="patch_1">
-   <path d="M 0 200.122141 
-L 541.338828 200.122141 
-L 541.338828 0 
-L 0 0 
-L 0 200.122141 
-z
-" style="fill: none"/>
-  </g>
-  <g id="axes_1">
-   <g id="patch_2">
-    <path d="M 80.00568 57.20832 
-L 194.38452 57.20832 
-Q 200.1654 57.20832 200.1654 54.957456 
-L 200.1654 36.146664 
-Q 200.1654 33.8958 194.38452 33.8958 
-L 80.00568 33.8958 
-Q 74.2248 33.8958 74.2248 36.146664 
-L 74.2248 54.957456 
-Q 74.2248 57.20832 80.00568 57.20832 
-z
-" clip-path="url(#p07cf64fffe)" style="fill: #f1e9da; stroke: #8a5f1b; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_3">
-    <path d="M 215.03052 57.20832 
-L 329.40936 57.20832 
-Q 335.19024 57.20832 335.19024 54.957456 
-L 335.19024 36.146664 
-Q 335.19024 33.8958 329.40936 33.8958 
-L 215.03052 33.8958 
-Q 209.24964 33.8958 209.24964 36.146664 
-L 209.24964 54.957456 
-Q 209.24964 57.20832 215.03052 57.20832 
-z
-" clip-path="url(#p07cf64fffe)" style="fill: #f1e9da; stroke: #8a5f1b; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_4">
-    <path d="M 350.05536 57.20832 
-L 464.4342 57.20832 
-Q 470.21508 57.20832 470.21508 54.957456 
-L 470.21508 36.146664 
-Q 470.21508 33.8958 464.4342 33.8958 
-L 350.05536 33.8958 
-Q 344.27448 33.8958 344.27448 36.146664 
-L 344.27448 54.957456 
-Q 344.27448 57.20832 350.05536 57.20832 
-z
-" clip-path="url(#p07cf64fffe)" style="fill: #f1e9da; stroke: #8a5f1b; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_5">
-    <path d="M 80.00568 86.308776 
-L 194.38452 86.308776 
-Q 200.1654 86.308776 200.1654 84.057912 
-L 200.1654 65.24712 
-Q 200.1654 62.996256 194.38452 62.996256 
-L 80.00568 62.996256 
-Q 74.2248 62.996256 74.2248 65.24712 
-L 74.2248 84.057912 
-Q 74.2248 86.308776 80.00568 86.308776 
-z
-" clip-path="url(#p07cf64fffe)" style="fill: #f1e9da; stroke: #8a5f1b; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_6">
-    <path d="M 215.03052 86.308776 
-L 329.40936 86.308776 
-Q 335.19024 86.308776 335.19024 84.057912 
-L 335.19024 65.24712 
-Q 335.19024 62.996256 329.40936 62.996256 
-L 215.03052 62.996256 
-Q 209.24964 62.996256 209.24964 65.24712 
-L 209.24964 84.057912 
-Q 209.24964 86.308776 215.03052 86.308776 
-z
-" clip-path="url(#p07cf64fffe)" style="fill: #f1e9da; stroke: #8a5f1b; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_7">
-    <path d="M 350.05536 86.308776 
-L 464.4342 86.308776 
-Q 470.21508 86.308776 470.21508 84.057912 
-L 470.21508 65.24712 
-Q 470.21508 62.996256 464.4342 62.996256 
-L 350.05536 62.996256 
-Q 344.27448 62.996256 344.27448 65.24712 
-L 344.27448 84.057912 
-Q 344.27448 86.308776 350.05536 86.308776 
-z
-" clip-path="url(#p07cf64fffe)" style="fill: #f1e9da; stroke: #8a5f1b; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_8">
-    <path d="M 80.00568 115.409232 
-L 194.38452 115.409232 
-Q 200.1654 115.409232 200.1654 113.158368 
-L 200.1654 94.347576 
-Q 200.1654 92.096712 194.38452 92.096712 
-L 80.00568 92.096712 
-Q 74.2248 92.096712 74.2248 94.347576 
-L 74.2248 113.158368 
-Q 74.2248 115.409232 80.00568 115.409232 
-z
-" clip-path="url(#p07cf64fffe)" style="fill: #f1e9da; stroke: #8a5f1b; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_9">
-    <path d="M 215.03052 115.409232 
-L 329.40936 115.409232 
-Q 335.19024 115.409232 335.19024 113.158368 
-L 335.19024 94.347576 
-Q 335.19024 92.096712 329.40936 92.096712 
-L 215.03052 92.096712 
-Q 209.24964 92.096712 209.24964 94.347576 
-L 209.24964 113.158368 
-Q 209.24964 115.409232 215.03052 115.409232 
-z
-" clip-path="url(#p07cf64fffe)" style="fill: #f1e9da; stroke: #8a5f1b; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_10">
-    <path d="M 350.05536 115.409232 
-L 464.4342 115.409232 
-Q 470.21508 115.409232 470.21508 113.158368 
-L 470.21508 94.347576 
-Q 470.21508 92.096712 464.4342 92.096712 
-L 350.05536 92.096712 
-Q 344.27448 92.096712 344.27448 94.347576 
-L 344.27448 113.158368 
-Q 344.27448 115.409232 350.05536 115.409232 
-z
-" clip-path="url(#p07cf64fffe)" style="fill: #f1e9da; stroke: #8a5f1b; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_11">
-    <path d="M 80.00568 144.509688 
-L 194.38452 144.509688 
-Q 200.1654 144.509688 200.1654 142.258824 
-L 200.1654 123.448032 
-Q 200.1654 121.197168 194.38452 121.197168 
-L 80.00568 121.197168 
-Q 74.2248 121.197168 74.2248 123.448032 
-L 74.2248 142.258824 
-Q 74.2248 144.509688 80.00568 144.509688 
-z
-" clip-path="url(#p07cf64fffe)" style="fill: #f1e9da; stroke: #8a5f1b; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_12">
-    <path d="M 215.03052 144.509688 
-L 329.40936 144.509688 
-Q 335.19024 144.509688 335.19024 142.258824 
-L 335.19024 123.448032 
-Q 335.19024 121.197168 329.40936 121.197168 
-L 215.03052 121.197168 
-Q 209.24964 121.197168 209.24964 123.448032 
-L 209.24964 142.258824 
-Q 209.24964 144.509688 215.03052 144.509688 
-z
-" clip-path="url(#p07cf64fffe)" style="fill: #f1e9da; stroke: #8a5f1b; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_13">
-    <path d="M 350.05536 144.509688 
-L 464.4342 144.509688 
-Q 470.21508 144.509688 470.21508 142.258824 
-L 470.21508 123.448032 
-Q 470.21508 121.197168 464.4342 121.197168 
-L 350.05536 121.197168 
-Q 344.27448 121.197168 344.27448 123.448032 
-L 344.27448 142.258824 
-Q 344.27448 144.509688 350.05536 144.509688 
-z
-" clip-path="url(#p07cf64fffe)" style="fill: #f1e9da; stroke: #8a5f1b; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="text_1">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #211a12" x="137.1951" y="44.245644" transform="rotate(-0 137.1951 44.245644)">glucose-6-P</text>
-   </g>
-   <g id="text_2">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="137.1951" y="54.181027" transform="rotate(-0 137.1951 54.181027)">sugar alcohols</text>
-   </g>
-   <g id="text_3">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #211a12" x="272.21994" y="44.277675" transform="rotate(-0 272.21994 44.277675)">fructose-6-P</text>
-   </g>
-   <g id="text_4">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="272.21994" y="54.181027" transform="rotate(-0 272.21994 54.181027)">amino sugars</text>
-   </g>
-   <g id="text_5">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #211a12" x="407.24478" y="44.277675" transform="rotate(-0 407.24478 44.277675)">ribose-5-P</text>
-   </g>
-   <g id="text_6">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="407.24478" y="54.181027" transform="rotate(-0 407.24478 54.181027)">nucleotides</text>
-   </g>
-   <g id="text_7">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #211a12" x="137.1951" y="73.3461" transform="rotate(-0 137.1951 73.3461)">erythrose-4-P</text>
-   </g>
-   <g id="text_8">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="137.1951" y="83.281483" transform="rotate(-0 137.1951 83.281483)">aromatics</text>
-   </g>
-   <g id="text_9">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #211a12" x="272.21994" y="73.378131" transform="rotate(-0 272.21994 73.378131)">GAP</text>
-   </g>
-   <g id="text_10">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="272.21994" y="83.281483" transform="rotate(-0 272.21994 83.281483)">returns to glycolysis</text>
-   </g>
-   <g id="text_11">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #211a12" x="407.24478" y="73.3461" transform="rotate(-0 407.24478 73.3461)">3-phosphoglycerate</text>
-   </g>
-   <g id="text_12">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="407.24478" y="83.281483" transform="rotate(-0 407.24478 83.281483)">serine family</text>
-   </g>
-   <g id="text_13">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #211a12" x="137.1951" y="102.478588" transform="rotate(-0 137.1951 102.478588)">PEP</text>
-   </g>
-   <g id="text_14">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="137.1951" y="112.381939" transform="rotate(-0 137.1951 112.381939)">aromatics, C4 acids</text>
-   </g>
-   <g id="text_15">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #211a12" x="272.21994" y="102.414525" transform="rotate(-0 272.21994 102.414525)">pyruvate</text>
-   </g>
-   <g id="text_16">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="272.21994" y="112.381939" transform="rotate(-0 272.21994 112.381939)">branched-chain AAs</text>
-   </g>
-   <g id="text_17">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #211a12" x="407.24478" y="102.446556" transform="rotate(-0 407.24478 102.446556)">acetyl-CoA</text>
-   </g>
-   <g id="text_18">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="407.24478" y="112.381939" transform="rotate(-0 407.24478 112.381939)">lipids, polyketides, isoprenoids</text>
-   </g>
-   <g id="text_19">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #211a12" x="137.1951" y="131.547012" transform="rotate(-0 137.1951 131.547012)">2-oxoglutarate</text>
-   </g>
-   <g id="text_20">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="137.1951" y="141.482395" transform="rotate(-0 137.1951 141.482395)">glutamate family, N entry</text>
-   </g>
-   <g id="text_21">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #211a12" x="272.21994" y="131.547012" transform="rotate(-0 272.21994 131.547012)">succinyl-CoA</text>
-   </g>
-   <g id="text_22">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="272.21994" y="141.482395" transform="rotate(-0 272.21994 141.482395)">porphyrins, methionine</text>
-   </g>
-   <g id="text_23">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #211a12" x="407.24478" y="131.579044" transform="rotate(-0 407.24478 131.579044)">oxaloacetate</text>
-   </g>
-   <g id="text_24">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="407.24478" y="141.482395" transform="rotate(-0 407.24478 141.482395)">aspartate family</text>
-   </g>
-   <g id="text_25">
-    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #211a12" x="74.2248" y="18.01806" transform="rotate(-0 74.2248 18.01806)">Twelve precursors build essentially everything</text>
-   </g>
-  </g>
-  <g id="text_26">
-   <text style="font-size: 8.3px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #8a7458" x="5.76" y="192.636" transform="rotate(-0 5.76 192.636)">The first question about any target is which of these it comes from: that decides what you amplify and what you compete with.</text>
-  </g>
- </g>
- <defs>
-  <clipPath id="p07cf64fffe">
-   <rect x="65.9664" y="5.76" width="412.92" height="160.776"/>
-  </clipPath>
- </defs>
+<svg viewBox="0 0 820 530" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The twelve biosynthetic precursors arranged by the segment of central metabolism they sit in, each paired with the amino acid family or macromolecule class it builds">
+<title>
+Figure 14.2 — Schematic: the twelve precursors grouped by segment of central metabolism, each with what it builds
+</title>
+<defs><marker id="a142" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#777"></path></marker></defs> <g font-family="sans-serif" font-size="12" fill="#333"> <text x="20" y="22" font-size="13" font-weight="bold">precursor</text> <text x="300" y="22" font-size="13" font-weight="bold">what it builds</text> <g stroke="#777" fill="none" stroke-dasharray="3 3"><path d="M20 30 H800"></path></g> <text x="20" y="52" font-size="12" font-weight="bold" fill="#555">GLYCOLYSIS</text> <g stroke="#777" fill="none" marker-end="url(#a142)"> <path d="M250 68 H294"></path><path d="M250 100 H294"></path><path d="M250 132 H294"></path><path d="M250 164 H294"></path><path d="M250 196 H294"></path><path d="M250 228 H294"></path><path d="M250 260 H294"></path> <path d="M250 324 H294"></path><path d="M250 356 H294"></path> <path d="M250 420 H294"></path><path d="M250 452 H294"></path><path d="M250 484 H294"></path> </g> <g stroke="#777" fill="none"><path d="M40 74 V256"></path><path d="M40 330 V352"></path><path d="M40 426 V480"></path></g> <text x="56" y="72">glucose-6-phosphate</text><text x="300" y="72">cell-wall sugars, glycogen, osmolytes</text> <text x="56" y="104">fructose-6-phosphate</text><text x="300" y="104">amino sugars, peptidoglycan precursors</text> <text x="56" y="136">glyceraldehyde-3-phosphate</text><text x="300" y="136">glycerol backbone of every lipid (week 15)</text> <text x="56" y="168">3-phosphoglycerate</text><text x="300" y="168" font-weight="bold">serine family: Ser, Gly, Cys</text> <text x="56" y="200">phosphoenolpyruvate</text><text x="300" y="200" font-weight="bold">with E4P: the aromatic family</text> <text x="56" y="232">pyruvate</text><text x="300" y="232" font-weight="bold">pyruvate family: Ala, Val, Leu</text> <text x="56" y="264">acetyl-CoA</text><text x="300" y="264">fatty acids, polyketides, isoprenoid units</text> <text x="20" y="300" font-size="12" font-weight="bold" fill="#555">PENTOSE PHOSPHATE</text> <text x="56" y="328">ribose-5-phosphate (to PRPP)</text><text x="300" y="328" font-weight="bold">nucleotides, His, and Trp’s ring attachment</text> <text x="56" y="360">erythrose-4-phosphate</text><text x="300" y="360" font-weight="bold">with PEP: Phe, Tyr, Trp</text> <text x="20" y="396" font-size="12" font-weight="bold" fill="#555">TCA CYCLE</text> <text x="56" y="424">oxaloacetate</text><text x="300" y="424" font-weight="bold">aspartate family: Asp, Asn, Met, Thr, Lys, Ile</text> <text x="56" y="456">2-oxoglutarate</text><text x="300" y="456" font-weight="bold">glutamate family: Glu, Gln, Pro, Arg</text> <text x="56" y="488">succinyl-CoA</text><text x="300" y="488">haem, and the succinylase route to Lys and Met</text> <g stroke="#777" fill="none" stroke-dasharray="4 3"><rect x="20" y="500" width="780" height="22"></rect></g> <text x="30" y="515" font-size="12">Class: schematic — no data. Row order and spacing carry no flux, pool size or rate.</text> </g>
 </svg>
-</div><div class="fig-dark"><svg role="img" aria-label="A lookup rather than a memory exercise: find your target's precursor and you know which part of central metabolism you are about to fight." xmlns:xlink="http://www.w3.org/1999/xlink" width="541.338828pt" height="200.122141pt" viewBox="0 0 541.338828 200.122141" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <metadata>
-  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-   <cc:Work>
-    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-02T23:57:45.911228</dc:date>
-    <dc:format>image/svg+xml</dc:format>
-    <dc:creator>
-     <cc:Agent>
-      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
-     </cc:Agent>
-    </dc:creator>
-   </cc:Work>
-  </rdf:RDF>
- </metadata>
- <defs>
-  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
- </defs>
- <g id="figure_1">
-  <g id="patch_1">
-   <path d="M 0 200.122141 
-L 541.338828 200.122141 
-L 541.338828 0 
-L 0 0 
-L 0 200.122141 
-z
-" style="fill: none"/>
-  </g>
-  <g id="axes_1">
-   <g id="patch_2">
-    <path d="M 80.00568 57.20832 
-L 194.38452 57.20832 
-Q 200.1654 57.20832 200.1654 54.957456 
-L 200.1654 36.146664 
-Q 200.1654 33.8958 194.38452 33.8958 
-L 80.00568 33.8958 
-Q 74.2248 33.8958 74.2248 36.146664 
-L 74.2248 54.957456 
-Q 74.2248 57.20832 80.00568 57.20832 
-z
-" clip-path="url(#p56dbd0c874)" style="fill: #241c12; stroke: #d7a95c; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_3">
-    <path d="M 215.03052 57.20832 
-L 329.40936 57.20832 
-Q 335.19024 57.20832 335.19024 54.957456 
-L 335.19024 36.146664 
-Q 335.19024 33.8958 329.40936 33.8958 
-L 215.03052 33.8958 
-Q 209.24964 33.8958 209.24964 36.146664 
-L 209.24964 54.957456 
-Q 209.24964 57.20832 215.03052 57.20832 
-z
-" clip-path="url(#p56dbd0c874)" style="fill: #241c12; stroke: #d7a95c; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_4">
-    <path d="M 350.05536 57.20832 
-L 464.4342 57.20832 
-Q 470.21508 57.20832 470.21508 54.957456 
-L 470.21508 36.146664 
-Q 470.21508 33.8958 464.4342 33.8958 
-L 350.05536 33.8958 
-Q 344.27448 33.8958 344.27448 36.146664 
-L 344.27448 54.957456 
-Q 344.27448 57.20832 350.05536 57.20832 
-z
-" clip-path="url(#p56dbd0c874)" style="fill: #241c12; stroke: #d7a95c; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_5">
-    <path d="M 80.00568 86.308776 
-L 194.38452 86.308776 
-Q 200.1654 86.308776 200.1654 84.057912 
-L 200.1654 65.24712 
-Q 200.1654 62.996256 194.38452 62.996256 
-L 80.00568 62.996256 
-Q 74.2248 62.996256 74.2248 65.24712 
-L 74.2248 84.057912 
-Q 74.2248 86.308776 80.00568 86.308776 
-z
-" clip-path="url(#p56dbd0c874)" style="fill: #241c12; stroke: #d7a95c; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_6">
-    <path d="M 215.03052 86.308776 
-L 329.40936 86.308776 
-Q 335.19024 86.308776 335.19024 84.057912 
-L 335.19024 65.24712 
-Q 335.19024 62.996256 329.40936 62.996256 
-L 215.03052 62.996256 
-Q 209.24964 62.996256 209.24964 65.24712 
-L 209.24964 84.057912 
-Q 209.24964 86.308776 215.03052 86.308776 
-z
-" clip-path="url(#p56dbd0c874)" style="fill: #241c12; stroke: #d7a95c; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_7">
-    <path d="M 350.05536 86.308776 
-L 464.4342 86.308776 
-Q 470.21508 86.308776 470.21508 84.057912 
-L 470.21508 65.24712 
-Q 470.21508 62.996256 464.4342 62.996256 
-L 350.05536 62.996256 
-Q 344.27448 62.996256 344.27448 65.24712 
-L 344.27448 84.057912 
-Q 344.27448 86.308776 350.05536 86.308776 
-z
-" clip-path="url(#p56dbd0c874)" style="fill: #241c12; stroke: #d7a95c; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_8">
-    <path d="M 80.00568 115.409232 
-L 194.38452 115.409232 
-Q 200.1654 115.409232 200.1654 113.158368 
-L 200.1654 94.347576 
-Q 200.1654 92.096712 194.38452 92.096712 
-L 80.00568 92.096712 
-Q 74.2248 92.096712 74.2248 94.347576 
-L 74.2248 113.158368 
-Q 74.2248 115.409232 80.00568 115.409232 
-z
-" clip-path="url(#p56dbd0c874)" style="fill: #241c12; stroke: #d7a95c; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_9">
-    <path d="M 215.03052 115.409232 
-L 329.40936 115.409232 
-Q 335.19024 115.409232 335.19024 113.158368 
-L 335.19024 94.347576 
-Q 335.19024 92.096712 329.40936 92.096712 
-L 215.03052 92.096712 
-Q 209.24964 92.096712 209.24964 94.347576 
-L 209.24964 113.158368 
-Q 209.24964 115.409232 215.03052 115.409232 
-z
-" clip-path="url(#p56dbd0c874)" style="fill: #241c12; stroke: #d7a95c; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_10">
-    <path d="M 350.05536 115.409232 
-L 464.4342 115.409232 
-Q 470.21508 115.409232 470.21508 113.158368 
-L 470.21508 94.347576 
-Q 470.21508 92.096712 464.4342 92.096712 
-L 350.05536 92.096712 
-Q 344.27448 92.096712 344.27448 94.347576 
-L 344.27448 113.158368 
-Q 344.27448 115.409232 350.05536 115.409232 
-z
-" clip-path="url(#p56dbd0c874)" style="fill: #241c12; stroke: #d7a95c; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_11">
-    <path d="M 80.00568 144.509688 
-L 194.38452 144.509688 
-Q 200.1654 144.509688 200.1654 142.258824 
-L 200.1654 123.448032 
-Q 200.1654 121.197168 194.38452 121.197168 
-L 80.00568 121.197168 
-Q 74.2248 121.197168 74.2248 123.448032 
-L 74.2248 142.258824 
-Q 74.2248 144.509688 80.00568 144.509688 
-z
-" clip-path="url(#p56dbd0c874)" style="fill: #241c12; stroke: #d7a95c; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_12">
-    <path d="M 215.03052 144.509688 
-L 329.40936 144.509688 
-Q 335.19024 144.509688 335.19024 142.258824 
-L 335.19024 123.448032 
-Q 335.19024 121.197168 329.40936 121.197168 
-L 215.03052 121.197168 
-Q 209.24964 121.197168 209.24964 123.448032 
-L 209.24964 142.258824 
-Q 209.24964 144.509688 215.03052 144.509688 
-z
-" clip-path="url(#p56dbd0c874)" style="fill: #241c12; stroke: #d7a95c; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_13">
-    <path d="M 350.05536 144.509688 
-L 464.4342 144.509688 
-Q 470.21508 144.509688 470.21508 142.258824 
-L 470.21508 123.448032 
-Q 470.21508 121.197168 464.4342 121.197168 
-L 350.05536 121.197168 
-Q 344.27448 121.197168 344.27448 123.448032 
-L 344.27448 142.258824 
-Q 344.27448 144.509688 350.05536 144.509688 
-z
-" clip-path="url(#p56dbd0c874)" style="fill: #241c12; stroke: #d7a95c; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="text_1">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #f1e9dc" x="137.1951" y="44.245644" transform="rotate(-0 137.1951 44.245644)">glucose-6-P</text>
-   </g>
-   <g id="text_2">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="137.1951" y="54.181027" transform="rotate(-0 137.1951 54.181027)">sugar alcohols</text>
-   </g>
-   <g id="text_3">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #f1e9dc" x="272.21994" y="44.277675" transform="rotate(-0 272.21994 44.277675)">fructose-6-P</text>
-   </g>
-   <g id="text_4">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="272.21994" y="54.181027" transform="rotate(-0 272.21994 54.181027)">amino sugars</text>
-   </g>
-   <g id="text_5">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #f1e9dc" x="407.24478" y="44.277675" transform="rotate(-0 407.24478 44.277675)">ribose-5-P</text>
-   </g>
-   <g id="text_6">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="407.24478" y="54.181027" transform="rotate(-0 407.24478 54.181027)">nucleotides</text>
-   </g>
-   <g id="text_7">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #f1e9dc" x="137.1951" y="73.3461" transform="rotate(-0 137.1951 73.3461)">erythrose-4-P</text>
-   </g>
-   <g id="text_8">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="137.1951" y="83.281483" transform="rotate(-0 137.1951 83.281483)">aromatics</text>
-   </g>
-   <g id="text_9">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #f1e9dc" x="272.21994" y="73.378131" transform="rotate(-0 272.21994 73.378131)">GAP</text>
-   </g>
-   <g id="text_10">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="272.21994" y="83.281483" transform="rotate(-0 272.21994 83.281483)">returns to glycolysis</text>
-   </g>
-   <g id="text_11">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #f1e9dc" x="407.24478" y="73.3461" transform="rotate(-0 407.24478 73.3461)">3-phosphoglycerate</text>
-   </g>
-   <g id="text_12">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="407.24478" y="83.281483" transform="rotate(-0 407.24478 83.281483)">serine family</text>
-   </g>
-   <g id="text_13">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #f1e9dc" x="137.1951" y="102.478588" transform="rotate(-0 137.1951 102.478588)">PEP</text>
-   </g>
-   <g id="text_14">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="137.1951" y="112.381939" transform="rotate(-0 137.1951 112.381939)">aromatics, C4 acids</text>
-   </g>
-   <g id="text_15">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #f1e9dc" x="272.21994" y="102.414525" transform="rotate(-0 272.21994 102.414525)">pyruvate</text>
-   </g>
-   <g id="text_16">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="272.21994" y="112.381939" transform="rotate(-0 272.21994 112.381939)">branched-chain AAs</text>
-   </g>
-   <g id="text_17">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #f1e9dc" x="407.24478" y="102.446556" transform="rotate(-0 407.24478 102.446556)">acetyl-CoA</text>
-   </g>
-   <g id="text_18">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="407.24478" y="112.381939" transform="rotate(-0 407.24478 112.381939)">lipids, polyketides, isoprenoids</text>
-   </g>
-   <g id="text_19">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #f1e9dc" x="137.1951" y="131.547012" transform="rotate(-0 137.1951 131.547012)">2-oxoglutarate</text>
-   </g>
-   <g id="text_20">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="137.1951" y="141.482395" transform="rotate(-0 137.1951 141.482395)">glutamate family, N entry</text>
-   </g>
-   <g id="text_21">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #f1e9dc" x="272.21994" y="131.547012" transform="rotate(-0 272.21994 131.547012)">succinyl-CoA</text>
-   </g>
-   <g id="text_22">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="272.21994" y="141.482395" transform="rotate(-0 272.21994 141.482395)">porphyrins, methionine</text>
-   </g>
-   <g id="text_23">
-    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #f1e9dc" x="407.24478" y="131.579044" transform="rotate(-0 407.24478 131.579044)">oxaloacetate</text>
-   </g>
-   <g id="text_24">
-    <text style="font-size: 6.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="407.24478" y="141.482395" transform="rotate(-0 407.24478 141.482395)">aspartate family</text>
-   </g>
-   <g id="text_25">
-    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #f1e9dc" x="74.2248" y="18.01806" transform="rotate(-0 74.2248 18.01806)">Twelve precursors build essentially everything</text>
-   </g>
-  </g>
-  <g id="text_26">
-   <text style="font-size: 8.3px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #9a8872" x="5.76" y="192.636" transform="rotate(-0 5.76 192.636)">The first question about any target is which of these it comes from: that decides what you amplify and what you compete with.</text>
-  </g>
- </g>
- <defs>
-  <clipPath id="p56dbd0c874">
-   <rect x="65.9664" y="5.76" width="412.92" height="160.776"/>
-  </clipPath>
- </defs>
-</svg>
-</div><figcaption>A lookup rather than a memory exercise: find your target's precursor and you know which part of central metabolism you are about to fight.</figcaption></figure>
-<p>Learn them as a tree rooted in the twelve precursors, not as twenty separate pathways. Glutamate family from 2-oxoglutarate: glutamate, glutamine, proline, arginine. Aspartate family from oxaloacetate: aspartate, asparagine, methionine, threonine, lysine, isoleucine — the industrially dominant family. Pyruvate family: alanine, valine, leucine. Serine family from 3-phosphoglycerate: serine, glycine, cysteine. Aromatic family from erythrose-4-phosphate plus PEP: phenylalanine, tyrosine, tryptophan. Histidine, alone, from PRPP and ATP. Two engineering consequences follow directly. The aspartate family shares a committed step, aspartokinase, so a lysine strain and a threonine strain compete at the same branch point. And the aromatic family&#x27;s dependence on E4P plus PEP explains why those strains always involve transketolase and PTS interventions, as week 10 established.</p>
+<p><strong>[Figure 14.2 — Twelve precursors, and what each one builds — placeholder]</strong><br />
+<em>Caption:</em> A lookup rather than a memory exercise: find your target’s precursor and you know which part of central metabolism you are about to fight.</p>
+<p><strong>Class: schematic — no data.</strong> Row order and spacing carry no flux, pool size or rate. The only quantitative content is the pairing of precursor to product class, which is exact given the pathways.</p>
+<p>Learn them as a tree rooted in the twelve precursors, not as twenty separate pathways. Glutamate family from 2-oxoglutarate: glutamate, glutamine, proline, arginine. Aspartate family from oxaloacetate: aspartate, asparagine, methionine, threonine, lysine, isoleucine — the industrially dominant family. Pyruvate family: alanine, valine, leucine. Serine family from 3-phosphoglycerate: serine, glycine, cysteine. Aromatic family from erythrose-4-phosphate plus PEP: phenylalanine, tyrosine, tryptophan. Histidine, alone, from PRPP and ATP. Two engineering consequences follow directly. The aspartate family shares a committed step, aspartokinase, so a lysine strain and a threonine strain compete at the same branch point. And the aromatic family’s dependence on E4P plus PEP explains why those strains always involve transketolase and PTS interventions, as week 10 (transketolase) and week 11 (PEP and PTS) set out.</p>
+<p><strong>Claim.</strong> The tree is not a memory aid but a routing table: the precursor identifies which node of central metabolism your product will drain, and the node — not the terminal pathway — is what usually limits.</p>
+<p><strong>Mechanism.</strong> Each family is defined by a single carbon skeleton entering a committed step, after which the carbons are rearranged and nitrogen is transaminated on. The grouping therefore predicts competition correctly and crowding incorrectly: two products from the same precursor compete for that precursor’s pool, but two products from the same <em>family</em> may not compete at all if their branch points are downstream of each other. Lysine and threonine share aspartokinase and then diverge at aspartate-semialdehyde; isoleucine is made from threonine, so it sits on the threonine side of that same branch, and a drain on isoleucine reaches aspartokinase only through the threonine pool that inhibits it.</p>
+<p><strong>One number.</strong> The routing-table claim is testable at the shared node, and in the aromatic case it was tested: overexpressing PEP synthase to raise PEP availability had no effect on DAHP yield unless transketolase was overexpressed as well, which identifies erythrose-4-phosphate as the first limiting metabolite, and with both in place the DAHP yield rose by almost twofold to near the theoretical maximum (doi:10.1128/aem.60.11.3903-3908.1994). One intervention at the second-limiting node (PEP), zero; two interventions at the right two nodes, a factor of two.</p>
+<p><strong>How it fails.</strong> The tree is drawn for <em>E. coli</em> and is not host-invariant. The lysine branch of the aspartate family runs by two parallel routes in <em>C. glutamicum</em>, a direct dehydrogenase and a four-step succinylase detour, and which one carries flux changes the yield: a genome-scale model found the dehydrogenase variant gave the higher lysine yield at high production rates (doi:10.1002/bit.22067) [model output]. A tree that shows one arrow where a host has two is a tree that hides a design decision.</p>
+<p><strong>Links.</strong> Week 10 supplies the E4P and PRPP branches of this tree and the NADPH price of using them; week 11 supplies the oxaloacetate and 2-oxoglutarate nodes and the anaplerotic reactions that refill them; week 16 turns this table into stoichiometric coefficients; week 42 returns to it for <em>C. glutamicum</em> specifically.</p>
 <p><strong>3. Branch-point regulation and what a feedback-resistant design must achieve</strong></p>
-<p>Three architectures solve the problem of regulating a branched pathway from a shared step. Isozymes: several copies of the first enzyme, each inhibited by a different end product — E. coli&#x27;s three aspartokinases are the textbook case, inhibited respectively by lysine, threonine and methionine-related signals. Concerted inhibition: the first step is inhibited only when all end products are present together. Cumulative inhibition: each product contributes partial inhibition and the effects compound. Which architecture is present determines the intervention. Under isozymes you must address every copy that carries flux, which is precisely why industrial lysine strains took several strain generations rather than one deletion. Under cumulative inhibition deletion helps nothing and you must engineer the allosteric site itself. And note from week 6 that the most useful mutations often abolish cooperativity rather than affinity, because the sigmoid is what makes the inhibition sharp.</p>
+<p>Three architectures solve the problem of regulating a branched pathway from a shared step. Isozymes: several copies of the first enzyme, each inhibited by a different end product — E. coli’s three aspartokinases are the textbook case, inhibited respectively by lysine, threonine and methionine-related signals. Concerted inhibition: the first step is inhibited only when all end products are present together. Cumulative inhibition: each product contributes partial inhibition and the effects compound. Which architecture is present determines the intervention. Under isozymes you must address every copy that carries flux, which is precisely why industrial lysine strains took several strain generations rather than one deletion. Under cumulative inhibition deletion helps nothing and you must engineer the allosteric site itself. And note from week 6 that the most useful mutations often abolish cooperativity rather than affinity, because the sigmoid is what makes the inhibition sharp.</p>
+<svg viewBox="0 0 820 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three architectures for regulating a branched pathway from a shared first step: isozymes, where each of several copies of the first enzyme is inhibited by one end product; concerted inhibition, where a single enzyme is inhibited only when all end products are present together; and cumulative inhibition, where each product inhibits the single enzyme partly and the shortfalls compound. Each panel names the intervention it forces.">
+<title>
+Figure 14.3 — Schematic: the three branch-point architectures and the intervention each one forces
+</title>
+<defs> <marker id="ar143" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#777"></path></marker> <marker id="bar143" viewBox="0 0 6 14" refX="3" refY="7" markerWidth="5" markerHeight="12" orient="auto"><path d="M3 1 V13" stroke="#555" stroke-width="3" fill="none"></path></marker> </defs> <g font-family="sans-serif" font-size="12" fill="#333"> <text x="20" y="20" font-weight="bold" font-size="13">ISOZYMES</text> <text x="290" y="20" font-weight="bold" font-size="13">CONCERTED</text> <text x="560" y="20" font-weight="bold" font-size="13">CUMULATIVE</text> <g fill="none" stroke="#777"> <rect x="20" y="30" width="245" height="265"></rect><rect x="288" y="30" width="245" height="265"></rect><rect x="556" y="30" width="245" height="265"></rect> </g> <g fill="none" stroke="#777"><rect x="44" y="62" width="48" height="24"></rect><rect x="44" y="134" width="48" height="24"></rect><rect x="44" y="206" width="48" height="24"></rect></g> <text x="54" y="79">E1a</text><text x="54" y="151">E1b</text><text x="54" y="223">E1c</text> <g fill="none" stroke="#777" marker-end="url(#ar143)"><path d="M92 74 H168"></path><path d="M92 146 H168"></path><path d="M92 218 H168"></path></g> <text x="174" y="79">P</text><text x="174" y="151">Q</text><text x="174" y="223">R</text> <g fill="none" stroke="#555" stroke-dasharray="3 2" marker-end="url(#bar143)"><path d="M180 84 V104 H68 V92"></path><path d="M180 156 V176 H68 V164"></path><path d="M180 228 V248 H68 V236"></path></g> <text x="36" y="268" font-size="12">Each copy reads one product only.</text> <text x="36" y="286" font-size="12" font-weight="bold">Address every copy carrying flux.</text> <g fill="none" stroke="#777"><rect x="312" y="134" width="48" height="24"></rect></g> <text x="326" y="151">E1</text> <g fill="none" stroke="#777" marker-end="url(#ar143)"><path d="M360 146 H414"></path></g> <g fill="none" stroke="#777"><path d="M414 110 V182"></path><path d="M414 110 H424"></path><path d="M414 146 H424"></path><path d="M414 182 H424"></path></g> <text x="430" y="115">P</text><text x="430" y="151">Q</text><text x="430" y="187">R</text> <g fill="none" stroke="#777"><path d="M446 110 H468 V140"></path><path d="M446 146 H472"></path><path d="M446 182 H468 V152"></path></g> <g fill="none" stroke="#777"><circle cx="484" cy="146" r="13"></circle></g> <text x="479" y="151" font-size="13">&amp;</text> <g fill="none" stroke="#555" stroke-dasharray="3 2" marker-end="url(#bar143)"><path d="M484 133 V96 H336 V126"></path></g> <text x="304" y="232" font-size="12">Inhibited only when P, Q and R</text> <text x="304" y="250" font-size="12">are all present together; the</text> <text x="304" y="268" font-size="12">circle is an AND.</text> <text x="304" y="286" font-size="12" font-weight="bold">Mutate the effector site.</text> <g fill="none" stroke="#777"><rect x="596" y="134" width="48" height="24"></rect></g> <text x="610" y="151">E1</text> <g fill="none" stroke="#777" marker-end="url(#ar143)"><path d="M644 146 H698"></path></g> <g fill="none" stroke="#777"><path d="M698 110 V182"></path><path d="M698 110 H708"></path><path d="M698 146 H708"></path><path d="M698 182 H708"></path></g> <text x="714" y="115">P</text><text x="714" y="151">Q</text><text x="714" y="187">R</text> <g fill="none" stroke="#555" stroke-dasharray="3 2" marker-end="url(#bar143)"> <path d="M726 106 V84 H618 V128"></path> <path d="M726 158 V200 H634 V164"></path> <path d="M726 196 V222 H608 V164"></path> </g> <text x="572" y="248" font-size="12">Each product inhibits partly and</text> <text x="572" y="266" font-size="12">the shortfalls compound.</text> <text x="572" y="286" font-size="12" font-weight="bold">Mutate the allosteric site.</text> <text x="20" y="320" font-size="12">Bar-ended dashed lines are inhibition; plain arrows are catalysis, with several steps compressed into one arrow.</text> <g fill="none" stroke="#777" stroke-dasharray="4 3"><rect x="20" y="334" width="781" height="42"></rect></g> <text x="32" y="352" font-size="12">Class: schematic — no data. Box sizes, line lengths and the number of branches drawn carry no inhibition</text> <text x="32" y="368" font-size="12">constant, flux or pool size; only the wiring is claimed.</text> </g>
+</svg>
+<p><strong>Figure 14.3 — The three branch-point architectures and the intervention each one forces</strong><br />
+<em>Caption:</em> The architecture is not a biochemical curiosity: it decides whether your first move is a deletion, a point mutation, or several of each.</p>
+<p><strong>Class: schematic — no data.</strong> Box sizes, line lengths and the number of branches drawn carry no inhibition constant, flux or pool size; only the wiring is claimed.</p>
+<p><strong>Claim.</strong> “Feedback-resistant” names a required property of a protein, not a genetic operation, and the operation that achieves it is read off the architecture: isozymes demand one edit per flux-carrying copy, concerted and cumulative inhibition demand an edit inside the effector site of the single enzyme, and in neither of the latter cases will a deletion of the enzyme itself, or of a product route that leaves the effector site intact, help; lowering one effector can relieve a concerted loop (as in the <em>C. glutamicum</em> case of self-check Q4) but only at the price of an auxotrophy.</p>
+<p><strong>Mechanism.</strong> The architectures differ in where the AND is taken. With isozymes the logic is distributed across proteins: each copy is a separate single-input controller, and the pathway’s total first-step activity is the sum, so removing one product’s inhibition leaves the others’ copies still running and still inhibited. With concerted inhibition the AND is inside one protein — two effectors must occupy their sites together before the conformational change that closes the active site is stabilised — so a single substitution that destabilises that closed form abolishes the whole control loop at once. The decisive structural case is <em>Corynebacterium glutamicum</em>, which, unlike <em>E. coli</em>, has only one aspartokinase, an α₂β₂ heterotetramer inhibited by lysine and threonine concertedly. Crystal structures of the inhibited form with both effectors bound, the active form with threonine alone, and a feedback-resistant S301F mutant with both effectors bound together show that effector binding drives a conformational change to a closed inhibitory form, and that the interaction between the catalytic domain of the α subunit and the regulatory β subunit is what stabilises it (doi:10.1074/jbc.M110.111153). That is why the industrially useful alleles of this enzyme are point substitutions at the subunit interface and not knockouts.</p>
+<p><strong>One number.</strong> A feedback-resistant aspartokinase was one of the changes in a strain that carried a lineage far: the genome-defined <em>C. glutamicum</em> lysine strain that reached 0.55 g/g, 120 g/L and 4.0 g/L/h in fed-batch was built from only twelve defined genome-based changes, with a feedback-resistant aspartokinase among them (doi:10.1016/j.ymben.2011.01.003). Twelve edits, not twelve generations of random mutagenesis. Whether the resistant aspartokinase suffices alone is not shown by this paper (Frontier question 2), so the architecture argument above rests on the structures, not on this count.</p>
+<p><strong>How it fails.</strong> Feedback resistance is necessary and nowhere near sufficient, and the failure mode is that the relieved step stops being the limit. Once aspartokinase no longer reads the lysine pool, the constraint moves to whatever supplies its substrate and its NADPH, which is why the same strain lineage’s later gains came from anaplerosis and the pentose phosphate pathway rather than from the lysine pathway. A second failure mode is kinetic rather than structural: a substitution that abolishes effector binding may also lower kcat or raise Km for aspartate, so “resistant” alleles must be screened for activity and not only for insensitivity.</p>
+<p><strong>Links.</strong> Week 6 supplies the cooperativity that makes these loops sharp and the control-coefficient argument for why a regulated step need not be rate-controlling; week 34 is where the expression level of the resistant allele is set; week 37 is where you would engineer the allosteric site deliberately rather than screen for it.</p>
 <p><strong>4. Nucleotides: expensive, regulated, and salvaged</strong></p>
 <p>Purines are built onto PRPP stepwise, consuming glycine, glutamine, aspartate, formate from tetrahydrofolate and CO₂, at a cost of several ATP; pyrimidines build the ring first and attach PRPP afterwards. Both routes are expensive — on the order of 5–10 ATP-equivalents per nucleotide including the amino acid precursors — which is why salvage pathways exist and why they matter industrially: a fast-growing production strain spends a substantial share of its biosynthetic budget on RNA, and RNA content rises with growth rate (the week 1 growth laws again). The regulatory point worth carrying: PRPP sits at the junction of purine, pyrimidine, histidine and tryptophan synthesis, so its pool is contested and its availability constrains several product classes at once.</p>
-<p><strong>5. Costing an amino acid, which is the week&#x27;s transferable skill</strong></p>
-<p>The procedure: identify the precursors and their count, the NADPH consumed, the ATP consumed, the carbons lost as CO₂, and any nitrogen assimilation cost. Then convert to a theoretical yield on glucose. For lysine: oxaloacetate plus pyruvate, 4 NADPH, 1 ATP, with one CO₂ fixed at the anaplerotic step. Published ceilings cluster near 1.0 mol lysine per mol glucose when anaplerosis carboxylates and NADPH comes from the pentose phosphate pathway, rising towards 1.3 if a non-decarboxylating NADPH route is assumed — so state your assumptions, because the number is assumption-dependent and an interviewer is testing whether you know that. Best published strains reach about 0.55 g/g, roughly two thirds of theoretical, with the gap going to biomass, maintenance, by-products and the carbon lost supplying NADPH.</p>
+<p><strong>Claim.</strong> The PRPP node is a genuine single point of failure for four product classes at once, and that is a measured fact about one enzyme rather than an inference from a pathway map.</p>
+<p><strong>Mechanism.</strong> PRPP synthetase transfers the pyrophosphate of ATP to ribose-5-phosphate, producing PRPP and AMP. Every downstream route then uses PRPP as the ribose-donating electrophile: purine synthesis opens with glutamine-PRPP amidotransferase displacing the pyrophosphate with an amide nitrogen, pyrimidine synthesis attaches PRPP to an already-closed ring at orotate phosphoribosyltransferase, histidine synthesis opens by condensing PRPP with ATP, and tryptophan synthesis attaches PRPP to anthranilate. Four different chemistries, one shared donor — so a lesion in the donor’s supply should produce four simultaneous requirements rather than one.</p>
+<p><strong>One number.</strong> It does, and this is the decisive experiment for the whole idea. An <em>E. coli</em> strain carrying a temperature-labile PRPP synthetase had no detectable PRPP pool and no detectable PRPP synthetase activity at 40 °C, yet remained fully viable at that temperature provided that guanosine, uridine, histidine, tryptophan and nicotinamide mononucleotide were <em>all</em> supplied together (doi:10.1128/jb.170.3.1148-1152.1988). Five supplements, one enzyme: the count is the claim. Note what the same result says about essentiality — the gene is dispensable if you are willing to feed the cell five things, which is a useful corrective to reading an essentiality call off a single medium.</p>
+<p><strong>One number, cost side.</strong> Itemising bacterial IMP synthesis from ribose-5-phosphate gives: 2 ATP-equivalents for PRPP itself, since the synthetase cleaves ATP to AMP; 5 ATP hydrolysed assembling the IMP ring (including the aspartate-consuming SAICAR synthetase step) [OoM, verify]; 2 ATP for the two glutamine amide nitrogens at glutamine synthetase; and about 2 ATP-equivalents regenerating the two formyl-tetrahydrofolate units (GAR and AICAR transformylases) [OoM, verify]. That totals about <strong>11 ATP-equivalents per purine nucleotide</strong> [OoM, verify], just above the draft’s 5–10 range. The boundary matters too — whether the amino acid precursors’ own synthesis costs are counted is not computed here — so a “cost per nucleotide” with no stated boundary is not a number.</p>
+<p><strong>How it fails.</strong> The expensive-therefore-salvaged argument reverses the causation if pushed. Salvage exists because free bases are available in most natural environments, not because de novo synthesis is unaffordable — a minimal-medium culture synthesises every nucleotide de novo and grows perfectly well. The industrial consequence is the opposite of the intuitive one: in a defined medium there is nothing to salvage, so a strain’s nucleotide budget is paid in full and the growth-rate dependence of RNA content, not the salvage pathway, is what you model.</p>
+<p><strong>Links.</strong> Week 10 supplies ribose-5-phosphate and the non-oxidative branch that sets its availability; week 1’s growth laws set the RNA fraction this cost is multiplied by; week 16 is where that fraction becomes a coefficient.</p>
+<p><strong>5. Costing an amino acid, which is the week’s transferable skill</strong></p>
+<p>The procedure: identify the precursors and their count, the NADPH consumed, the ATP consumed, the carbons lost as CO₂, and any nitrogen assimilation cost. Then convert to a theoretical yield on glucose. For lysine: oxaloacetate plus pyruvate, 4 NADPH, 1 ATP, with one CO₂ fixed at the anaplerotic step. Published ceilings cluster near 0.75 mol lysine per mol glucose when anaplerosis carboxylates and all four NADPH come from the pentose phosphate pathway, rising to about 0.86 mol/mol if a transhydrogenase or NADP-dependent glycolytic dehydrogenase passes the glycolytic NADH to NADPH, and bounded above by 1.0 mol/mol on carbon alone, a bound no electron balance allows (below) — so state your assumptions, because the number is assumption-dependent and an interviewer is testing whether you know that. Best published strains reach about 0.55 g/g, which is 79% of the electron-balanced ceiling and 90% of the pentose-phosphate-only ceiling; the “roughly two thirds of theoretical” sometimes quoted compares against the unreachable carbon bound of 0.811 g/g. The gap goes to biomass, maintenance and by-products, and, against the carbon bound only, to the carbon lost supplying NADPH.</p>
+<svg viewBox="0 0 780 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A declining curve of the lysine yield ceiling against the number of NADPH per lysine drawn from the oxidative pentose phosphate pathway, falling from 0.811 grams per gram when NADPH is free to 0.609 grams per gram when all four NADPH come from that branch, with the best published strain yield marked as a horizontal line below the curve">
+<title>
+Figure 14.4 — Calculated (illustrative simulation): the lysine yield ceiling falls as more of its NADPH is bought from the oxidative pentose phosphate branch
+</title>
+<g font-family="sans-serif" font-size="12" fill="#333"> <g fill="none" stroke="#777"><path d="M95 45 V330 H690"></path></g> <g stroke="#bbb" fill="none" stroke-dasharray="2 3"> <path d="M95 83 H690"></path><path d="M95 130 H690"></path><path d="M95 178 H690"></path><path d="M95 226 H690"></path><path d="M95 273 H690"></path> </g> <g text-anchor="end" fill="#555"> <text x="88" y="87">0.80</text><text x="88" y="134">0.75</text><text x="88" y="182">0.70</text><text x="88" y="230">0.65</text><text x="88" y="277">0.60</text><text x="88" y="324">0.55</text> </g> <g text-anchor="middle" fill="#555"> <text x="95" y="350">0</text><text x="244" y="350">1</text><text x="392" y="350">2</text><text x="541" y="350">3</text><text x="690" y="350">4</text> </g> <text x="392" y="372" text-anchor="middle">NADPH per lysine drawn from the oxidative pentose phosphate branch</text> <text x="18" y="200" transform="rotate(-90 18 200)" text-anchor="middle">yield ceiling (g lysine / g glucose)</text> <path d="M 95 72 L 110 78 L 125 85 L 140 91 L 154 97 L 169 103 L 184 109 L 199 115 L 214 120 L 229 126 L 244 131 L 259 137 L 274 142 L 288 147 L 303 153 L 318 158 L 333 163 L 348 168 L 363 173 L 378 177 L 392 182" fill="none" stroke="#777" stroke-width="2" stroke-dasharray="5 4"></path><path d="M 392 182 L 407 187 L 422 192 L 437 196 L 452 201 L 467 205 L 482 209 L 497 214 L 512 218 L 526 222 L 541 226 L 556 230 L 571 234 L 586 238 L 601 242 L 616 246 L 630 250 L 645 254 L 660 258 L 675 261 L 690 265" fill="none" stroke="#333" stroke-width="2"></path> <g fill="#333"><circle cx="95" cy="72" r="4"></circle><circle cx="392" cy="182" r="4"></circle><circle cx="690" cy="265" r="4"></circle></g> <text x="105" y="66">1.00 mol/mol = 0.811 g/g (carbon bound; n ≥ 2 by electron balance)</text> <text x="402" y="176">6/7 = 0.696 g/g</text> <text x="684" y="288" text-anchor="end">3/4 = 0.609 g/g</text> <g fill="none" stroke="#777"><path d="M672 280 L686 269"></path></g> <g fill="none" stroke="#777" stroke-dasharray="6 3"><path d="M95 320 H690"></path></g> <text x="105" y="314" fill="#555">best published strain, 0.55 g/g (measured)</text> <g fill="none" stroke="#777" stroke-dasharray="4 3"><rect x="20" y="382" width="740" height="34"></rect></g> <text x="30" y="398" font-size="12">Class: calculated — illustrative simulation. Every plotted point is Y = 6/(6 + n/2) converted to g/g, from the</text> <text x="30" y="412" font-size="12">carbon and NADPH balance below (dashed curve: n &lt; 2, electron-forbidden; horizontal dashed line: measured).</text> </g>
+</svg>
+<p><strong>Figure 14.4 — Calculated: the lysine yield ceiling against the share of its NADPH bought from the oxidative pentose phosphate branch</strong><br />
+<em>Caption:</em> One product, one organism, one set of balances — and a ceiling that moves from 0.609 to 0.696 g/g (and to an unreachable 0.811) depending on a single assumption nobody states.</p>
+<p><strong>Class: calculated — illustrative simulation.</strong> Every plotted coordinate is Y = 6/(6 + n/2) mol lysine per mol glucose, converted to g/g with molar masses 146.188 and 180.156, where n is the NADPH per lysine drawn from the oxidative branch. Inputs: 6 carbons per glucose; 6 carbons per lysine net of the anaplerotic CO₂ fixed and the diaminopimelate CO₂ released; 2 NADPH per carbon released by the oxidative branch and its recycling (week 10). Points with n &lt; 2 lie above the electron-balance bound of idea 5 and complete only the carbon-only limit. The curve is a model output and is not a measurement of any strain. The one measured quantity in the figure is the horizontal line at 0.55 g/g.</p>
+<p><strong>Claim.</strong> The phrase “fraction of theoretical” is not well defined for lysine until you say where the NADPH comes from, and the ladder of ceilings spans a third (0.609 to 0.811 g/g), of which the top rung is a carbon bound that an electron balance forbids and the defensible range is 0.609 to 0.696 g/g — so the fraction you quote is a claim about the cell’s cofactor economy disguised as arithmetic.</p>
+<p><strong>Mechanism of the accounting.</strong> Set up two balances on one mole of glucose. <em>Carbon:</em> glucose supplies 6 C as two C3 units. Anaplerosis fixes one CO₂ onto a C3 unit to give oxaloacetate; dihydrodipicolinate assembly joins that C4 to a C3; diaminopimelate decarboxylase releases one CO₂ at the end. The fixed and released CO₂ cancel, so a lysine costs 6 carbons of glucose, and if carbon were the only constraint the ceiling would be exactly 1 mol/mol (a bound, tightened below). <em>NADPH:</em> lysine synthesis consumes 4 NADPH and glycolysis supplies none, so the NADPH must be bought, and the oxidative pentose phosphate branch sells it at 2 NADPH per carbon released as CO₂ (week 10). Let n of the 4 NADPH come from that branch and let c be the CO₂ released to make them. Then nL = 2c and 6L = 6 − c, which gives L = 6/(6 + n/2).</p>
+<p><strong>One number, three ways.</strong> At n = 0, L = 1.000 mol/mol = <strong>0.811 g/g</strong>: NADPH is free. This is the carbon-only bound and it is not reachable, because the electrons are not free: glucose carries 24 electrons per mole and lysine 28 (degree of reduction, ammonia as the nitrogen source), so a mole of glucose cannot give a mole of lysine without an outside reductant, and glycolytic NADH can supply at most 2 of the 4 NADPH per lysine even with perfect transhydrogenation. A transhydrogenase moves electrons; it does not create them. So n ≥ 2 in any electron-balanced network. At n = 2, L = 6/7 = 0.857 mol/mol = <strong>0.696 g/g</strong>: the best case, with all glycolytic NADH converted to NADPH. It equals the electron cap 24/28 = 6/7 computed from the formulae alone, which is why n = 2 is the floor (ATP is not charged here). At n = 4, L = 3/4 = 0.750 mol/mol = <strong>0.609 g/g</strong> — and this is the ceiling the field usually quotes, stated as 0.75 mol lysine per mol glucose (doi:10.1126/science.1904627). Now place the measurement: 0.55 g/g is 68% of the carbon bound, 79% of the electron-balanced ceiling and 90% of the pentose-phosphate-only ceiling. The draft’s “roughly two thirds of theoretical” compares against the unreachable carbon bound; against the ceilings an electron balance allows it is 79–90%, which is the entire point of the exercise. One further measured constraint sharpens where on the curve a real strain sits: a genome-scale analysis found the network’s NADPH demand did not become critical for lysine production until yields exceeded 55% mol/mol (doi:10.1002/bit.22067) [model output], i.e. below about 0.45 g/g the cofactor is not the binding constraint at all and the curve above is not the operative ceiling.</p>
+<p><strong>How it fails.</strong> The accounting above is a ceiling and ceilings are not forecasts; it assumes no biomass, no maintenance, no by-product and no futile cycling, every one of which is false in a fermenter. It also hides a host assumption: the carbon balance used anaplerotic carboxylation of a C3 unit without saying which carboxylase, and week 11 showed that the choice between PEP carboxylase and pyruvate carboxylase changes the ATP ledger and, in a PTS host, the available PEP. And one claim in circulation is simply unreachable: no NADPH assumption can push lysine above 1.0 mol/mol on glucose, because 6 carbons enter, 6 leave in the product, and the pathway’s two CO₂ terms cancel — a yield above the carbon ceiling would require net CO₂ fixation, which needs reductant that glucose alone cannot supply without losing the carbon you are trying to keep. The electron balance is tighter still: 24 electrons per glucose against 28 per lysine caps the yield at 6/7 mol/mol, before any ATP is charged.</p>
+<p><strong>Links.</strong> Week 10 prices the NADPH; week 11 chooses the carboxylase; week 12 turns the released CO₂ and consumed NADPH into an oxygen demand; week 16 removes the no-biomass assumption; week 17 is where a measured yield and these ceilings are reconciled against a closed balance; week 52 converts the gap between 0.55 and the ceiling into money.</p>
 <p><strong>6. Where sulfur and one-carbon units come from, briefly</strong></p>
-<p>Sulfate assimilation is costly: reduction to sulfide consumes ATP for activation and several NADPH, which is why cysteine and methionine are among the most expensive amino acids and why methionine remains a hard industrial target. One-carbon units ride on tetrahydrofolate at several oxidation levels and feed purine synthesis, thymidylate, and methionine&#x27;s methyl group via S-adenosylmethionine. You need this only at the level of knowing that these are expensive and regulated — but if your product is a methylated natural product, SAM supply becomes a first-order design constraint and you should recognise it immediately.</p>
-<h3>Worked anchor</h3>
+<p>Sulfate assimilation is costly: reduction to sulfide consumes ATP for activation and several NADPH, which is why cysteine and methionine are among the most expensive amino acids and why methionine remains a hard industrial target. One-carbon units ride on tetrahydrofolate at several oxidation levels and feed purine synthesis, thymidylate, and methionine’s methyl group via S-adenosylmethionine. You need this only at the level of knowing that these are expensive and regulated — but if your product is a methylated natural product, SAM supply becomes a first-order design constraint and you should recognise it immediately.</p>
+<p><strong>Claim.</strong> The cost of sulfur is set by redox arithmetic and not by the length of the pathway, so it can be computed from the oxidation states alone and cannot be engineered away by shortening the route.</p>
+<p><strong>Mechanism.</strong> Sulfur in sulfate is at oxidation state +6 and in sulfide at −2, so delivering one sulfide requires eight electrons, four NADPH, whatever route is taken. The ATP is spent on activation rather than reduction: ATP sulfurylase condenses sulfate with ATP to give adenosine-5′-phosphosulfate and pyrophosphate, cleaving ATP to AMP, and APS kinase then phosphorylates it to PAPS at the cost of a second ATP. In a C. glutamicum lysine model the two legs are written as sulfate + 2 ATP + NADPH → sulfite (+ ADP + AMP) and sulfite + 3 NADPH → sulfide (doi:10.1186/1752-0509-3-120).</p>
+<p><strong>One number.</strong> Price that on week 8’s and week 10’s conventions. The ATP-to-AMP cleavage counts 2 ATP-equivalents and the ATP-to-ADP step counts 1, so activation costs 3 ATP-equivalents; the 4 NADPH at about 2 ATP-equivalents each cost 8; the total is about <strong>11 ATP-equivalents per sulfide delivered</strong>. Alanine, for contrast, costs one transamination and one NADPH, about 2 ATP-equivalents. A factor of five or six separates the cheapest amino acid from the sulfur step alone of the most expensive one, before any of cysteine’s or methionine’s carbon skeleton is paid for.</p>
+<p><strong>How it fails.</strong> The redox floor is fixed but the activation cost is not, and that is where the engineering lives. Organisms differ in whether they reduce APS directly or route through PAPS, and bypassing the PAPS step saves one ATP per sulfate; feeding thiosulfate instead of sulfate changes the arithmetic more sharply still, because its two sulfur atoms are already partly reduced and need eight electrons between them rather than sixteen. So “sulfur is expensive” is a statement about a medium and a host, not a constant, and a methionine process is partly a sulfur-source selection problem.</p>
+<p><strong>Links.</strong> Week 8 supplies the ATP-equivalent convention; week 10 supplies the NADPH price; week 16 needs the cysteine and methionine coefficients this costing produces; week 47 is where the sulfur source becomes a medium decision.</p>
+<h3 id="worked-anchor">Worked anchor</h3>
 <p>Cost phenylalanine from glucose, and see where the constraint sits.</p>
+<p><strong>Header.</strong> <em>Boundary:</em> one cell, carbon crossing the membrane in as glucose and out as phenylalanine and CO₂. <em>Time window:</em> none — this is a stoichiometric ceiling, not a rate, so the result is a ratio and carries no time. <em>Conserved quantities:</em> carbon atoms, and the phosphoryl group of PEP where transport consumes it. <em>Rate basis:</em> none; all quantities are per mole of glucose consumed. <em>Outputs:</em> carbon efficiency of the terminal route, and a molar and mass yield ceiling with and without PTS uptake.</p>
+<p><strong>Tagged givens.</strong> Glucose 6 C, molar mass 180.156 g/mol [constant]. Phenylalanine 9 C, molar mass 165.189 g/mol [constant]. Erythrose-4-phosphate 4 C, phosphoenolpyruvate 3 C [stoichiometry]. One CO₂ released at prephenate dehydratase [stoichiometry, given the route as drawn]. One PEP consumed per glucose imported by the phosphotransferase system [stoichiometry, given that mechanism; week 11].</p>
 <p>Precursors: erythrose-4-phosphate (C4) plus two phosphoenolpyruvate (C3 each) enter the shikimate pathway, giving chorismate, then prephenate, then phenylpyruvate, then transamination to phenylalanine (C9).</p>
 <p>Carbon: 4 + 3 + 3 = 10 carbons in, 9 in the product, so one CO₂ released at the prephenate dehydratase step. Carbon efficiency of the route itself is 90%.</p>
 <p>Now trace back to glucose. E4P comes from the non-oxidative pentose phosphate branch; PEP comes from glycolysis. If uptake is by the PTS, one PEP per glucose is consumed just to bring the sugar in — so the two PEP the pathway needs come at the expense of PEP that would otherwise be available, and the theoretical yield is roughly halved relative to a non-PTS strain. Published maxima are near 0.3 g/g with PTS and near 0.5 g/g with a permease-plus-glucokinase replacement, the difference being almost entirely this PEP accounting.</p>
-<p>The lesson is the one week 15 develops: for a PEP-derived product, the transporter is a stoichiometric decision, not a logistics detail. Before designing anything in the shikimate pathway, do this arithmetic — it tells you that the first intervention is at the membrane and the second is at transketolase, and only the third is in the pathway itself.</p>
+<p><strong>Steps with units.</strong> Without PTS, every carbon of the glucose is available to be arranged into the C4 and C3 units the pathway needs, so the ceiling is set by carbon alone: 6 C glucose⁻¹ ÷ 10 C phenylalanine⁻¹ = 3/5 = 0.600 mol mol⁻¹, which is 0.600 × 165.189/180.156 = <strong>0.550 g g⁻¹</strong>. With PTS and no route back from pyruvate, each imported glucose surrenders one of its two C3 units as pyruvate that can no longer re-enter as PEP, leaving 3 of the 6 carbons usable for the aromatic route: 3 ÷ 10 = 3/10 = 0.300 mol mol⁻¹ = <strong>0.275 g g⁻¹</strong>. The ratio of the two ceilings is exactly 2, which is the draft’s “roughly halved” made arithmetic.</p>
+<p><strong>Limit-bound check.</strong> Take the PTS case by a different route — count PEP rather than carbon. Glycolysis makes 2 PEP per glucose; transport consumes 1; so 1 PEP per glucose reaches the pathway, and the pathway needs 2 PEP per phenylalanine, giving 0.5 mol phenylalanine per mol glucose on the PEP balance alone. That is a <em>looser</em> bound than 0.300, which tells you PEP is not the only binding constraint in the PTS case — the E4P the pathway also needs must itself be built from hexose carbon, and taking it reduces the carbon available to make PEP. The carbon ledger already includes that coupling and the PEP ledger does not, so 0.300 is the correct ceiling and the agreement in direction is the check. Dimension check: both ledgers return mol mol⁻¹, a dimensionless ratio with no time in it ✓.</p>
+<p><strong>Against measurement.</strong> A <em>PTS</em>-inactivated <em>E. coli</em> with DAHP synthase, transketolase and chorismate mutase–prephenate dehydratase overexpressed reached 0.33 g phenylalanine per g glucose, reported as 60% of theoretical (doi:10.1186/1475-2859-6-30). Two things to notice. The implied theoretical in that paper, 0.33/0.60 = 0.55 g/g, is the non-PTS ceiling derived above, which is a useful independent arrival at the same number. And 0.33 g/g is <em>above</em> the PTS ceiling of 0.275 g/g, so the measurement alone shows that the PTS-with-no-recycling premise does not hold in that strain (the transporter replaced, or PEP otherwise recycled; the yield alone cannot tell which) — a yield cannot exceed a correctly derived ceiling for the architecture it was measured in.</p>
+<p>The lesson is the one week 15 develops: for a PEP-derived product, the transporter is a stoichiometric decision, not a logistics detail. Before designing anything in the shikimate pathway, do this arithmetic — it tells you that the first intervention is at the membrane and the second is at transketolase, and only the third is in the pathway itself. That ordering has been tested directly in both halves: selecting non-PTS glucose-uptake mutants and then amplifying transketolase raised carbon commitment to the aromatic pathway in <em>E. coli</em> (doi:10.1038/nbt0596-620), and the transketolase half is the limiting one, since PEP supply could not be exploited until E4P supply was raised first (doi:10.1128/aem.60.11.3903-3908.1994).</p>
 <p><strong>Assumptions behind this calculation</strong></p>
 <ul>
-<li>the shikimate route as drawn, one CO₂ at prephenate dehydratase</li>
-<li>uptake by the PTS, so one PEP is spent on transport</li>
-<li>no competing drain on E4P or PEP</li>
+<li><p>the shikimate route as drawn, one CO₂ at prephenate dehydratase</p></li>
+<li><p>uptake by the PTS, so one PEP is spent on transport</p></li>
+<li><p>no competing drain on E4P or PEP</p></li>
 </ul>
-<h3>Reading map</h3>
-<table><thead><tr><th>Source</th><th>Treatment</th><th>Why</th></tr></thead><tbody><tr><td>Berg Ch 24 §24.1–24.2</td><td>Read closely</td><td>Nitrogen fixation and assimilation. Read for the GDH versus GS-GOGAT comparison and its ATP cost; skip the nitrogenase mechanism, which this course never uses.</td></tr><tr><td>Berg Ch 24 §24.3</td><td>Read closely</td><td>The amino acid families. Build the tree on one page rooted at the twelve precursors — that page is the week&#x27;s deliverable and you will reuse it in weeks 16 and 42.</td></tr><tr><td>Berg Ch 24 §24.4</td><td>Read closely</td><td>Regulation of amino acid biosynthesis, including the three branch-point architectures. Short and directly actionable for strain design.</td></tr><tr><td>Berg Ch 25 §25.1–25.3</td><td>Skim</td><td>De novo purine and pyrimidine synthesis. Skim for the precursor demand and the cost per nucleotide; the step-by-step mechanism is not needed unless nucleotides are your product.</td></tr><tr><td>Berg Ch 25 §25.4–25.5</td><td>Skim</td><td>Salvage and regulation. Read the regulation of PRPP and the salvage logic; skip the clinical disorders.</td></tr><tr><td>Lee Ch 12 §12.4.1.1–12.4.1.2</td><td>Read closely</td><td>The week&#x27;s content applied to real industrial strains, generation by generation. The best illustration in your stack of what feedback-resistant design actually involves.</td></tr><tr><td>Berg Ch 23</td><td>Skip</td><td>Amino acid catabolism and the urea cycle. Mammalian nitrogen disposal is not used anywhere in this course.</td></tr></tbody></table>
-<h3>Common misconceptions</h3>
+<p><strong>What this does not establish.</strong> It does not establish that a non-PTS strain will out-produce a PTS strain, because removing the PTS lowers glucose uptake rate and growth rate, and a process is paid in productivity as well as yield. It does not establish anything about titer or about the pathway enzymes’ capacity. And it does not establish which non-PTS route is best: a galactose permease is a proton symporter and so spends part of an ATP per glucose, while a facilitator plus glucokinase spends one ATP directly — different ledgers, neither free.</p>
+<h3 id="common-misconceptions">Common misconceptions</h3>
 <ul>
-<li>That deleting a feedback-inhibited enzyme relieves the inhibition. It removes the enzyme; you need an allele that still catalyses but no longer binds the effector, which is a point mutation in the allosteric site rather than a knockout.</li>
-<li>That all amino acids cost about the same. Cysteine, methionine, tryptophan and histidine are several times more expensive per mole than alanine or glycine, which matters when a product or a medium is dominated by one of them.</li>
-<li>That NADPH demand for an amino acid is a fixed number. It depends on which route the organism uses and on whether the dehydrogenases are NAD or NADP dependent, which differs between hosts.</li>
+<li>That deleting a feedback-inhibited enzyme relieves the inhibition. It removes the enzyme; you need an allele that still catalyses but no longer binds the effector, which is a point mutation in the allosteric site rather than a knockout.
+<ul>
+<li><em>Why attractive:</em> deletion is the operation the toolbox makes easiest, and “remove the regulation” and “remove the regulated thing” sound like the same sentence.</li>
+<li><em>Correction:</em> the committed step is also the step that makes the product, so deleting it removes the pathway. What you want is a protein that has lost one binding site and kept another, which is why the industrially useful aspartokinase alleles are substitutions such as the <em>C. glutamicum</em> S301F, whose structure shows it failing to stabilise the closed inhibitory form while still binding both effectors (doi:10.1074/jbc.M110.111153).</li>
+<li><em>Distinguishing observation:</em> assay the purified enzyme for activity in the presence and absence of the end product. Expected pattern [causal hypothesis]: a resistant allele retains most of its activity at inhibitory effector concentrations; a deletion has no activity at any concentration.</li>
+</ul></li>
+<li>That all amino acids cost about the same. Cysteine, methionine, tryptophan and histidine are several times more expensive per mole than alanine or glycine, which matters when a product or a medium is dominated by one of them.
+<ul>
+<li><em>Why attractive:</em> they appear as equivalent letters in a sequence and as equivalent line items in a medium recipe, and a biomass equation written in mol/gDW makes them look interchangeable.</li>
+<li><em>Correction:</em> the costs differ by the chemistry each one needs. Alanine is a transamination onto pyruvate; cysteine additionally needs eight electrons delivered to sulfur and three ATP-equivalents of activation, about 11 ATP-equivalents for the sulfur alone as computed in idea 6; histidine consumes PRPP and an ATP that ends up partly in the product’s ring.</li>
+<li><em>Distinguishing observation:</em> compare growth yield on a minimal medium with the same medium supplemented with the expensive amino acid. Expected pattern [causal hypothesis]: the cheap ones give almost no biomass benefit when supplied; the expensive ones should measurably spare carbon and energy.</li>
+</ul></li>
+<li>That NADPH demand for an amino acid is a fixed number. It depends on which route the organism uses and on whether the dehydrogenases are NAD or NADP dependent, which differs between hosts.
+<ul>
+<li><em>Why attractive:</em> textbooks print one pathway per product, with one cofactor per step, and a stoichiometric coefficient looks like a property of the molecule rather than of the host.</li>
+<li><em>Correction:</em> the lysine branch alone runs by two routes in <em>C. glutamicum</em> with different ledgers (doi:10.1002/bit.22067) [model output], and a transhydrogenase anywhere in the network changes how much of the demand has to be met by the oxidative branch at all — which is the parameter n of idea 5, and moving it from 4 to 2 moves the ceiling from 0.609 to 0.696 g/g (n below 2 would violate the electron balance).</li>
+<li><em>Distinguishing observation:</em> ¹³C flux analysis with a position-specific tracer, which measures the split between glycolysis and the oxidative branch and therefore the NADPH actually supplied, rather than an enzyme assay or an annotation.</li>
+</ul></li>
+<li>That the three branch-point architectures are a taxonomy to memorise rather than a design input. Which one a host uses changes the number of edits your design needs and whether a deletion is any use at all.
+<ul>
+<li><em>Why attractive:</em> they are introduced as a list of three names with one organism’s example each, in a chapter about regulation rather than a chapter about strain construction, so they read as classification.</li>
+<li><em>Correction:</em> the architecture is the specification for the intervention, as figure 14.3 sets out. <em>E. coli</em>’s three aspartokinases mean three separate problems; <em>C. glutamicum</em>’s single concertedly inhibited aspartokinase means one protein and one substitution, which is a substantial part of why the industrial lysine host is the corynebacterium and not the enterobacterium.</li>
+<li><em>Distinguishing observation:</em> count the isozymes in the host’s annotation, then confirm by inhibiting the purified enzyme with each end product singly and in combination — single-effector inhibition of separate proteins and all-effectors-together inhibition of one protein are different experiments with different answers.</li>
+</ul></li>
+<li>That a theoretical yield is a property of a product. It is a property of a product, a substrate, a host’s reaction set and an explicit list of assumptions, and quoting it without the list is an error rather than a shorthand.
+<ul>
+<li><em>Why attractive:</em> “theoretical” sounds like it means “assumption-free”, and the figure is usually printed as a single number in an introduction, often without the derivation.</li>
+<li><em>Correction:</em> lysine on glucose has a ladder of ceilings — 0.811 (a carbon bound that the electron balance forbids), 0.696 and 0.609 g/g — which differ only in where the NADPH is assumed to come from, so a strain at 0.55 g/g is at 79% or 90% of the defensible ceilings (68% of the carbon bound) depending on a sentence nobody wrote down. The same applies to phenylalanine, where the transporter choice moves the ceiling by a factor of two.</li>
+<li><em>Distinguishing observation:</em> ask for the balance, not the number. A ceiling you can reproduce from a stated carbon and cofactor balance is usable; one you cannot is a citation, not a constraint.</li>
+</ul></li>
+<li>That because de novo nucleotide synthesis is expensive, the cell relies on salvage. Salvage exists because bases are available in most environments, not because the de novo route is unaffordable, and in a defined medium there is nothing to salvage.
+<ul>
+<li><em>Why attractive:</em> the cost estimate is genuinely large, salvage pathways are genuinely short, and the two facts invite a causal story that runs the wrong way.</li>
+<li><em>Correction:</em> a culture on glucose and ammonium makes every nucleotide de novo and grows at close to its maximum rate, so the de novo route is clearly affordable. The pathway’s real industrial significance is as a shared-precursor constraint: a single PRPP-synthetase lesion creates simultaneous requirements for purines, pyrimidines, histidine, tryptophan and nicotinamide nucleotide (doi:10.1128/jb.170.3.1148-1152.1988), which is the node to worry about, not the salvage route.</li>
+<li><em>Distinguishing observation:</em> grow the strain in a defined medium with and without a base supplement. If salvage were load-bearing the supplement would raise the growth rate substantially; on glucose–ammonium it is expected not to [causal hypothesis, to be confirmed by the experiment].</li>
+</ul></li>
 </ul>
-<h3>Check yourself before moving on</h3>
+<h3 id="check-yourself-before-moving-on">Check yourself before moving on</h3>
 <p><strong>Q.</strong> Compare GDH and GS-GOGAT for ammonium assimilation, and say when each is used.</p>
-<p><strong>A.</strong> GDH aminates 2-oxoglutarate with NADPH, costing no ATP, but has a high Km for ammonium, so it operates when nitrogen is abundant. GS-GOGAT costs one additional ATP per ammonium — glutamine synthetase consumes it — but has a much lower Km, so it operates under nitrogen limitation. The cell therefore pays one ATP for affinity, which is a recurring pattern. In a defined medium with excess ammonium, expect GDH to dominate; in a fed-batch running nitrogen-limited, expect the GS-GOGAT route and the associated extra ATP demand to appear in your energy balance.</p>
+<p><strong>A.</strong> GDH aminates 2-oxoglutarate with NADPH, costing no ATP, but has a high Km for ammonium, so it operates when nitrogen is abundant. GS-GOGAT costs one additional ATP per ammonium — glutamine synthetase consumes it — but has a much lower Km, so it operates under nitrogen limitation. The cell therefore pays one ATP for affinity, which is a recurring pattern. In a defined medium with excess ammonium, expect GDH to dominate; in a fed-batch running nitrogen-limited, expect the GS-GOGAT route and the associated extra ATP demand to appear in your energy balance. <em>Likeliest wrong answer:</em> that the two routes make different products, or that GS-GOGAT exists to make glutamine for protein synthesis. Both routes have the same net product, glutamate; glutamine synthetase’s role here is to activate ammonium at low concentration, and treating the glutamine as the point of the pathway loses the one ATP that is the whole difference.</p>
 <p><strong>Q.</strong> Name the precursors of the aromatic amino acids and state the two interventions this implies before any shikimate pathway change.</p>
-<p><strong>A.</strong> Erythrose-4-phosphate and phosphoenolpyruvate. First, raise E4P supply by overexpressing transketolase, and possibly transaldolase, since the non-oxidative pentose phosphate branch is the only source and it usually limits before the shikimate enzymes do. Second, raise PEP availability by replacing PTS uptake with a permease plus glucokinase, or by attenuating pyruvate kinase, since PTS consumes one PEP per glucose imported. Only after those does amplifying the shikimate pathway itself pay.</p>
+<p><strong>A.</strong> Erythrose-4-phosphate and phosphoenolpyruvate. First, raise E4P supply by overexpressing transketolase, and possibly transaldolase, since the non-oxidative pentose phosphate branch is the only source and it usually limits before the shikimate enzymes do. Second, raise PEP availability by replacing PTS uptake with a permease plus glucokinase, or by attenuating pyruvate kinase, since PTS consumes one PEP per glucose imported. Only after those does amplifying the shikimate pathway itself pay. <em>Likeliest wrong answer:</em> reversing the order and raising PEP first. Overexpressing PEP synthase without transketolase produced no yield gain, because E4P is the first limiting metabolite (doi:10.1128/aem.60.11.3903-3908.1994); an intervention aimed at the second constraint while the first is still binding returns nothing, which is a general lesson and not an aromatic-pathway quirk.</p>
 <p><strong>Q.</strong> Best lysine strains reach about 0.55 g/g against a theoretical near 0.81 g/g. Where does the missing third go?</p>
-<p><strong>A.</strong> Biomass, which must be made and carries carbon away from product; maintenance, which consumes substrate at no product yield and dominates at low growth rate; by-products such as organic acids and trehalose; and carbon lost as CO₂ supplying the 4 NADPH per lysine through the oxidative pentose phosphate pathway — roughly two carbons per lysine if that is the sole NADPH route. The last item is why later strain generations targeted NADPH supply and anaplerosis rather than the lysine pathway itself.</p>
-<hr>
-
-<section class="study-transfer" aria-label="Week 14 application and teach-back">
-<h3>Apply it to your fermentation experience</h3>
+<p><strong>A.</strong> Biomass, which must be made and carries carbon away from product; maintenance, which consumes substrate at no product yield and dominates at low growth rate; by-products such as organic acids and trehalose; and carbon lost as CO₂ supplying the 4 NADPH per lysine through the oxidative pentose phosphate pathway — roughly two carbons per lysine if that is the sole NADPH route. The last item is why later strain generations targeted NADPH supply and anaplerosis rather than the lysine pathway itself. Note that the last item is <em>also</em> already inside the more commonly quoted ceiling of 0.609 g/g, against which 0.55 g/g is 90% rather than two thirds; the question as posed uses the carbon-only ceiling of 0.81 g/g, so the NADPH carbon is still in the gap being accounted for. That carbon-only figure is not reachable (the electron balance caps lysine at 0.696 g/g), so the “missing third” overstates what is recoverable: the gap to 0.696 g/g is about 21%. <em>Likeliest wrong answer:</em> attributing the gap mainly to the lysine pathway’s own enzyme capacity. In the strain lineages that have been analysed by flux analysis the terminal pathway was not the limit; precursor supply, cofactor supply and the carbon drained to biomass were.</p>
+<p><strong>Q.</strong> A colleague proposes deleting the threonine pathway in a lysine strain to stop threonine from inhibiting aspartokinase. In <em>E. coli</em> and in <em>C. glutamicum</em> separately, say what this would achieve.</p>
+<p><strong>A.</strong> In <em>E. coli</em>, aspartokinase is three isozymes, each reading a different end product, so removing threonine relieves only the copies that threonine inhibits and leaves the lysine-sensitive copy inhibited by the product you are trying to accumulate; the proposal addresses the wrong controller. In <em>C. glutamicum</em> there is a single aspartokinase under concerted inhibition by lysine <em>and</em> threonine together, so lowering threonine genuinely does relieve inhibition — the AND is unsatisfied — but it also makes the strain a threonine auxotroph, which means feeding threonine for the whole fermentation, and the cheaper solution is the point substitution that breaks the inhibitory conformation while leaving the pathway intact. <em>Likeliest wrong answer:</em> that it works in both hosts because threonine is an inhibitor in both. The inhibitor list is the same; the logic connecting the inhibitors to the active site is not, and the logic is what decides.</p>
+<p><strong>Q.</strong> <em>Interview style.</em> Estimate the extra ATP burden a cell carries if every nitrogen atom in its biomass is assimilated through GS-GOGAT rather than GDH, per gram of dry cells, and say whether you would keep that term in an energy balance.</p>
+<p><strong>A.</strong> Biomass is roughly 12% nitrogen by weight [OoM], so a gram of dry cells holds about 0.12/14 mol = 8.6 mmol of assimilated nitrogen, and GS-GOGAT costs one extra ATP each, giving about 8.6 mmol extra ATP per gDW. Compare that with the growth-associated ATP demand: the context pack’s Fermi drill uses about 55 mmol ATP per gDW, giving 8.6/55 ≈ 16%, and a figure of a few hundred mmol per gDW would give about 4% [OoM], so the term is roughly 4–16% — large enough to keep in a balance you intend to reconcile against measured data, and worth a line even in a feasibility check. State which assumption you made about nitrogen content and which about the assimilation route, because the second one is a range rather than a value. <em>Likeliest wrong answer:</em> quoting a number without noticing it is a bound. The real cell runs a mixture, so the honest result is “between 0 and about 8.6 mmol/gDW”, and giving a single figure overstates what the estimate can support.</p>
+<p><strong>Q.</strong> <em>Interview style.</em> You are handed a strain producing an aromatic product at 0.40 g/g on glucose and told the host is a wild-type-uptake <em>E. coli</em>. What would you measure to decide whether that claim is self-consistent?</p>
+<p><strong>A.</strong> Start with the ceiling, not the measurement. With PTS uptake and no recycling of the pyruvate transport leaves behind, the carbon ledger caps an aromatic product of this type near 0.275 g/g for phenylalanine, so 0.40 g/g is above the ceiling and at least one stated premise is wrong. Then measure to find which: ¹³C labelling or an uptake assay to establish whether glucose actually enters by the PTS, a check for PEP synthase activity or pyruvate-kinase attenuation that would return the lost C3 unit to PEP, a closed carbon balance to confirm the yield is on consumed rather than charged glucose, and confirmation of what the product actually is, since a shorter aromatic such as shikimate has a different carbon demand and therefore a different ceiling. <em>Likeliest wrong answer:</em> accepting the number and designing an explanation for it. A yield above a correctly derived ceiling for the stated architecture is a flag on the premises, and the productive move is to audit the premises rather than to invent a mechanism that would permit the number.</p>
+<hr />
+<h3 id="apply-it-to-your-fermentation-experience">Apply it to your fermentation experience</h3>
 <p><strong>Transfer prompt.</strong> For cassava carbon entering biomass, identify precursor requirements that compete with product formation. Which measured yield or growth data could reveal that competition?</p>
-<p class="meta">Use your actual thesis methods and results where you remember them. Mark missing information as unknown; do not assume the organisms were co-cultured, that a metabolite was measured, or that a proposed mechanism was demonstrated.</p>
-<h3>Teach it back</h3>
-<p>Explain the week's concept from memory, work one number, and name one boundary. Then use the <a href="teach-back.html">five-minute teach-back protocol</a> and log it in the tracker.</p>
-</section>
-<nav class="weeknav" aria-label="Week navigation"><a href="week-13.html">&#8592; Week 13</a><a class="idx" href="index.html">Lecture index</a><a class="idx" href="case-study.html">Case study</a><a href="week-15.html">Week 15 &#8594;</a></nav>
-</main>
-<footer class="docfoot"><a href="../metabolic-engineering-tracker.html">&#8592; Course tracker</a><span>Metabolic engineering &middot; 55 weeks</span></footer>
-<script>
-(function(){var root=document.documentElement,key="me.theme";var bs=Array.prototype.slice.call(document.querySelectorAll(".appearance button"));
-function paint(v){bs.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-appearance")===v?"true":"false");});if(v==="auto")root.removeAttribute("data-theme");else root.setAttribute("data-theme",v);}
-var saved="auto";try{saved=localStorage.getItem(key)||"auto";}catch(e){}
-bs.forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-appearance");paint(v);try{localStorage.setItem(key,v);}catch(e){}});});paint(saved);})();
-</script>
+<p>Use your actual thesis methods and results where you remember them. Mark missing information as unknown; do not assume the organisms were co-cultured, that a metabolite was measured, or that a proposed mechanism was demonstrated.</p>
+<p>Three handholds for the write-up, each of which should end in an “unknown” if the thesis did not measure it. First, the carbon entering biomass is carbon that left the precursor pool, so the competition is quantitative and the quantity you need is a biomass yield on consumed sugar — not a cell count, which is what the counts for <em>L. plantarum</em> and <em>B. subtilis</em> give, and not a gravimetric fungal measure, which is a different basis again. Converting counts to carbon requires a cell mass per cell and a carbon content per mass, both of which are unknown for these organisms in this reactor. Second, the one precursor-level competition the thesis’s data could in principle bear on is acid formation against biomass: broth pH was measured, so the direction of the pH change is known (not, by itself, acid accumulation: buffering, cyanide and ammonia also move pH), but pH alone identifies neither which acids nor their rates, and without acid identities you cannot say which node of figure 14.2 was drained. Third, the flour-side measurements — 35% yield, 13% moisture, 10.4% swelling power, 83.5% whiteness — are product-quality outcomes of the retting process and not metabolic yields; nothing in them constrains a precursor balance, and writing them into one would be the level-confusion the case study warns against. State the water-to-substrate basis you adopt before you compute anything, since the thesis’s 7:1 and 1:7 notations and the methods table’s conflicting label are unresolved.</p>
+<h3 id="teach-it-back">Teach it back</h3>
+<p>Explain the week’s concept from memory, work one number, and name one boundary. Then use the five-minute teach-back protocol and log it in the tracker.</p>
+<p>A good run of this week sounds like: the twelve precursors and which families hang off which; the sentence that a theoretical yield is a property of a stated balance and not of a molecule; the lysine ladder worked from the two balances without notes, landing on 0.750 mol/mol with all four NADPH from the oxidative branch; and the boundary that every ceiling in this module assumes no biomass, no maintenance and no by-product, so none of them is a forecast. If you cannot reconstruct the two balances that give 6/(6 + n/2), that is the part to do again, because every other number this week depends on the same two-balance move.</p>
+<hr />
+<h3 id="worked-examples">Worked examples</h3>
+<p><strong>WE-1. The three lysine ceilings, and what each one assumes.</strong> <em>Boundary:</em> one cell, glucose in, lysine and CO₂ out, no biomass. <em>Time window:</em> none; a ratio. <em>Conserved quantities:</em> carbon, and NADPH as a balanced currency. <em>Rate basis:</em> per mole glucose. <em>Outputs:</em> three molar and mass yield ceilings, and the measured strain’s position against each.</p>
+<p><em>Tagged givens.</em> Glucose 6 C, 180.156 g/mol [constant]. Lysine 6 C, 146.188 g/mol [constant]. Lysine synthesis from oxaloacetate and pyruvate consumes 4 NADPH [stoichiometry, given the dehydrogenase route]. Anaplerosis fixes 1 CO₂; diaminopimelate decarboxylase releases 1 CO₂ [stoichiometry, given those mechanisms]. Oxidative pentose phosphate branch with recycling yields 2 NADPH per carbon released as CO₂ [derived, week 10]. Degrees of reduction with ammonia as the nitrogen source: glucose 24, lysine 28, CO₂ 0 electrons per mole [derived from the formulae].</p>
+<p><em>Steps.</em> Let L = mol lysine per mol glucose, n = NADPH per lysine taken from the oxidative branch, c = mol CO₂ released per mol glucose to make it. Carbon: the two pathway CO₂ terms cancel, so lysine consumes 6 C and the balance is 6L = 6 − c (mol C per mol glucose). NADPH: nL = 2c (mol NADPH per mol glucose). Eliminate c: 6L = 6 − nL/2, so L(6 + n/2) = 6 and L = 6/(6 + n/2). Evaluate: n = 0 gives L = 1.000 mol/mol and 1.000 × 146.188/180.156 = 0.811 g/g; n = 2 gives 6/7 = 0.857 mol/mol = 0.696 g/g; n = 4 gives 3/4 = 0.750 mol/mol = 0.609 g/g.</p>
+<p><em>Rearrangement check (same two balances, written per lysine).</em> Rebuild the n = 4 case as a flat carbon ledger with no algebra: each lysine needs 4 NADPH, which costs 2 CO₂ at 2 NADPH per carbon, so each lysine consumes 6 C in the product plus 2 C burnt for cofactor = 8 C; one glucose supplies 6 C; 6/8 = 0.750 mol/mol ✓. The n = 2 case the same way: 6 + 1 = 7 C per lysine, 6/7 = 0.857 ✓. Dimension check: every term is mol C per mol glucose or mol NADPH per mol glucose, and L is dimensionless ✓. Limiting case: as n → 0 the NADPH balance drops out and L → 1, the pure carbon ceiling, which is the right limit for a cofactor that costs nothing ✓ — but a free cofactor is not physical. <em>Independent check (electron balance).</em> Degrees of reduction: glucose 24, lysine 28, CO₂ 0, so L ≤ 24/28 = 6/7 = 0.857 mol/mol, which equals the n = 2 value and excludes n = 0 (1.000) ✓.</p>
+<p><em>Position the measurement.</em> The best published genome-defined strain reached 0.55 g/g (doi:10.1016/j.ymben.2011.01.003), which is 0.55 × 180.156/146.188 = 0.678 mol/mol, and therefore 68%, 79% or 90% of the ceiling for n = 0, 2, 4 respectively (68% is against the carbon bound, which the electron check excludes).</p>
+<p><em>Assumptions.</em> No biomass, no maintenance, no by-product, no futile cycling; the dehydrogenase route for lysine; carboxylation of a C3 unit without specifying the carboxylase; NADPH priced only in carbon, not in the ATP the oxidative branch’s recycling also moves; n &lt; 2 is excluded by the electron balance, so n = 0 is shown only as the carbon bound.</p>
+<p><em>What this does not establish.</em> Which ceiling a given strain is actually working against — that is an empirical question about its cofactor supply, and below roughly 55% molar yield the NADPH demand is reportedly not the binding constraint at all (doi:10.1002/bit.22067) [model output]. It also does not establish that the gap to any ceiling is recoverable, since biomass and maintenance are not optional.</p>
+<p><strong>WE-2. A reasoning case: reading an architecture off three observations.</strong> No arithmetic; the skill is inference from an inhibition pattern to an intervention. <em>Boundary:</em> one purified first-step enzyme preparation from an unnamed host, plus its genome annotation. <em>Outputs:</em> which architecture, and the first edit.</p>
+<p><em>The data, as [scenario] rather than measurement.</em> (i) The annotation shows one gene for the committed enzyme. (ii) Each end product alone, at physiological concentration, inhibits the purified enzyme by about 15%. (iii) All three together inhibit it by about 80%.</p>
+<p><em>Reasoning.</em> Start by excluding. Isozymes are excluded by (i): one gene, one protein, so the logic cannot be distributed across copies. Between the two remaining architectures, the discriminating observation is the relationship between the single-effector and the combined effect. Pure concerted inhibition predicts essentially no inhibition by any product alone, because the closed form is not stabilised until the sites are jointly occupied; what (ii) shows instead is a real but small effect from each. Cumulative inhibition predicts exactly that pattern — partial inhibition by each, compounding when several are present. Check the compounding quantitatively: three independent partial inhibitors each leaving 85% activity would leave 0.85³ = 61% activity, i.e. 39% inhibition, which is well short of the observed 80%, so the effects are not independent and multiplicative either. The pattern sits between cumulative and concerted: partial single-effector inhibition with strong positive interaction between sites. <em>First edit:</em> not a deletion of any product route — (iii) shows that most of the damage needs the combination, and the one-product-removed state, the one a deletion would create, is unmeasured here, so a deletion cannot be shown to help; (ii) covers only the state with two products removed, where about 15% inhibition remains. The edit is in the effector site or the subunit interface that couples the sites, screened for retained catalytic activity.</p>
+<p><em>Assumptions.</em> That the purified enzyme’s inhibition pattern reflects the intracellular one, which requires the assay’s effector concentrations to be near the intracellular pools — unknown unless the pools were measured; and that there is no second, unannotated copy, which the annotation alone cannot establish (week 19).</p>
+<p><em>What this does not establish.</em> The structural basis of the interaction between sites, which needs a structure or a binding study rather than a kinetic assay — the distinction week 6 makes between MWC and KNF from kinetics alone applies here unchanged.</p>
+<h3 id="problem-set">Problem set</h3>
+<p><strong>P1 (numeric).</strong> Cost tryptophan from glucose on carbon alone, assuming the route via chorismate consumes one erythrose-4-phosphate, two phosphoenolpyruvate and one PRPP-derived ribose unit (take the ribose as 5 C from ribose-5-phosphate), that serine (3 C) donates the side chain while indole-3-glycerol phosphate formation releases one CO₂ and the tryptophan synthase reaction releases a 3-carbon glyceraldehyde-3-phosphate back to metabolism, and that tryptophan is C11. State the carbon ledger and the resulting molar and mass yield ceiling for a non-PTS host. Tryptophan molar mass 204.23 g/mol.</p>
+<p><strong>P2 (design).</strong> You are asked to raise methionine production in <em>C. glutamicum</em>. Using the gating order stated here (it is not in the context pack) — stoichiometry and thermodynamics, then catalysis, then resources, then transport and tolerance, then industrial constraints — identify at which gate methionine’s difficulty principally sits, and propose two interventions that act at that gate and one that does not but is commonly proposed anyway. Say for each what measurement would show it had worked.</p>
+<p><strong>P3 (critique).</strong> A manuscript reports a lysine yield of 0.72 g/g from glucose in an engineered <em>C. glutamicum</em>, describes it as “88% of the theoretical maximum”, and cites a single review for the theoretical figure. Write the three questions you would put to the authors, in the order you would ask them, and say what answer to the first would end the review.</p>
+<hr />
+<h4 id="worked-solutions">Worked solutions</h4>
+<p><strong>S1.</strong> Carbon in: E4P 4 + 2 PEP at 3 each = 6, ribose unit 5, serine 3 = 18 C. Carbon out other than product: one CO₂ at indole-3-glycerol phosphate formation = 1 C, and one G3P returned to metabolism = 3 C, which is recovered carbon rather than lost carbon and so should not be charged against the product. Product: 11 C. Check the ledger: 18 C in = 11 C product + 1 C as CO₂ + 3 C returned as G3P = 15 C, leaving 3 C unaccounted, which signals that the premise list is incomplete as given. The missing 3 C is the pyruvate released when anthranilate synthase converts chorismate to anthranilate; with it the ledger closes, 18 C in = 11 + 1 + 3 + 3 = 18 C out. Resolve it by charging the route only for net consumption: net carbon consumed per tryptophan = 11 (product) + 1 (CO₂) = 12 C, with serine’s 3 C balanced by the G3P returned and the pyruvate returned to metabolism. Ceiling for a non-PTS host on carbon alone: 6 C per glucose ÷ 12 C per tryptophan = 0.500 mol/mol, which is 0.500 × 204.23/180.156 = <strong>0.567 g/g</strong>. <em>Independent check:</em> tryptophan is 11/12 = 92% carbon-efficient on its own route, close to phenylalanine’s 90%, and its molar ceiling (0.500) is below phenylalanine’s (0.600) because it is a bigger molecule — both relations are the right way round ✓. <em>Note on the exercise:</em> the inconsistent first ledger is the point. A precursor list assembled from a pathway map without tracking what is returned will not close, and noticing that it does not close is the skill; the published ceilings for tryptophan are correspondingly sensitive to whether the G3P is credited back.</p>
+<p><strong>S2.</strong> The difficulty sits at the <strong>resources</strong> gate, not at stoichiometry, catalysis or transport. Methionine’s carbon skeleton is an ordinary aspartate-family route and its enzymes are not unusually poor; what makes it hard is that each molecule needs eight electrons delivered to sulfur, about 11 ATP-equivalents for the sulfate leg alone as costed in idea 6, <em>and</em> a one-carbon unit delivered through tetrahydrofolate for the methyl group — three separate cofactor economies at once. Two interventions at that gate: change the sulfur source from sulfate to thiosulfate, which halves the electron demand per sulfur atom delivered because the sulfur is already partly reduced; and raise NADPH supply, by the same oxidative-branch and transhydrogenase levers week 10 priced, since the sulfur leg is a four-NADPH-per-sulfide load on top of the pathway’s own. Measurements that would show these worked: a closed sulfur balance plus yield on consumed sulfur source for the first, and a ¹³C flux measurement of the oxidative branch split together with yield for the second — in both cases yield alone is insufficient, because a yield change does not say which constraint moved. One intervention commonly proposed that does <em>not</em> act at this gate: deregulating or overexpressing the terminal methionine pathway enzymes. That is a catalysis-gate move, and the gating order says it returns nothing while a resource gate upstream is still binding — the same error as raising PEP before E4P in the aromatic case.</p>
+<p><strong>S3.</strong> <em>First question:</em> what carbon and cofactor balance produces the theoretical figure you divided by, and specifically how many of the four NADPH per lysine does it charge to the oxidative pentose phosphate branch? 0.72/0.88 = 0.818 g/g, which is the carbon-only ceiling of 0.811 g/g to within rounding — so the manuscript is comparing a measured yield against a ceiling that assumes NADPH is free. Against the ceiling most of the field quotes, 0.609 g/g, a yield of 0.72 g/g is <strong>above</strong> the ceiling — and above the 0.696 g/g electron-balance bound too — and that is what would end the review: either the yield is wrong, or the strain has an NADPH route the balance does not contain, and either way the claim as written is unsupported. <em>Second question:</em> on what basis is the yield computed — consumed glucose or charged glucose, and over what interval, with the carbon balance closing to what percentage? A 0.72 g/g on charged glucose in a fed-batch with residual sugar is a different quantity from a yield on consumed sugar. <em>Third question:</em> what is the by-product and biomass carbon, so that the balance can be closed independently of the yield claim? <em>Order matters:</em> the first question is asked first because the answer can make the other two unnecessary, and because it is the one the authors can answer from their own text.</p>
+<h3 id="frontier">Frontier</h3>
+<p><strong>One open problem this week makes sharp.</strong> Theoretical yields for amino acids are computed from a stoichiometric reaction set, but the thing that actually binds in a high-yielding strain is cofactor <em>and</em> proteome allocation simultaneously, and I am not aware of a settled way to state a ceiling that includes both [verify against the literature]. The lysine ladder in idea 5 shows the problem in miniature: the carbon-only bound is unreachable and the all-NADPH-from-oxidative-branch ceiling is pessimistic for any strain with a transhydrogenase, so the honest statement is an interval (0.609 to 0.696 g/g here), not a single number, and single numbers are what most papers quote [verify against the literature]. The open question is whether a proteome-constrained ceiling — one that prices the enzyme mass needed to carry each cofactor-supply route — collapses that interval to something narrow enough to design against. Week 31 supplies the machinery; whether it supplies the answer is, as far as I know, unsettled [verify].</p>
+<p><strong>One source to critique.</strong> Becker, Zelder, Häfner, Schröder and Wittmann, <em>Metabolic Engineering</em> 13:159–168 (2011), doi:10.1016/j.ymben.2011.01.003 — the twelve-edit, 0.55 g/g lysine strain. Four questions to take to it:</p>
+<ol type="1">
+<li><em>Claim level.</em> For each of the twelve changes, is the paper claiming that the edit caused the yield gain, that it was necessary, or only that the final strain containing it performs as reported? Which of the twelve are supported by a single-edit comparison in an otherwise identical background, and which are only present in the final combination?</li>
+<li><em>Missing controls.</em> Is there a strain with the feedback-resistant aspartokinase alone, and one with every edit except it? Without both, the architecture argument of idea 3 is plausible rather than demonstrated for this lineage.</li>
+<li><em>Decisive number.</em> What theoretical maximum do the authors compare 0.55 g/g against, and what balance generates it? Reproduce their percentage from your own ledger in WE-1 and see which n it implies about their assumed NADPH supply.</li>
+<li><em>Test.</em> What experiment would distinguish “the edits raised the ceiling the strain was working against” from “the edits moved the strain closer to a ceiling that was always there”? A ¹³C flux measurement of the oxidative-branch split before and after is the obvious candidate; ask whether it was done and at which strain generations.</li>
+</ol>
+<p><strong>One-sentence PhD aim building on this week.</strong> To determine, for one amino acid in one host, whether a proteome-constrained ceiling that prices the enzyme mass of each NADPH-supply route predicts the attainable yield more accurately than the stoichiometric ceiling does, using matched strains that differ only in their cofactor-supply route.</p>
+<h3 id="retrieval">Retrieval</h3>
+<p>All three target weeks exist, so no substitution from the bioprocess background is needed and none is made.</p>
+<p><strong>R1 (Week 13, N−1).</strong> Week 13 showed that a fermentative product spectrum which fails to close on both carbon and available electrons tells you a stream is missing rather than giving you a rate, because the same balance that computes an oxygen demand aerobically becomes a constraint anaerobically. This week’s ceilings are built from a carbon balance and a cofactor balance. State what the two weeks’ balances have in common and what is different about the role the residual plays.</p>
+<blockquote>
+<p>Both weeks run conservation statements with one unknown fewer than the number of equations, and read the leftover. The difference is what the leftover means. In week 13 the residual is evidence about the <em>world</em>: the products are measured, the balance does not close, so a stream exists that was not measured, and the right response is to go and measure gas. In week 14 the residual is a <em>design budget</em>: nothing is measured, the carbon balance closes by construction (the electron balance, as idea 5 now shows, has to be checked separately), and what is left over after the product is paid for is the carbon available for biomass, maintenance and by-product. Week 13’s non-closure is a fault to be found; week 14’s gap between 0.55 and 0.609 g/g is a quantity to be allocated. Two specifics carry across intact. CO₂ carries carbon but no available electrons, which is exactly why the oxidative pentose phosphate branch can sell NADPH only by releasing carbon — week 10’s price and week 13’s independence of the two closures are the same fact seen twice. And the warning transfers: week 13’s “a spectrum without gas cannot be balanced” is this week’s “a ceiling without a stated cofactor source is not a number”, both being failures to enumerate a sink. One thing shared by both weeks (unlike week 12’s rate balances): both week 13’s product-spectrum balances and week 14’s yield ceilings are written per mole of glucose and carry no time, so neither can tell you a productivity — which is why the 0.55 g/g strain’s 4.0 g/L/h is a separate fact that no ceiling here constrains.</p>
+</blockquote>
+<p><strong>R2 (Week 11, N−3).</strong> Week 11 priced the three carboxylation routes at the PEP–pyruvate–oxaloacetate node at 0, +2 and 0 net ATP per glucose, and showed that only pyruvate carboxylase avoids competing with PTS uptake for PEP. Idea 5 of this week used “anaplerosis fixes one CO₂” without naming the carboxylase. Say what naming it would change, for lysine and for phenylalanine.</p>
+<blockquote>
+<p>For lysine, naming the carboxylase changes the ATP ledger but not the carbon ceiling. All three routes fix one CO₂ onto a C3 unit, so the carbon balance that gives 6L = 6 − c is unaffected and the three ceilings of 0.811, 0.696 and 0.609 g/g stand whichever route is used. What changes is the ATP column: PEP carboxykinase run carboxylating returns 2 ATP per glucose that the other two do not, which matters for maintenance and for how much carbon must be burnt for energy, and in a PTS host the two PEP-consuming routes compete with transport for the same pool while pyruvate carboxylase does not. That last point is a substantial part of why the industrial lysine host has pyruvate carboxylase and <em>E. coli</em> does not. For phenylalanine the consequence is sharper, because the product is itself PEP-derived: a PEP-consuming carboxylase draws on exactly the pool the worked anchor showed to be limiting, so anaplerosis and product formation are in direct competition, and the anchor’s 0.275 g/g PTS ceiling would fall further if the anaplerotic demand were included rather than assumed away by the “no competing drain on PEP” assumption. The general lesson is that week 11’s node is where this week’s precursor tree is actually refilled, so a precursor-tree calculation that does not say how the node is replenished has an unstated term.</p>
+</blockquote>
+<p><strong>R3 (Week 6, N−8).</strong> Week 6 established that the Hill coefficient measures cooperativity without counting sites, that MWC and KNF cannot be told apart from kinetics alone, and that a regulated step need not be rate-controlling. Apply all three to this week’s claim that a feedback-resistant aspartokinase is the first intervention in a lysine strain.</p>
+<blockquote>
+<p>The first point is why the resistant allele works at all: cooperativity is what makes feedback inhibition a switch rather than a dial, so an allele that flattens the response does more than shift a Km, and the <em>C. glutamicum</em> structures showing effector binding stabilising a closed form are the structural version of week 6’s sigmoid. The second point is a caution about how the literature argues: an inhibition pattern measured kinetically — such as WE-2’s partial-then-strong pattern — constrains the architecture but does not establish the conformational mechanism, so papers asserting a concerted mechanism from kinetics alone are overclaiming, and only the crystal structures settle it. The third point is the most useful and the least comfortable: week 6 showed that being regulated is not the same as being rate-controlling, which means relieving aspartokinase’s inhibition is guaranteed to change the regulation and not guaranteed to change the flux. That is precisely what the strain lineages show — the resistant allele is necessary but the subsequent gains came from anaplerosis and NADPH supply, i.e. the control coefficient had moved elsewhere as soon as the first intervention succeeded. So “first intervention” means first in sequence, not largest in effect, and a design that stops there will underperform.</p>
+</blockquote>
+<h3 id="portfolio-output-and-progress-tracker">Portfolio output and progress tracker</h3>
+<p><strong>Portfolio artifact.</strong> Build the precursor tree of figure 14.2 on one page in your own hand, from memory, with three columns added that the figure does not have: for each of the twenty amino acids, its precursor, its NADPH count, and its ATP count. Leave a cell blank wherever you do not have a defensible number rather than filling it from a textbook table you have not checked — the blanks are the week’s real output, because they are the coefficients week 16 will force you to find. Then add one line at the foot recording, for lysine and for phenylalanine, the ceiling you derived and the assumption list it rests on. This page is reused in weeks 16 and 42.</p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Checkpoint</th>
+<th>Complete when…</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>☐ Nitrogen hub</td>
+<td>You can write both GDH and GS-GOGAT net reactions, state the 1-ATP-for-affinity trade, and bound the extra ATP per gDW.</td>
+</tr>
+<tr class="even">
+<td>☐ Precursor tree</td>
+<td>You can map all twelve central-metabolism precursors to their amino acid families and identify which node a target drains.</td>
+</tr>
+<tr class="odd">
+<td>☐ Branch architectures</td>
+<td>You can draw isozymes, concerted and cumulative inhibition, and state the genetic intervention each architecture forces.</td>
+</tr>
+<tr class="even">
+<td>☐ PRPP &amp; nucleotides</td>
+<td>You can name the four biosynthetic classes competing for PRPP and explain why salvage does not reduce de novo cost on minimal medium.</td>
+</tr>
+<tr class="odd">
+<td>☐ Lysine ladder</td>
+<td>You can derive L = 6/(6 + n/2) from memory, prove n ≥ 2 from the 24/28 electron balance, and position 0.55 g/g against 0.609 and 0.696 g/g.</td>
+</tr>
+<tr class="even">
+<td>☐ PTS &amp; aromatics</td>
+<td>You can derive the 0.550 vs. 0.275 g/g phenylalanine ceilings and explain why E4P (transketolase) and PTS replacement precede shikimate amplification.</td>
+</tr>
+<tr class="odd">
+<td>☐ Sulfur &amp; C1 cost</td>
+<td>You can compute the 8-electron sulfur reduction floor from oxidation states and explain why thiosulfate halves the electron demand.</td>
+</tr>
+<tr class="even">
+<td>☐ Teach-back &amp; critique</td>
+<td>You have logged a five-minute teach-back and can separate claim levels and missing controls in Becker et al. 2011.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="reading-map">Reading map</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Treatment</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Berg Ch 24 §24.1–24.2</td>
+<td>Read closely</td>
+<td>Nitrogen fixation and assimilation. Read for the GDH versus GS-GOGAT comparison and its ATP cost; skip the nitrogenase mechanism, which this course never uses.</td>
+</tr>
+<tr class="even">
+<td>Berg Ch 24 §24.3</td>
+<td>Read closely</td>
+<td>The amino acid families. Build the tree on one page rooted at the twelve precursors — that page is the week’s deliverable and you will reuse it in weeks 16 and 42.</td>
+</tr>
+<tr class="odd">
+<td>Berg Ch 24 §24.4</td>
+<td>Read closely</td>
+<td>Regulation of amino acid biosynthesis, including the three branch-point architectures. Short and directly actionable for strain design.</td>
+</tr>
+<tr class="even">
+<td>Berg Ch 25 §25.1–25.3</td>
+<td>Skim</td>
+<td>De novo purine and pyrimidine synthesis. Skim for the precursor demand and the cost per nucleotide; the step-by-step mechanism is not needed unless nucleotides are your product.</td>
+</tr>
+<tr class="odd">
+<td>Berg Ch 25 §25.4–25.5</td>
+<td>Skim</td>
+<td>Salvage and regulation. Read the regulation of PRPP and the salvage logic; skip the clinical disorders.</td>
+</tr>
+<tr class="even">
+<td>Lee Ch 12 §12.4.1.1–12.4.1.2</td>
+<td>Read closely</td>
+<td>The week’s content applied to real industrial strains, generation by generation. The best illustration in your stack of what feedback-resistant design actually involves.</td>
+</tr>
+<tr class="odd">
+<td>Berg Ch 23</td>
+<td>Skip</td>
+<td>Amino acid catabolism and the urea cycle. Mammalian nitrogen disposal is not used anywhere in this course.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sources">Sources</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Used for</th>
+<th>Full reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Glutamate as the dominant pool; total metabolome ~300 mM</td>
+<td>Bennett, Kimball, Gao, Osterhout, Van Dien &amp; Rabinowitz, <em>Nat Chem Biol</em> 5:593–599 (2009). doi:10.1038/nchembio.186</td>
+</tr>
+<tr class="even">
+<td>Measured nitrogen-assimilation fluxes; glutamate and glutamine turnover</td>
+<td>Yuan, Fowler, Kimball, Lu &amp; Rabinowitz, <em>Nat Chem Biol</em> 2:529–530 (2006). doi:10.1038/nchembio816</td>
+</tr>
+<tr class="odd">
+<td>Active-site competition rather than a threshold switch between GDH and GS-GOGAT</td>
+<td>Yuan, Doucette, Fowler, Feng, Piazza, Rabitz, Wingreen &amp; Rabinowitz, <em>Mol Syst Biol</em> 5:302 (2009). doi:10.1038/msb.2009.60</td>
+</tr>
+<tr class="even">
+<td>E4P as the first limiting metabolite for aromatics; PEP synthase ineffective alone</td>
+<td>Patnaik &amp; Liao, <em>Appl Environ Microbiol</em> 60:3903–3908 (1994). doi:10.1128/aem.60.11.3903-3908.1994</td>
+</tr>
+<tr class="odd">
+<td>Non-PTS glucose uptake plus transketolase amplification raising aromatic flux</td>
+<td>Flores, Xiao, Berry, Bolívar &amp; Valle, <em>Nat Biotechnol</em> 14:620–623 (1996). doi:10.1038/nbt0596-620</td>
+</tr>
+<tr class="even">
+<td>Measured phenylalanine yield 0.33 g/g in a PTS-inactivated strain, 60% of theoretical</td>
+<td>Báez-Viveros, Flores, Juárez, Castillo-España, Bolívar &amp; Gosset, <em>Microb Cell Fact</em> 6:30 (2007). doi:10.1186/1475-2859-6-30</td>
+</tr>
+<tr class="odd">
+<td>Single α₂β₂ aspartokinase under concerted inhibition; structures of inhibited, active and feedback-resistant S301F forms</td>
+<td>Yoshida, Tomita, Kuzuyama &amp; Nishiyama, <em>J Biol Chem</em> 285:27477–27486 (2010). doi:10.1074/jbc.M110.111153</td>
+</tr>
+<tr class="even">
+<td>Twelve-edit lysine strain: 0.55 g/g, 120 g/L, 4.0 g/L/h</td>
+<td>Becker, Zelder, Häfner, Schröder &amp; Wittmann, <em>Metab Eng</em> 13:159–168 (2011). doi:10.1016/j.ymben.2011.01.003</td>
+</tr>
+<tr class="odd">
+<td>Two lysine routes compared; NADPH demand not critical below 55% molar yield</td>
+<td>Kjeldsen &amp; Nielsen, <em>Biotechnol Bioeng</em> 102:583–597 (2009). doi:10.1002/bit.22067</td>
+</tr>
+<tr class="even">
+<td>The 0.75 mol lysine per mol glucose ceiling</td>
+<td>Stephanopoulos &amp; Vallino, <em>Science</em> 252:1675–1681 (1991). doi:10.1126/science.1904627</td>
+</tr>
+<tr class="odd">
+<td>PRPP synthetase lesion causing five simultaneous requirements</td>
+<td>Hove-Jensen, <em>J Bacteriol</em> 170:1148–1152 (1988). doi:10.1128/jb.170.3.1148-1152.1988</td>
+</tr>
+<tr class="even">
+<td>Sulfate-assimilation stoichiometry as written in a <em>C. glutamicum</em> lysine model</td>
+<td>Melzer, Esfandabadi, Franco-Lara &amp; Wittmann, <em>BMC Syst Biol</em> 3:120 (2009). doi:10.1186/1752-0509-3-120</td>
+</tr>
+</tbody>
+</table>
 </body>
 </html>

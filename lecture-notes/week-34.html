@@ -1,1055 +1,545 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Week 34 — Tuning expression: promoters, RBS, copy number and burden — Metabolic engineering</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
-
-<style>:root{color-scheme:light;--paper:#FAF6EF;--ink:#211A12;--ink-2:#4A3C2C;--ink-3:#8A7458;
---line:#DFD2BE;--line-2:#EDE4D5;--broth:#9A6B1F;--broth-soft:#F6ECD9;
---serif:"Newsreader",Georgia,serif;--sans:"Public Sans",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#15120D;--ink:#F1E9DC;--ink-2:#CBBCA6;
---ink-3:#948872;--line:#352C22;--line-2:#2A231B;--broth:#D7A95C;--broth-soft:#241D14}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.6;
-padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-.wrap{max-width:840px;margin:0 auto;padding:40px 22px 90px}
-h1{font-family:var(--serif);font-size:clamp(28px,5vw,42px);line-height:1.1;font-weight:600;margin:0 0 6px;letter-spacing:-.02em}
-h2{font-family:var(--serif);font-size:26px;font-weight:600;margin:46px 0 10px;letter-spacing:-.01em;padding-bottom:7px;border-bottom:1px solid var(--line)}
-h3{font-family:var(--serif);font-size:20px;font-weight:600;margin:30px 0 4px;color:var(--broth)}
-h4{font-size:14px;font-weight:650;margin:18px 0 4px;color:var(--ink-3);letter-spacing:.02em;text-transform:uppercase}
-p{margin:0 0 12px;max-width:74ch}
-em{color:var(--ink-2)}
-ul{margin:0 0 14px;padding-left:1.15em;max-width:74ch}
-li{margin:.3em 0}li::marker{color:var(--ink-3)}
-hr{border:0;border-top:1px solid var(--line);margin:40px 0}
-strong{font-weight:650}
-table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:14px}
-th{text-align:left;font-weight:600;color:var(--ink-3);font-size:12.5px;padding:7px 9px;border-bottom:1.5px solid var(--line)}
-td{padding:8px 9px;border-bottom:1px solid var(--line-2);vertical-align:top}
-tr:nth-child(even) td{background:var(--broth-soft)}
-
-figure.fig{margin:22px 0 26px;padding:0;max-width:100%}
-figure.fig svg{width:100%;height:auto;display:block;background:var(--card);
-  border:1px solid var(--line-2);border-radius:10px;padding:8px 10px}
-figure.fig figcaption{font-size:13px;color:var(--ink-3);margin-top:8px;max-width:74ch;line-height:1.5}
-figure.fig .figtitle{font-family:var(--serif);font-size:15px;color:var(--ink-2);margin-bottom:6px}
-figure.fig .fig-dark{display:none}
-@media (prefers-color-scheme: dark){
-  figure.fig .fig-light{display:none}
-  figure.fig .fig-dark{display:block}
-}
-@media print{figure.fig{break-inside:avoid;page-break-inside:avoid}
-  figure.fig .fig-dark{display:none !important}
-  figure.fig .fig-light{display:block !important}}
-
-@media print{body{background:#fff}.wrap{padding:0;max-width:none}h2,h3{page-break-after:avoid}}</style><script>try{var t=localStorage.getItem("me.theme");if(t&&t!=="auto")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 34 — Tuning expression: promoters, RBS, copy number and burden</title>
 <style>
-/* ============================================================
-   COURSE LIBRARY — Apple document shell
-   ============================================================ */
-:root{
-  color-scheme:light;
-  --paper:#FFFFFF;--surface:#F5F5F7;--card:#FFFFFF;--fill:#F5F5F7;
-  --ink:#1D1D1F;--ink-2:#6E6E73;--ink-3:#6E6E73;
-  --line:rgba(0,0,0,.14);--line-2:rgba(0,0,0,.08);
-  --broth:#0071E3;--broth-soft:rgba(0,113,227,.10);
-  --nav-bg:rgba(255,255,255,.84);
-  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --serif:var(--sans);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --paper:#000000;--surface:#1C1C1E;--card:#2C2C2E;--fill:#2C2C2E;
-    --ink:#F5F5F7;--ink-2:#A1A1A6;--ink-3:#8E8E93;
-    --line:rgba(255,255,255,.16);--line-2:rgba(255,255,255,.09);
-    --broth:#5AA9FF;--broth-soft:rgba(10,132,255,.18);
-    --nav-bg:rgba(0,0,0,.74);
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --paper:#000000;--surface:#1C1C1E;--card:#2C2C2E;--fill:#2C2C2E;
-  --ink:#F5F5F7;--ink-2:#A1A1A6;--ink-3:#8E8E93;
-  --line:rgba(255,255,255,.16);--line-2:rgba(255,255,255,.09);
-  --broth:#5AA9FF;--broth-soft:rgba(10,132,255,.18);
-  --nav-bg:rgba(0,0,0,.74);
-}
+:root{--ink:#1a1a1a;--mut:#555;--line:#d6d6d6;--bg:#fff}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-body{
-  margin:0;background:var(--paper);color:var(--ink);
-  font-family:var(--sans);font-size:17px;line-height:1.62;letter-spacing:-.011em;
-  padding:0;
-}
-.docbar{
-  position:sticky;top:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:8px max(24px,calc((100vw - 1180px)/2));
-  background:var(--nav-bg);
-  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
-  border-bottom:1px solid var(--line-2);
-}
-.docback{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2);font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap}
-.docback:hover{color:var(--broth)}
-.appearance{display:inline-flex;gap:2px;padding:2px;background:var(--fill);border-radius:980px}
-.appearance button{border:0;background:none;color:var(--ink-2);font:inherit;font-size:12px;font-weight:500;line-height:1;padding:6px 11px;border-radius:980px;cursor:pointer}
-.appearance button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.wrap{max-width:900px;margin:0 auto;padding:64px 24px 96px}
-body h1{
-  font-family:var(--sans);font-size:clamp(42px,6.2vw,64px);line-height:1.04;letter-spacing:-.04em;
-  font-weight:700;margin:0 0 16px;max-width:18ch;color:var(--ink);
-}
-.doc-kicker{font-size:13px;font-weight:500;letter-spacing:0;color:var(--ink-2);margin:0 0 12px}
-body h1 + p{font-size:20px;line-height:1.55;color:var(--ink-2);max-width:68ch;margin:0 0 18px}
-body h1 + p strong{color:var(--ink);font-weight:600}
-body h2{
-  font-family:var(--sans);font-size:32px;line-height:1.15;letter-spacing:-.03em;font-weight:600;
-  color:var(--ink);margin:64px 0 14px;padding:0;border:0;
-}
-body h3{font-family:var(--sans);font-size:22px;line-height:1.25;letter-spacing:-.02em;font-weight:600;color:var(--ink);margin:36px 0 8px}
-body h4{font-size:14px;line-height:1.4;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink-2);margin:24px 0 6px}
-body p{margin:0 0 14px;max-width:72ch}
-body ul,body ol{margin:0 0 16px;padding-left:1.25em;max-width:72ch}
-body li{margin:.32em 0}
-body li::marker{color:var(--ink-3)}
-body strong{font-weight:600;color:var(--ink)}
-body em{color:var(--ink)}
-body a{color:var(--broth);text-decoration:underline;text-underline-offset:2px}
-body a:hover{text-decoration:underline}
-body hr{border:0;border-top:1px solid var(--line-2);margin:56px 0}
-body table{border-collapse:collapse;width:100%;margin:22px 0 30px;font-size:15px;line-height:1.45}
-body th{text-align:left;font-weight:600;font-size:12.5px;color:var(--ink-2);padding:10px 12px;background:var(--surface);border-bottom:1px solid var(--line)}
-body td{padding:11px 12px;border-bottom:1px solid var(--line-2);vertical-align:top}
-body tr:nth-child(even) td{background:transparent}
-body figure.fig{margin:32px 0 36px;padding:0;max-width:100%}
-body figure.fig svg{width:100%;height:auto;display:block;background:var(--surface);border:0;border-radius:20px;padding:18px}
-body figure.fig figcaption{font-size:13px;color:var(--ink-2);margin-top:10px;max-width:72ch;line-height:1.5}
-body figure.fig .figtitle{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px}
-body pre{background:var(--surface);border:1px solid var(--line-2);border-radius:16px;padding:18px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:1.55;margin:20px 0 24px}
-body code{font-family:var(--mono);font-size:.88em;background:var(--surface);border-radius:6px;padding:.12em .35em}
-body pre code{background:none;padding:0;font-size:inherit}
-body blockquote{margin:24px 0;padding:2px 0 2px 18px;border-left:3px solid var(--broth);color:var(--ink-2)}
-:root[data-theme="dark"] .fig-light{display:none!important}
-:root[data-theme="dark"] .fig-dark{display:block!important}
-:root[data-theme="light"] .fig-dark{display:none!important}
-:root[data-theme="light"] .fig-light{display:block!important}
-.docfoot{max-width:900px;margin:0 auto;padding:24px 24px 64px;border-top:1px solid var(--line-2);display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--ink-3)}
-.docfoot a{color:var(--ink-2);text-decoration:none}
-.docfoot a:hover{color:var(--broth)}
-@media (max-width:700px){
-  .docbar{padding:8px 16px}
-  .wrap{padding:40px 18px 80px}
-  body h1{font-size:clamp(38px,11vw,48px)}
-  body h1 + p{font-size:18px}
-  body h2{font-size:28px;margin-top:52px}
-  body h3{font-size:20px}
-  body p,body li{font-size:16.5px}
-  body table{font-size:14px}
-  body th,body td{padding:9px 9px}
-  .docfoot{padding:20px 18px 50px;flex-direction:column;gap:6px}
-}
+body{background:var(--bg);color:var(--ink);margin:0;padding:3rem 1.5rem 6rem;
+ font:16px/1.65 Georgia,"Iowan Old Style","Times New Roman",serif}
+main{max-width:46rem;margin:0 auto}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 .4rem;letter-spacing:-.01em}
+h2{font-size:1.35rem;margin:3rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+h3{font-size:1.15rem;margin:2.2rem 0 .6rem}
+h4{font-size:1rem;margin:1.8rem 0 .5rem;color:var(--mut);letter-spacing:.02em}
+p,li{overflow-wrap:break-word}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+blockquote{margin:1rem 0;padding:.6rem 0 .6rem 1rem;border-left:3px solid var(--line);
+ color:var(--mut);font-size:.95rem}
+table{border-collapse:collapse;width:100%;margin:1.2rem 0;font-size:.9rem;
+ font-family:-apple-system,Segoe UI,Roboto,sans-serif}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:#f4f4f4;font-weight:600}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;
+ background:#f2f2f2;padding:.1em .3em;border-radius:3px}
+svg{display:block;width:100%;height:auto;max-width:42rem;margin:1.4rem auto .4rem}
+ol,ul{padding-left:1.4rem}
+li{margin:.3rem 0}
+li>ul{margin:.3rem 0}
 @media print{
-  .docbar,.appearance,.docfoot{display:none!important}
-  body{background:#fff;color:#000;font-size:11pt}
-  .wrap{max-width:none;padding:0}
-  body h1{font-size:28pt;max-width:none}
-  body h2{font-size:16pt;page-break-after:avoid}
-  body h3{font-size:13pt;page-break-after:avoid}
-  body a{color:#000;text-decoration:none}
-  body table,body figure{break-inside:avoid}
+ body{padding:0;font-size:10.5pt}
+ main{max-width:none}
+ h2,h3,h4{page-break-after:avoid;break-after:avoid}
+ svg,table,blockquote{page-break-inside:avoid;break-inside:avoid}
+ svg{max-width:100%}
 }
-
-
-.index-actions{margin:18px 0 36px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-.index-actions a{font-size:14px;font-weight:500;color:var(--broth);text-decoration:none}
-.index-actions a:hover{text-decoration:underline}
-.phaseh{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-size:24px!important;margin:52px 0 2px!important;letter-spacing:-.02em}
-.phaseh span{font-size:12px;font-weight:400;color:var(--ink-3);letter-spacing:0;white-space:nowrap}
-.weeklist{border-top:1px solid var(--line-2);margin-bottom:8px}
-.weekrow{display:flex;align-items:center;gap:14px;min-height:50px;padding:10px 4px;border-bottom:1px solid var(--line-2);text-decoration:none;color:var(--ink)}
-.weekrow:hover{background:var(--surface)}
-.wnum{width:28px;flex:none;font-size:12px;font-weight:600;color:var(--broth);font-variant-numeric:tabular-nums}
-.wtitle{flex:1;font-size:16.5px;font-weight:500;line-height:1.35}
-.warrow{flex:none;color:var(--ink-3);font-size:16px}
-.weeknav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:52px 0 0;padding-top:22px;border-top:1px solid var(--line-2);font-size:14px}
-.weeknav a{color:var(--broth);text-decoration:none;font-weight:500}
-.weeknav a:hover{text-decoration:underline}
-.weeknav .idx{color:var(--ink-2);font-weight:400}
-.weeknav .empty{visibility:hidden}
-.case-h{max-width:22ch}
-.protocol{max-width:72ch}
-.protocol li{margin:.55em 0}
-.protocol h2{margin-top:38px}
-@media (max-width:700px){.phaseh{font-size:21px!important;margin-top:42px!important}.wtitle{font-size:15.5px}.weeknav{font-size:13px;gap:8px}}
-@media print{.weeknav,.index-actions{display:none!important}}
-</style>
-<style>.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}</style>
-</head><body>
-<header class="docbar"><a class="docback" href="index.html">&#8592; Lecture index</a><div class="appearance" role="group" aria-label="Appearance">
-<button type="button" data-appearance="auto" aria-pressed="true">Auto</button>
-<button type="button" data-appearance="light" aria-pressed="false">Light</button>
-<button type="button" data-appearance="dark" aria-pressed="false">Dark</button>
-</div></header>
-<main class="wrap">
-<p class="doc-kicker">Week 34 of 55 &middot; The molecular toolbox &middot; <strong class="tier-badge">Core</strong></p>
-<h1>Tuning expression: promoters, RBS, copy number and burden</h1>
-<h2 class="sr-only">Week content</h2>
+@page{size:A4;margin:18mm 16mm}
+</style></head><body>
+<p id="module-return" style="max-width:46rem;margin:0 auto 2rem;font:13px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif"><a href="../metabolic-engineering-tracker.html" style="color:#555">← Course tracker</a> &middot; <a href="index.html" style="color:#555">All weeks</a></p><main>
+<h1>Week 34 — Tuning expression: promoters, RBS, copy number and burden</h1>
+<blockquote><p>Every number in these modules — ribosome counts, pool sizes, half-lives, turnover times — is written from working knowledge and is an order-of-magnitude figure. Before any of them enters a notebook, a figure or a proposal, check it against BioNumbers or the primary source and cite that, not these notes. Treat the modules as a map of what matters and a scaffold for reasoning; treat the textbooks and the databases as the authority for values.</p>
+<p>Every worked anchor states the assumptions it rests on, and every figure built from simulated rather than measured values says so in its title. Treat a calculation here as a conditional inference, not a result.</p></blockquote>
 <p>Pathway flux is set less by which genes you add than by how much of each enzyme you make, and week 31 already said the optimum allocates protein so that control coefficients match protein shares. This week turns that into construction: how far each dial really moves expression, how large the resulting library is, whether the screen can cover it, and how to measure the cost of the extra protein without fooling yourself with the wrong control.</p>
-<h3>Core ideas</h3>
-<p><strong>1. The dials are unequal, and they multiply</strong></p>
-<p>Between a gene and a working catalyst sit copy number (roughly 1–50× across usable origins), promoter strength (about three orders of magnitude across a characterised library), translation initiation set by the ribosome binding site and 5′ UTR structure (two to three orders), codon usage (a few fold), and folding and proteolysis (0–100% of what was translated). The ranges multiply, so promoter and ribosome binding site together already cover more range than any pathway needs: the problem is resolution within it, not reach. Resolution is where prediction runs out — initiation depends on Shine-Dalgarno spacing, 5′ UTR folding energy and the gene’s first codons, which fold into the same structure, so calculators rank variants usefully but predict absolute rate only to about an order of magnitude. They build a spread to measure rather than specify a level.</p>
-<p><strong>2. Architecture carries information the parts list does not</strong></p>
-<p>In an operon, position matters: transcripts are degraded from the 5′ end and polymerase falls off, so downstream genes are expressed less and gene order is itself a dial. Insulating with a ribozyme or strong terminator removes the coupling, and terminators are graded rather than binary, so read-through into a downstream module is a common reason a part behaves differently in context. Lee §13.5 engineers this layer explicitly: about 12,000 synthetic expression modules combining the UP element, the −35/−10 spacing, the transcription start site and the Shine-Dalgarno-to-start spacer, yielding variants up to 13-fold above an already strong housekeeping promoter.</p>
-<p><strong>3. Combinatorial design is arithmetic before it is biology</strong></p>
-<p>A library of m modules at v variants has vᵐ members and needs more clones than members: a given variant is absent from N random picks with probability about e^(−N/L), so N = 3L covers 95% of variants in expectation and N = L covers 63%. Four modules at five variants is 625 members and 1,875 clones — past a hand-picked microtitre screen and inside a plate-based colorimetric one. Published practice agrees: Ajikumar&#x27;s taxadiene work split the pathway into two modules at the IPP node and screened 16 strains, precisely because no high-throughput taxadiene screen existed.</p>
-<p><strong>4. The screen, not the library, sets the ceiling</strong></p>
-<figure class="fig"><div class="figtitle">Figure 34.4 — Illustrative simulation — library size against screening capacity</div><div class="fig-light"><svg role="img" aria-label="Members grow as vᵐ and the screen does not, so the ambition — four modules at five variants — is the one design here that does not fit a week of LC-MS. The redesign that works is not a better screen but fewer varied modules, chosen from the control coefficients rather than from intuition." xmlns:xlink="http://www.w3.org/1999/xlink" width="459.072pt" height="231.406141pt" viewBox="0 0 459.072 231.406141" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <metadata>
-  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-   <cc:Work>
-    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-02T23:57:52.593318</dc:date>
-    <dc:format>image/svg+xml</dc:format>
-    <dc:creator>
-     <cc:Agent>
-      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
-     </cc:Agent>
-    </dc:creator>
-   </cc:Work>
-  </rdf:RDF>
- </metadata>
- <defs>
-  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
- </defs>
- <g id="figure_1">
-  <g id="patch_1">
-   <path d="M 0 231.406141 
-L 459.072 231.406141 
-L 459.072 0 
-L 0 0 
-L 0 231.406141 
-z
-" style="fill: none"/>
-  </g>
-  <g id="axes_1">
-   <g id="patch_2">
-    <path d="M 62.712 172.08 
-L 453.312 172.08 
-L 453.312 5.76 
-L 62.712 5.76 
-L 62.712 172.08 
-z
-" style="fill: none"/>
-   </g>
-   <g id="patch_3">
-    <path d="M 80.466545 70994.158361 
-L 124.074201 70994.158361 
-L 124.074201 152.776408 
-L 80.466545 152.776408 
-z
-" clip-path="url(#pad0a91e580)" style="fill: #1f6f62; opacity: 0.3; stroke: #1f6f62; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_4">
-    <path d="M 158.337359 70994.158361 
-L 201.945014 70994.158361 
-L 201.945014 123.910251 
-L 158.337359 123.910251 
-z
-" clip-path="url(#pad0a91e580)" style="fill: #1f6f62; opacity: 0.3; stroke: #1f6f62; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_5">
-    <path d="M 236.208172 70994.158361 
-L 279.815828 70994.158361 
-L 279.815828 103.353079 
-L 236.208172 103.353079 
-z
-" clip-path="url(#pad0a91e580)" style="fill: #1f6f62; opacity: 0.3; stroke: #1f6f62; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_6">
-    <path d="M 314.078986 70994.158361 
-L 357.686641 70994.158361 
-L 357.686641 81.339312 
-L 314.078986 81.339312 
-z
-" clip-path="url(#pad0a91e580)" style="fill: #1f6f62; opacity: 0.3; stroke: #1f6f62; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_7">
-    <path d="M 391.949799 70994.158361 
-L 435.557455 70994.158361 
-L 435.557455 53.929749 
-L 391.949799 53.929749 
-z
-" clip-path="url(#pad0a91e580)" style="fill: #a4503a; opacity: 0.3; stroke: #a4503a; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="matplotlib.axis_1">
-    <g id="xtick_1">
-     <g id="line2d_1">
-      <defs>
-       <path id="m714fcb5f09" d="M 0 0 
-L 0 3.5 
-" style="stroke: #8a7458; stroke-width: 0.9"/>
-      </defs>
-      <g>
-       <use xlink:href="#m714fcb5f09" x="102.270373" y="172.08" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_1">
-      <text style="font-size: 8.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="102.270373" y="185.766625" transform="rotate(-0 102.270373 185.766625)">2 × 5</text>
-     </g>
-    </g>
-    <g id="xtick_2">
-     <g id="line2d_2">
-      <g>
-       <use xlink:href="#m714fcb5f09" x="180.141187" y="172.08" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_2">
-      <text style="font-size: 8.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="180.141187" y="185.766625" transform="rotate(-0 180.141187 185.766625)">3 × 4</text>
-     </g>
-    </g>
-    <g id="xtick_3">
-     <g id="line2d_3">
-      <g>
-       <use xlink:href="#m714fcb5f09" x="258.012" y="172.08" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_3">
-      <text style="font-size: 8.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="258.012" y="185.766625" transform="rotate(-0 258.012 185.766625)">3 × 5</text>
-     </g>
-    </g>
-    <g id="xtick_4">
-     <g id="line2d_4">
-      <g>
-       <use xlink:href="#m714fcb5f09" x="335.882813" y="172.08" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_4">
-      <text style="font-size: 8.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="335.882813" y="185.766625" transform="rotate(-0 335.882813 185.766625)">4 × 4</text>
-     </g>
-    </g>
-    <g id="xtick_5">
-     <g id="line2d_5">
-      <g>
-       <use xlink:href="#m714fcb5f09" x="413.753627" y="172.08" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_5">
-      <text style="font-size: 8.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #8a7458" x="413.753627" y="185.766625" transform="rotate(-0 413.753627 185.766625)">4 × 5</text>
-     </g>
-    </g>
-    <g id="text_6">
-     <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #4a3c2c" x="258.012" y="198.815266" transform="rotate(-0 258.012 198.815266)">modules × variants per module</text>
-    </g>
-   </g>
-   <g id="matplotlib.axis_2">
-    <g id="ytick_1">
-     <g id="line2d_6">
-      <path d="M 62.712 143.94214 
-L 453.312 143.94214 
-" clip-path="url(#pad0a91e580)" style="fill: none; stroke: #e6dccb; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_7">
-      <defs>
-       <path id="ma4c5b02ba3" d="M 0 0 
-L -3.5 0 
-" style="stroke: #8a7458; stroke-width: 0.9"/>
-      </defs>
-      <g>
-       <use xlink:href="#ma4c5b02ba3" x="62.712" y="143.94214" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_7">
-      <!-- $\mathdefault{10^{2}}$ -->
-      <g style="fill: #8a7458" transform="translate(38.992 147.551398)">
-       <text>
-        <tspan x="0" y="-0.976562" style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif'; fill: #8a7458">1</tspan>
-        <tspan x="6.044189" y="-0.976562" style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif'; fill: #8a7458">0</tspan>
-        <tspan x="12.184082" y="-4.804688" style="font-size: 6.65px; font-family: 'Public Sans, Helvetica, Arial, sans-serif'; fill: #8a7458">2</tspan>
-       </text>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_2">
-     <g id="line2d_8">
-      <path d="M 62.712 73.233341 
-L 453.312 73.233341 
-" clip-path="url(#pad0a91e580)" style="fill: none; stroke: #e6dccb; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_9">
-      <g>
-       <use xlink:href="#ma4c5b02ba3" x="62.712" y="73.233341" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_8">
-      <!-- $\mathdefault{10^{3}}$ -->
-      <g style="fill: #8a7458" transform="translate(38.992 76.842599)">
-       <text>
-        <tspan x="0" y="-0.976562" style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif'; fill: #8a7458">1</tspan>
-        <tspan x="6.044189" y="-0.976562" style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif'; fill: #8a7458">0</tspan>
-        <tspan x="12.184082" y="-4.804688" style="font-size: 6.65px; font-family: 'Public Sans, Helvetica, Arial, sans-serif'; fill: #8a7458">3</tspan>
-       </text>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_3">
-     <g id="line2d_10">
-      <defs>
-       <path id="m2bf063dc6e" d="M 0 0 
-L -2 0 
-" style="stroke: #8a7458; stroke-width: 0.6"/>
-      </defs>
-      <g>
-       <use xlink:href="#m2bf063dc6e" x="62.712" y="172.08" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_4">
-     <g id="line2d_11">
-      <g>
-       <use xlink:href="#m2bf063dc6e" x="62.712" y="165.227609" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_5">
-     <g id="line2d_12">
-      <g>
-       <use xlink:href="#m2bf063dc6e" x="62.712" y="159.628799" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_6">
-     <g id="line2d_13">
-      <g>
-       <use xlink:href="#m2bf063dc6e" x="62.712" y="154.895072" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_7">
-     <g id="line2d_14">
-      <g>
-       <use xlink:href="#m2bf063dc6e" x="62.712" y="150.794531" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_8">
-     <g id="line2d_15">
-      <g>
-       <use xlink:href="#m2bf063dc6e" x="62.712" y="147.177597" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_9">
-     <g id="line2d_16">
-      <g>
-       <use xlink:href="#m2bf063dc6e" x="62.712" y="122.656671" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_10">
-     <g id="line2d_17">
-      <g>
-       <use xlink:href="#m2bf063dc6e" x="62.712" y="110.205469" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_11">
-     <g id="line2d_18">
-      <g>
-       <use xlink:href="#m2bf063dc6e" x="62.712" y="101.371201" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_12">
-     <g id="line2d_19">
-      <g>
-       <use xlink:href="#m2bf063dc6e" x="62.712" y="94.518811" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_13">
-     <g id="line2d_20">
-      <g>
-       <use xlink:href="#m2bf063dc6e" x="62.712" y="88.92" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_14">
-     <g id="line2d_21">
-      <g>
-       <use xlink:href="#m2bf063dc6e" x="62.712" y="84.186273" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_15">
-     <g id="line2d_22">
-      <g>
-       <use xlink:href="#m2bf063dc6e" x="62.712" y="80.085732" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_16">
-     <g id="line2d_23">
-      <g>
-       <use xlink:href="#m2bf063dc6e" x="62.712" y="76.468799" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_17">
-     <g id="line2d_24">
-      <g>
-       <use xlink:href="#m2bf063dc6e" x="62.712" y="51.947872" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_18">
-     <g id="line2d_25">
-      <g>
-       <use xlink:href="#m2bf063dc6e" x="62.712" y="39.496671" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_19">
-     <g id="line2d_26">
-      <g>
-       <use xlink:href="#m2bf063dc6e" x="62.712" y="30.662403" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_20">
-     <g id="line2d_27">
-      <g>
-       <use xlink:href="#m2bf063dc6e" x="62.712" y="23.810012" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_21">
-     <g id="line2d_28">
-      <g>
-       <use xlink:href="#m2bf063dc6e" x="62.712" y="18.211201" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_22">
-     <g id="line2d_29">
-      <g>
-       <use xlink:href="#m2bf063dc6e" x="62.712" y="13.477474" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_23">
-     <g id="line2d_30">
-      <g>
-       <use xlink:href="#m2bf063dc6e" x="62.712" y="9.376933" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_24">
-     <g id="line2d_31">
-      <g>
-       <use xlink:href="#m2bf063dc6e" x="62.712" y="5.76" style="fill: #8a7458; stroke: #8a7458; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="text_9">
-     <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #4a3c2c" x="33.016297" y="88.92" transform="rotate(-90 33.016297 88.92)">clones for 95% coverage  (3L)</text>
-    </g>
-   </g>
-   <g id="line2d_32">
-    <path d="M 62.712 73.233341 
-L 453.312 73.233341 
-" clip-path="url(#pad0a91e580)" style="fill: none; stroke-dasharray: 4,3; stroke-dashoffset: 0; stroke: #8a5f1b"/>
-   </g>
-   <g id="patch_8">
-    <path d="M 62.712 172.08 
-L 62.712 5.76 
-" style="fill: none; stroke: #dfd2be; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_9">
-    <path d="M 62.712 172.08 
-L 453.312 172.08 
-" style="fill: none; stroke: #dfd2be; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="text_10">
-    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #1f6f62" x="102.270373" y="149.296261" transform="rotate(-0 102.270373 149.296261)">75</text>
-   </g>
-   <g id="text_11">
-    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #1f6f62" x="180.141187" y="120.430103" transform="rotate(-0 180.141187 120.430103)">192</text>
-   </g>
-   <g id="text_12">
-    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #1f6f62" x="258.012" y="99.872931" transform="rotate(-0 258.012 99.872931)">375</text>
-   </g>
-   <g id="text_13">
-    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #1f6f62" x="335.882813" y="77.859165" transform="rotate(-0 335.882813 77.859165)">768</text>
-   </g>
-   <g id="text_14">
-    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #a4503a" x="413.753627" y="50.449602" transform="rotate(-0 413.753627 50.449602)">1,875</text>
-   </g>
-   <g id="text_15">
-    <text style="font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #8a5f1b" x="69.564632" y="67.126942" transform="rotate(-0 69.564632 67.126942)">one week of LC-MS, 1,000 assays</text>
-   </g>
-  </g>
-  <g id="text_16">
-   <text style="font-size: 8.3px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #8a7458" x="5.76" y="223.92" transform="rotate(-0 5.76 223.92)">Coverage taken as 1 − e^(−N/L), so N = 3L; members grow as vᵐ while the screen does not.</text>
-  </g>
- </g>
- <defs>
-  <clipPath id="pad0a91e580">
-   <rect x="62.712" y="5.76" width="390.6" height="166.32"/>
-  </clipPath>
- </defs>
-</svg>
-</div><div class="fig-dark"><svg role="img" aria-label="Members grow as vᵐ and the screen does not, so the ambition — four modules at five variants — is the one design here that does not fit a week of LC-MS. The redesign that works is not a better screen but fewer varied modules, chosen from the control coefficients rather than from intuition." xmlns:xlink="http://www.w3.org/1999/xlink" width="459.072pt" height="231.406141pt" viewBox="0 0 459.072 231.406141" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <metadata>
-  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-   <cc:Work>
-    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-02T23:57:52.699291</dc:date>
-    <dc:format>image/svg+xml</dc:format>
-    <dc:creator>
-     <cc:Agent>
-      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
-     </cc:Agent>
-    </dc:creator>
-   </cc:Work>
-  </rdf:RDF>
- </metadata>
- <defs>
-  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
- </defs>
- <g id="figure_1">
-  <g id="patch_1">
-   <path d="M 0 231.406141 
-L 459.072 231.406141 
-L 459.072 0 
-L 0 0 
-L 0 231.406141 
-z
-" style="fill: none"/>
-  </g>
-  <g id="axes_1">
-   <g id="patch_2">
-    <path d="M 62.712 172.08 
-L 453.312 172.08 
-L 453.312 5.76 
-L 62.712 5.76 
-L 62.712 172.08 
-z
-" style="fill: none"/>
-   </g>
-   <g id="patch_3">
-    <path d="M 80.466545 70994.158361 
-L 124.074201 70994.158361 
-L 124.074201 152.776408 
-L 80.466545 152.776408 
-z
-" clip-path="url(#p803d8148b7)" style="fill: #6dbdac; opacity: 0.3; stroke: #6dbdac; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_4">
-    <path d="M 158.337359 70994.158361 
-L 201.945014 70994.158361 
-L 201.945014 123.910251 
-L 158.337359 123.910251 
-z
-" clip-path="url(#p803d8148b7)" style="fill: #6dbdac; opacity: 0.3; stroke: #6dbdac; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_5">
-    <path d="M 236.208172 70994.158361 
-L 279.815828 70994.158361 
-L 279.815828 103.353079 
-L 236.208172 103.353079 
-z
-" clip-path="url(#p803d8148b7)" style="fill: #6dbdac; opacity: 0.3; stroke: #6dbdac; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_6">
-    <path d="M 314.078986 70994.158361 
-L 357.686641 70994.158361 
-L 357.686641 81.339312 
-L 314.078986 81.339312 
-z
-" clip-path="url(#p803d8148b7)" style="fill: #6dbdac; opacity: 0.3; stroke: #6dbdac; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_7">
-    <path d="M 391.949799 70994.158361 
-L 435.557455 70994.158361 
-L 435.557455 53.929749 
-L 391.949799 53.929749 
-z
-" clip-path="url(#p803d8148b7)" style="fill: #d98c72; opacity: 0.3; stroke: #d98c72; stroke-width: 1.1; stroke-linejoin: miter"/>
-   </g>
-   <g id="matplotlib.axis_1">
-    <g id="xtick_1">
-     <g id="line2d_1">
-      <defs>
-       <path id="m858914ac67" d="M 0 0 
-L 0 3.5 
-" style="stroke: #9a8872; stroke-width: 0.9"/>
-      </defs>
-      <g>
-       <use xlink:href="#m858914ac67" x="102.270373" y="172.08" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_1">
-      <text style="font-size: 8.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="102.270373" y="185.766625" transform="rotate(-0 102.270373 185.766625)">2 × 5</text>
-     </g>
-    </g>
-    <g id="xtick_2">
-     <g id="line2d_2">
-      <g>
-       <use xlink:href="#m858914ac67" x="180.141187" y="172.08" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_2">
-      <text style="font-size: 8.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="180.141187" y="185.766625" transform="rotate(-0 180.141187 185.766625)">3 × 4</text>
-     </g>
-    </g>
-    <g id="xtick_3">
-     <g id="line2d_3">
-      <g>
-       <use xlink:href="#m858914ac67" x="258.012" y="172.08" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_3">
-      <text style="font-size: 8.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="258.012" y="185.766625" transform="rotate(-0 258.012 185.766625)">3 × 5</text>
-     </g>
-    </g>
-    <g id="xtick_4">
-     <g id="line2d_4">
-      <g>
-       <use xlink:href="#m858914ac67" x="335.882813" y="172.08" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_4">
-      <text style="font-size: 8.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="335.882813" y="185.766625" transform="rotate(-0 335.882813 185.766625)">4 × 4</text>
-     </g>
-    </g>
-    <g id="xtick_5">
-     <g id="line2d_5">
-      <g>
-       <use xlink:href="#m858914ac67" x="413.753627" y="172.08" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_5">
-      <text style="font-size: 8.8px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #9a8872" x="413.753627" y="185.766625" transform="rotate(-0 413.753627 185.766625)">4 × 5</text>
-     </g>
-    </g>
-    <g id="text_6">
-     <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #cbbca6" x="258.012" y="198.815266" transform="rotate(-0 258.012 198.815266)">modules × variants per module</text>
-    </g>
-   </g>
-   <g id="matplotlib.axis_2">
-    <g id="ytick_1">
-     <g id="line2d_6">
-      <path d="M 62.712 143.94214 
-L 453.312 143.94214 
-" clip-path="url(#p803d8148b7)" style="fill: none; stroke: #2e251c; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_7">
-      <defs>
-       <path id="m4d60ae8b32" d="M 0 0 
-L -3.5 0 
-" style="stroke: #9a8872; stroke-width: 0.9"/>
-      </defs>
-      <g>
-       <use xlink:href="#m4d60ae8b32" x="62.712" y="143.94214" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_7">
-      <!-- $\mathdefault{10^{2}}$ -->
-      <g style="fill: #9a8872" transform="translate(38.992 147.551398)">
-       <text>
-        <tspan x="0" y="-0.976562" style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif'; fill: #9a8872">1</tspan>
-        <tspan x="6.044189" y="-0.976562" style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif'; fill: #9a8872">0</tspan>
-        <tspan x="12.184082" y="-4.804688" style="font-size: 6.65px; font-family: 'Public Sans, Helvetica, Arial, sans-serif'; fill: #9a8872">2</tspan>
-       </text>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_2">
-     <g id="line2d_8">
-      <path d="M 62.712 73.233341 
-L 453.312 73.233341 
-" clip-path="url(#p803d8148b7)" style="fill: none; stroke: #2e251c; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_9">
-      <g>
-       <use xlink:href="#m4d60ae8b32" x="62.712" y="73.233341" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.9"/>
-      </g>
-     </g>
-     <g id="text_8">
-      <!-- $\mathdefault{10^{3}}$ -->
-      <g style="fill: #9a8872" transform="translate(38.992 76.842599)">
-       <text>
-        <tspan x="0" y="-0.976562" style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif'; fill: #9a8872">1</tspan>
-        <tspan x="6.044189" y="-0.976562" style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif'; fill: #9a8872">0</tspan>
-        <tspan x="12.184082" y="-4.804688" style="font-size: 6.65px; font-family: 'Public Sans, Helvetica, Arial, sans-serif'; fill: #9a8872">3</tspan>
-       </text>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_3">
-     <g id="line2d_10">
-      <defs>
-       <path id="mdba2148e6d" d="M 0 0 
-L -2 0 
-" style="stroke: #9a8872; stroke-width: 0.6"/>
-      </defs>
-      <g>
-       <use xlink:href="#mdba2148e6d" x="62.712" y="172.08" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_4">
-     <g id="line2d_11">
-      <g>
-       <use xlink:href="#mdba2148e6d" x="62.712" y="165.227609" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_5">
-     <g id="line2d_12">
-      <g>
-       <use xlink:href="#mdba2148e6d" x="62.712" y="159.628799" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_6">
-     <g id="line2d_13">
-      <g>
-       <use xlink:href="#mdba2148e6d" x="62.712" y="154.895072" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_7">
-     <g id="line2d_14">
-      <g>
-       <use xlink:href="#mdba2148e6d" x="62.712" y="150.794531" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_8">
-     <g id="line2d_15">
-      <g>
-       <use xlink:href="#mdba2148e6d" x="62.712" y="147.177597" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_9">
-     <g id="line2d_16">
-      <g>
-       <use xlink:href="#mdba2148e6d" x="62.712" y="122.656671" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_10">
-     <g id="line2d_17">
-      <g>
-       <use xlink:href="#mdba2148e6d" x="62.712" y="110.205469" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_11">
-     <g id="line2d_18">
-      <g>
-       <use xlink:href="#mdba2148e6d" x="62.712" y="101.371201" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_12">
-     <g id="line2d_19">
-      <g>
-       <use xlink:href="#mdba2148e6d" x="62.712" y="94.518811" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_13">
-     <g id="line2d_20">
-      <g>
-       <use xlink:href="#mdba2148e6d" x="62.712" y="88.92" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_14">
-     <g id="line2d_21">
-      <g>
-       <use xlink:href="#mdba2148e6d" x="62.712" y="84.186273" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_15">
-     <g id="line2d_22">
-      <g>
-       <use xlink:href="#mdba2148e6d" x="62.712" y="80.085732" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_16">
-     <g id="line2d_23">
-      <g>
-       <use xlink:href="#mdba2148e6d" x="62.712" y="76.468799" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_17">
-     <g id="line2d_24">
-      <g>
-       <use xlink:href="#mdba2148e6d" x="62.712" y="51.947872" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_18">
-     <g id="line2d_25">
-      <g>
-       <use xlink:href="#mdba2148e6d" x="62.712" y="39.496671" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_19">
-     <g id="line2d_26">
-      <g>
-       <use xlink:href="#mdba2148e6d" x="62.712" y="30.662403" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_20">
-     <g id="line2d_27">
-      <g>
-       <use xlink:href="#mdba2148e6d" x="62.712" y="23.810012" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_21">
-     <g id="line2d_28">
-      <g>
-       <use xlink:href="#mdba2148e6d" x="62.712" y="18.211201" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_22">
-     <g id="line2d_29">
-      <g>
-       <use xlink:href="#mdba2148e6d" x="62.712" y="13.477474" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_23">
-     <g id="line2d_30">
-      <g>
-       <use xlink:href="#mdba2148e6d" x="62.712" y="9.376933" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_24">
-     <g id="line2d_31">
-      <g>
-       <use xlink:href="#mdba2148e6d" x="62.712" y="5.76" style="fill: #9a8872; stroke: #9a8872; stroke-width: 0.6"/>
-      </g>
-     </g>
-    </g>
-    <g id="text_9">
-     <text style="font-size: 9.5px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #cbbca6" x="33.016297" y="88.92" transform="rotate(-90 33.016297 88.92)">clones for 95% coverage  (3L)</text>
-    </g>
-   </g>
-   <g id="line2d_32">
-    <path d="M 62.712 73.233341 
-L 453.312 73.233341 
-" clip-path="url(#p803d8148b7)" style="fill: none; stroke-dasharray: 4,3; stroke-dashoffset: 0; stroke: #d7a95c"/>
-   </g>
-   <g id="patch_8">
-    <path d="M 62.712 172.08 
-L 62.712 5.76 
-" style="fill: none; stroke: #3a3026; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_9">
-    <path d="M 62.712 172.08 
-L 453.312 172.08 
-" style="fill: none; stroke: #3a3026; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="text_10">
-    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #6dbdac" x="102.270373" y="149.296261" transform="rotate(-0 102.270373 149.296261)">75</text>
-   </g>
-   <g id="text_11">
-    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #6dbdac" x="180.141187" y="120.430103" transform="rotate(-0 180.141187 120.430103)">192</text>
-   </g>
-   <g id="text_12">
-    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #6dbdac" x="258.012" y="99.872931" transform="rotate(-0 258.012 99.872931)">375</text>
-   </g>
-   <g id="text_13">
-    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #6dbdac" x="335.882813" y="77.859165" transform="rotate(-0 335.882813 77.859165)">768</text>
-   </g>
-   <g id="text_14">
-    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #d98c72" x="413.753627" y="50.449602" transform="rotate(-0 413.753627 50.449602)">1,875</text>
-   </g>
-   <g id="text_15">
-    <text style="font-size: 8.4px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #d7a95c" x="69.564632" y="67.126942" transform="rotate(-0 69.564632 67.126942)">one week of LC-MS, 1,000 assays</text>
-   </g>
-  </g>
-  <g id="text_16">
-   <text style="font-size: 8.3px; font-family: 'Public Sans, Helvetica, Arial, sans-serif', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #9a8872" x="5.76" y="223.92" transform="rotate(-0 5.76 223.92)">Coverage taken as 1 − e^(−N/L), so N = 3L; members grow as vᵐ while the screen does not.</text>
-  </g>
- </g>
- <defs>
-  <clipPath id="p803d8148b7">
-   <rect x="62.712" y="5.76" width="390.6" height="166.32"/>
-  </clipPath>
- </defs>
-</svg>
-</div><figcaption>Members grow as vᵐ and the screen does not, so the ambition — four modules at five variants — is the one design here that does not fit a week of LC-MS. The redesign that works is not a better screen but fewer varied modules, chosen from the control coefficients rather than from intuition.</figcaption></figure>
+<p><strong>Core route (6 h).</strong> The six core ideas, the worked anchor with its assumptions, the misconceptions and the self-check. That is the week: by the end of it you can derive the coverage law and the allocation penalty, size a library against a named screen, criticise a tuning paper on its controls, and say what a tuning experiment would have to measure to settle a mechanism. Everything after the teach-back — the three further worked examples, the problems, the frontier and the retrieval questions — is extension and is optional, with one exception: if you do only one piece of extension, do worked example 4, because the arithmetic there is what a supervisor will ask about in an interview.</p>
+<h2>Core ideas</h2>
+<h3>1. The dials are unequal, and they multiply</h3>
+<p>Between a gene and a working catalyst sit copy number (roughly 1–50× across usable origins), promoter strength (about three orders of magnitude across a characterised library), translation initiation set by the ribosome binding site and 5′ UTR structure (two to three orders), codon usage (a few fold), and folding and proteolysis (0–100% of what was translated). The ranges multiply, so promoter and ribosome binding site together already cover more range than any pathway needs: the problem is resolution within it, not reach. Resolution is where prediction runs out — initiation depends on Shine-Dalgarno spacing, 5′ UTR folding energy and the gene's first codons, which fold into the same structure, so calculators rank variants usefully but predict absolute rate only to about an order of magnitude. They build a spread to measure rather than specify a level.</p>
+<p><strong>Mechanism, and why the dials are independent of one another.</strong> Each dial acts at a different step of the same linear chain, and the steps compose. Copy number sets the number of templates; the promoter sets initiations per template per unit time; the 5′ UTR sets initiations of translation per transcript, through the free energy of the 30S subunit binding a single-stranded landing region, hybridising to the Shine-Dalgarno sequence and unfolding the start of the coding sequence [causal hypothesis, with a quantitative biophysical model behind it: Espah Borujeni, Channarasappa &amp; Salis, <em>Nucleic Acids Res</em> 42:2646–2659 (2014), doi:10.1093/nar/gkt1139]; codon usage and the folding of the first thirty-odd codons modulate elongation and, more importantly, the same 5′ structure; folding and proteolysis decide what fraction of finished chains is catalytically active. Because the steps are in series and each one scales the flux through the step before it, the composition is multiplicative, not additive.</p>
+<p><strong>Derivation.</strong> Let <em>c</em> be plasmid copies per cell [copies·cell⁻¹], <em>k</em><sub>tx</sub> transcription initiations per copy [min⁻¹], <em>δ</em><sub>m</sub> the transcript's first-order decay constant [min⁻¹], <em>k</em><sub>tl</sub> translation initiations per transcript [min⁻¹], <em>δ</em><sub>p</sub> the protein's loss constant by dilution and degradation [min⁻¹], and <em>f</em><sub>a</sub> the fraction of finished chains that folds into active enzyme [dimensionless]. At steady state the transcript balance is</p>
+<p>d<em>m</em>/d<em>t</em> = <em>c</em>·<em>k</em><sub>tx</sub> − <em>δ</em><sub>m</sub>·<em>m</em> = 0, so <em>m</em> = <em>c</em>·<em>k</em><sub>tx</sub>/<em>δ</em><sub>m</sub>,</p>
+<p>and the protein balance is</p>
+<p>d<em>p</em>/d<em>t</em> = <em>k</em><sub>tl</sub>·<em>m</em> − <em>δ</em><sub>p</sub>·<em>p</em> = 0, so <em>p</em> = <em>k</em><sub>tl</sub>·<em>m</em>/<em>δ</em><sub>p</sub>.</p>
+<p>Substituting and multiplying by the active fraction,</p>
+<p><em>E</em> = <em>f</em><sub>a</sub>·<em>c</em>·<em>k</em><sub>tx</sub>·<em>k</em><sub>tl</sub> / (<em>δ</em><sub>m</sub>·<em>δ</em><sub>p</sub>).</p>
+<p>Dimension check: [copies·cell⁻¹]·[min⁻¹]·[min⁻¹]/([min⁻¹]·[min⁻¹]) = copies·cell⁻¹, which is a molecule count per cell, as an enzyme level should be. Every dial enters as a factor, so in logarithms they add:</p>
+<p>log <em>E</em> = log <em>f</em><sub>a</sub> + log <em>c</em> + log <em>k</em><sub>tx</sub> + log <em>k</em><sub>tl</sub> − log <em>δ</em><sub>m</sub> − log <em>δ</em><sub>p</sub>.</p>
+<p>Limiting case: hold everything but <em>c</em> and you recover simple gene dosage, <em>E</em> ∝ <em>c</em> — which is what fails in practice above a few tens of copies, because <em>k</em><sub>tl</sub> and <em>f</em><sub>a</sub> are not constants but fall as the shared polymerase, ribosome and chaperone pools are drawn down. That failure is idea 5.</p>
+<p><strong>One number.</strong> Taking the draft's ranges at their stated ends — 50× copy number, 10³ promoter, 10² ribosome binding site, 3× codon — the reachable span is 50 × 10³ × 10² × 3 = 1.5 × 10⁷-fold, and with the ribosome binding site at the top of its two-to-three-order range, 1.5 × 10⁸-fold. Promoter and initiation alone give 10⁶. No pathway enzyme needs to be moved over six orders of magnitude; what you need is to put four or five levels inside two or three orders and tell them apart afterwards.</p>
+<p><strong>How it fails.</strong> Three ways, all of them routine. First, the factors are not independent when the parts are adjacent: a 5′ UTR that folds with the first codons of one gene will not fold the same way with another's, which is why the same ribosome binding site gives different levels in different genetic contexts [observation: Salis, Mirsky &amp; Voigt, <em>Nat Biotechnol</em> 27:946–950 (2009), doi:10.1038/nbt.1568]. Second, prediction is coarse where it matters: the original calculator was accurate to within a factor of 2.3 across a 10⁵-fold range in its own validation set, and an independent open-source reimplementation put 53% of test sequences within twofold [observation: Roots, Lukasiewicz &amp; Barrick, <em>J Open Source Softw</em> 6(64):3362 (2021), doi:10.21105/joss.03362]. The draft's "about an order of magnitude" is the safe planning figure; the measured 2.3-fold is the best case, on the authors' own set. Third, <em>f</em><sub>a</sub> is not a constant of the gene: raising <em>k</em><sub>tl</sub> drives chains into inclusion bodies, so the last factor falls as you raise an earlier one.</p>
+<p><strong>Where this connects.</strong> Copy number and its origin-control circuit are week 33's; the protein budget the dials spend from is week 31's; the editing tools that move a tuned cassette into the chromosome are week 35's; the enzyme properties that decide whether more protein is even worth having — <em>k</em><sub>cat</sub> and <em>K</em><sub>M</sub> — are weeks 5 and 37's.</p>
+<h3>2. Architecture carries information the parts list does not</h3>
+<p>In an operon, position matters: transcripts are degraded from the 5′ end and polymerase falls off, so downstream genes are expressed less and gene order is itself a dial. Insulating with a ribozyme or strong terminator removes the coupling, and terminators are graded rather than binary, so read-through into a downstream module is a common reason a part behaves differently in context. Lee §13.5 is the reading map's route into this layer, but the data behind the numbers postdate it by twenty years: about 12,000 synthetic expression modules combining the UP element, the −35/−10 spacing, the transcription start site and the Shine-Dalgarno-to-start spacer, yielding variants up to 13-fold above an already strong housekeeping promoter [observation: Sauer, Ver Loren van Themaat, Boender, Groothuis, Cruz, Hamoen, Harwood &amp; van Rij, <em>ACS Synth Biol</em> 7:1773–1784 (2018), doi:10.1021/acssynbio.8b00110].</p>
+<p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="14"><title>Where architecture enters an expression cassette</title><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><text x="40" y="28" font-size="12" fill="currentColor" stroke="none">Schematic. One promoter, one transcript, two genes.</text><rect x="40" y="58" width="54" height="38" stroke-width="1.4"/><text x="67" y="83" font-size="13" text-anchor="middle" fill="currentColor" stroke="none">P</text><text x="67" y="50" font-size="12" text-anchor="middle" fill="currentColor" stroke="none">promoter</text><rect x="102" y="58" width="66" height="38" stroke-width="1.4"/><text x="135" y="83" font-size="13" text-anchor="middle" fill="currentColor" stroke="none">UTR</text><text x="135" y="50" font-size="12" text-anchor="middle" fill="currentColor" stroke="none">5′ UTR + SD</text><rect x="176" y="58" width="100" height="38" stroke-width="1.4"/><text x="226" y="83" font-size="13" text-anchor="middle" fill="currentColor" stroke="none">gene 1</text><rect x="284" y="58" width="56" height="38" stroke-width="1.4"/><text x="312" y="83" font-size="13" text-anchor="middle" fill="currentColor" stroke="none">IGR</text><text x="312" y="50" font-size="12" text-anchor="middle" fill="currentColor" stroke="none">intergenic</text><rect x="348" y="58" width="100" height="38" stroke-width="1.4"/><text x="398" y="83" font-size="13" text-anchor="middle" fill="currentColor" stroke="none">gene 2</text><rect x="456" y="58" width="44" height="38" stroke-width="1.4"/><text x="478" y="83" font-size="13" text-anchor="middle" fill="currentColor" stroke="none">T</text><text x="478" y="50" font-size="12" text-anchor="middle" fill="currentColor" stroke="none">terminator</text><path d="M500 77L560 77" stroke-dasharray="3 3" stroke-width="1"/><text x="508" y="70" font-size="12" fill="currentColor" stroke="none">read-through</text><path d="M172 102L172 116" stroke-width="1"/><circle cx="172" cy="120" r="4" fill="none"/><path d="M344 102L344 116" stroke-width="1"/><circle cx="344" cy="120" r="4" fill="none"/><text x="206" y="144" font-size="12" fill="currentColor" stroke="none">an insulating ribozyme here, and here, cuts the coupling</text><text x="40" y="184" font-size="12" fill="currentColor" stroke="none">transcript surviving to this point</text><path d="M40 196L50 198L60 201L70 203L80 205L90 207L100 209L110 211L120 212L130 214L140 216L150 217L160 218L170 220L180 221L190 222L200 223L210 224L220 225L230 226L240 227L250 228L260 229L270 230L280 230L290 231L300 232L310 232L320 233L330 234L340 234L350 235L360 235L370 236L380 236L390 236L400 237L410 237L420 238L430 238L440 238L450 238L460 239L470 239L480 239L490 240L500 240"/><rect x="176" y="252" width="100" height="48" stroke-width="1.2" fill="currentColor" fill-opacity="0.18"/><rect x="348" y="271" width="100" height="29" stroke-width="1.2" fill="currentColor" fill-opacity="0.18"/><path d="M40 300L500 300" stroke-width="1"/><text x="226" y="318" font-size="12" text-anchor="middle" fill="currentColor" stroke="none">protein 1</text><text x="398" y="318" font-size="12" text-anchor="middle" fill="currentColor" stroke="none">protein 2</text><text x="512" y="288" font-size="12" fill="currentColor" stroke="none">gene order</text><text x="512" y="304" font-size="12" fill="currentColor" stroke="none">is a dial</text></g></svg></p>
+<p><strong>Figure 34.5 — Schematic — where architecture enters an expression cassette.</strong> <em>The parts list names the boxes; the architecture is the distance between them, the order of the genes and what sits at the junctions.</em></p>
+<p><strong>Mechanism.</strong> A polycistronic transcript is one molecule with a 5′ end and a 3′ end, and both ends are physical. Degradation initiates at the 5′ end and proceeds in the 5′→3′ direction, so a coding sequence further from that end has been exposed to decay for longer by the time the ribosome reaches it; elongating polymerase also terminates prematurely at a rate per unit length. Both effects make expression depend on where a gene sits, with no regulatory element involved at all. The synthetic-operon experiment that isolates this — same promoter, same coding sequences, no translational coupling, no attenuation, only the geometry changed — found expression rising by about 40% for every 1,000 nucleotides of transcription distance, where transcription distance is measured from a gene's start to the end of the operon [observation: Lim, Lee &amp; Hussein, <em>Proc Natl Acad Sci USA</em> 108:10626–10631 (2011), doi:10.1073/pnas.1105692108]. The junctions are engineerable: a self-cleaving ribozyme placed between the promoter and the ribosome binding site cuts the transcript at a defined point, so whatever sequence was upstream no longer folds with the downstream UTR, which is what "insulation" buys [observation: Lou, Stanton, Chen, Munsky &amp; Voigt, <em>Nat Biotechnol</em> 30:1137–1142 (2012), doi:10.1038/nbt.2401]. Terminators are graded, not binary: a library of 582 natural and synthetic terminators, measured as the ratio of expression downstream to upstream, spans a continuum of strengths, and the design rules that make a strong one are the A-tract, the hairpin and the U-tract [observation: Chen, Liu, Nielsen, Brophy, Clancy, Peterson &amp; Voigt, <em>Nat Methods</em> 10:659–664 (2013), doi:10.1038/nmeth.2515]. The intergenic region between two genes in an operon can itself be made a library — the tunable intergenic regions built from RNase cleavage sites, hairpins and ribosome binding sites varied two reporters over a 100-fold relative range and raised mevalonate sevenfold when used to balance a three-gene pathway [observation: Pfleger, Pitera, Smolke &amp; Keasling, <em>Nat Biotechnol</em> 24:1027–1032 (2006), doi:10.1038/nbt1226].</p>
+<p><strong>Derivation.</strong> Take the measured slope at face value and write relative expression of a gene as a linear function of its transcription distance <em>d</em> in kilobases:</p>
+<p><em>e</em>(<em>d</em>) = 1 + 0.40·<em>d</em>,  <em>d</em> in kb, <em>e</em> dimensionless.</p>
+<p>For a three-gene operon of 1.2 kb genes, the first gene's transcription distance is 3 × 1.2 = 3.6 kb and the last gene's is 1.2 kb, so</p>
+<p><em>e</em><sub>first</sub>/<em>e</em><sub>last</sub> = (1 + 0.40 × 3.6)/(1 + 0.40 × 1.2) = 2.44/1.48 = 1.65.</p>
+<p>Dimension check: kb⁻¹ × kb is dimensionless, so the slope 0.40 carries units of kb⁻¹ and the ratio is a pure number. Limiting case: as the genes shrink to nothing the distances converge and the ratio goes to 1, which is the statement that position is only a dial if there is length between the positions. For five 1.2 kb genes the same arithmetic gives 2.3.</p>
+<p><strong>One number.</strong> Reordering a three-gene operon moves the end genes by about 1.65-fold, which is 0.7 of a doubling — less than one step of a five-variant promoter series spanning two orders of magnitude (3.2-fold per step), and more than the roughly 1.3-fold that a careful assay can usually resolve [OoM]. Gene order is a real dial and a small one.</p>
+<p><strong>How it fails.</strong> The 40%-per-kilobase slope was measured in synthetic operons stripped of translational coupling, attenuation and feedback, in one organism, with fluorescent reporters [observation]. In a native operon any of those mechanisms can dominate the geometry, and in your own construct the dominant term may instead be read-through from an upstream module or a 5′ UTR that happens to fold with the first codons. The honest use of the number is as a prior for the size of the effect, not as a predictor for your operon.</p>
+<p><strong>Where this connects.</strong> The vector the cassette sits in and its copy-number control circuit are week 33's; the assembly methods that let you permute order cheaply are week 32's; the post-transcriptional layer — small RNAs, riboswitches, dynamic control of the same junctions — is week 36's.</p>
+<h3>3. Combinatorial design is arithmetic before it is biology</h3>
+<p>A library of m modules at v variants has vᵐ members and needs more clones than members: a given variant is absent from N random picks with probability about e^(−N/L), so N = 3L covers 95% of variants in expectation and N = L covers 63%. Four modules at five variants is 625 members and 1,875 clones — past a hand-picked microtitre screen and inside a plate-based colorimetric one. Published practice agrees: Ajikumar's taxadiene work split the pathway into two modules at the IPP node and screened 16 strains, in a campaign where no high-throughput taxadiene screen was available.</p>
+<p><strong>Derivation.</strong> Let <em>L</em> = <em>v</em><sup><em>m</em></sup> be the number of distinct library members, assumed equally likely, and let <em>N</em> be the number of clones picked at random with replacement. The probability that one named member is missed by one pick is (1 − 1/<em>L</em>), so after <em>N</em> independent picks</p>
+<p>P(member absent) = (1 − 1/<em>L</em>)<sup><em>N</em></sup> = exp[<em>N</em>·ln(1 − 1/<em>L</em>)] ≈ exp(−<em>N</em>/<em>L</em>) for <em>L</em> ≫ 1,</p>
+<p>using ln(1 − <em>x</em>) ≈ −<em>x</em>. The expected fraction of members present is therefore</p>
+<p><em>F</em>(<em>N</em>) = 1 − e<sup>−<em>N</em>/<em>L</em></sup>,</p>
+<p>and inverting it, the picks needed for an expected coverage <em>F</em> are <em>N</em> = −<em>L</em>·ln(1 − <em>F</em>). Dimension check: <em>N</em>/<em>L</em> is clones per member, a pure number, so the exponent is dimensionless. Limiting cases: <em>N</em> = <em>L</em> gives 1 − e⁻¹ = 0.632, and <em>N</em> = 3<em>L</em> gives 1 − e⁻³ = 0.950 — one pick per member leaves more than a third of the library unseen, which is the single most useful fact in this section. The exact binomial gives 0.9503 at <em>N</em> = 3<em>L</em> for <em>L</em> = 625, so the exponential approximation is good to four figures here.</p>
+<p>A second question has a different answer, and confusing them is expensive. <em>F</em>(<em>N</em>) is the expected fraction present; the probability that <strong>every</strong> member is present is</p>
+<p>P(all present) ≈ exp(−<em>L</em>·e<sup>−<em>N</em>/<em>L</em></sup>),</p>
+<p>since the number of missing members is approximately Poisson with mean <em>L</em>·e<sup>−<em>N</em>/<em>L</em></sup>. Setting that to 0.95 for <em>L</em> = 625 needs <em>L</em>·e<sup>−<em>N</em>/<em>L</em></sup> = −ln 0.95 = 0.0513, hence <em>N</em>/<em>L</em> = ln(625/0.0513) = 9.4 and <em>N</em> = 5,880 clones — three times the library is 95% coverage on average, and nine and a half times the library is a 95% chance of having missed nothing.</p>
+<p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="14"><title>Coverage against picks per library member</title><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><rect x="92" y="54" width="468" height="266" stroke-width="1"/><path d="M92 320L86 320" stroke-width="1"/><text x="82" y="325" text-anchor="end" fill="currentColor" stroke="none">0.00</text><path d="M92 254L86 254" stroke-width="1"/><text x="82" y="258" text-anchor="end" fill="currentColor" stroke="none">0.25</text><path d="M92 187L86 187" stroke-width="1"/><text x="82" y="192" text-anchor="end" fill="currentColor" stroke="none">0.50</text><path d="M92 120L86 120" stroke-width="1"/><text x="82" y="126" text-anchor="end" fill="currentColor" stroke="none">0.75</text><path d="M92 54L86 54" stroke-width="1"/><text x="82" y="59" text-anchor="end" fill="currentColor" stroke="none">1.00</text><path d="M92 320L92 326" stroke-width="1"/><text x="92" y="342" text-anchor="middle" fill="currentColor" stroke="none">0</text><path d="M186 320L186 326" stroke-width="1"/><text x="186" y="342" text-anchor="middle" fill="currentColor" stroke="none">2</text><path d="M279 320L279 326" stroke-width="1"/><text x="279" y="342" text-anchor="middle" fill="currentColor" stroke="none">4</text><path d="M373 320L373 326" stroke-width="1"/><text x="373" y="342" text-anchor="middle" fill="currentColor" stroke="none">6</text><path d="M466 320L466 326" stroke-width="1"/><text x="466" y="342" text-anchor="middle" fill="currentColor" stroke="none">8</text><path d="M560 320L560 326" stroke-width="1"/><text x="560" y="342" text-anchor="middle" fill="currentColor" stroke="none">10</text><text x="326" y="366" text-anchor="middle" fill="currentColor" stroke="none">picks per member, N / L</text><g transform="translate(26,187) rotate(-90)"><text x="0" y="0" text-anchor="middle" fill="currentColor" stroke="none">probability</text></g><path d="M92 320L100 276L109 240L117 210L125 184L134 163L142 145L150 130L159 118L167 107L176 99L184 91L192 85L201 80L209 76L217 72L226 69L234 67L242 65L251 63L259 61L268 60L276 59L284 58L293 58L301 57L309 57L318 56L326 56L334 55L343 55L351 55L359 55L368 55L376 55L384 55L393 54L401 54L410 54L418 54L426 54L435 54L443 54L451 54L460 54L468 54L476 54L485 54L493 54L502 54L510 54L518 54L527 54L535 54L543 54L552 54L560 54"/><path d="M92 320L100 320L109 320L117 320L125 320L134 320L142 320L150 320L159 320L167 320L176 320L184 320L192 320L201 320L209 320L217 320L226 320L234 320L242 320L251 320L259 320L268 320L276 320L284 320L293 320L301 320L309 319L318 318L326 316L334 312L343 306L351 297L359 286L368 273L376 257L384 240L393 223L401 206L410 189L418 173L426 158L435 144L443 132L451 121L460 111L468 103L476 95L485 89L493 84L502 79L510 75L518 72L527 69L535 67L543 65L552 63L560 61" stroke-dasharray="6 4"/><path d="M139 320L139 54" stroke-dasharray="2 4" stroke-width="1"/><path d="M232 320L232 54" stroke-dasharray="2 4" stroke-width="1"/><path d="M532 320L532 54" stroke-dasharray="2 4" stroke-width="1"/><text x="145" y="283" font-size="12" fill="currentColor" stroke="none">N = L</text><text x="238" y="283" font-size="12" fill="currentColor" stroke="none">N = 3L</text><text x="526" y="283" font-size="12" text-anchor="end" fill="currentColor" stroke="none">N = 9.4L</text><text x="298" y="107" font-size="12" fill="currentColor" stroke="none">expected fraction of variants present</text><text x="275" y="203" font-size="12" fill="currentColor" stroke="none">chance that every one of</text><text x="275" y="224" font-size="12" fill="currentColor" stroke="none">L = 625 is present</text><circle cx="139" cy="152" r="4.5" fill="currentColor"/><circle cx="232" cy="67" r="4.5" fill="currentColor"/><circle cx="532" cy="67" r="4.5" fill="currentColor"/><text x="92" y="406" font-size="12" fill="currentColor" stroke="none">Calculated: equiprobable members, independent picks, L = 625.</text></g></svg></p>
+<p><strong>Figure 34.6 — Calculated — two coverage questions with very different answers.</strong> <em>The solid curve is the expected fraction of variants present; the dashed curve is the probability that no variant at all is missing. Design to the first and you will be told the library was covered; design to the second and you will pay three times over for the privilege of being able to say so.</em></p>
+<p><strong>One number.</strong> For the anchor's 4 × 5 library, 1,875 clones gives 95% expected coverage and 5,880 gives a 95% chance that nothing is missing; the same library screened to one pick per member, 625 clones, sees 63%.</p>
+<p><strong>How it fails.</strong> The derivation assumes members are equally likely and picks independent, and assembled libraries are neither. Oligonucleotide pools have skewed representation, some assemblies are favoured, and some variants are toxic and lost on transformation. If one variant is present at a tenth of its nominal frequency, 1/<em>L</em> becomes 0.1/<em>L</em>, and 3<em>L</em> picks cover it with probability 1 − (1 − 0.1/625)<sup>1875</sup> = 0.26 rather than 0.95; recovering 95% confidence on that one variant takes about 18,700 picks. The practical consequence is that a library should be sequenced for representation before it is screened, not after a winner fails to reproduce.</p>
+<p><strong>Where this connects.</strong> The assembly chemistry that sets the skew is week 32's; the variant-library arithmetic recurs at week 37 for enzyme libraries, where <em>L</em> is astronomically larger and selection replaces screening; the design-build-test-learn loop this sits inside is week 39's.</p>
+<h3>4. The screen, not the library, sets the ceiling</h3>
+<p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 462" role="img" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="14"><title>Library size against screening capacity</title><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><rect x="92" y="44" width="408" height="286" stroke-width="1"/><path d="M92 330L86 330" stroke-width="1"/><text x="82" y="335" text-anchor="end" fill="currentColor" stroke="none">10<tspan font-size='10' dy='-5'>0</tspan></text><path d="M92 266L86 266" stroke-width="1"/><text x="82" y="271" text-anchor="end" fill="currentColor" stroke="none">10<tspan font-size='10' dy='-5'>2</tspan></text><path d="M92 203L86 203" stroke-width="1"/><text x="82" y="208" text-anchor="end" fill="currentColor" stroke="none">10<tspan font-size='10' dy='-5'>4</tspan></text><path d="M92 139L86 139" stroke-width="1"/><text x="82" y="144" text-anchor="end" fill="currentColor" stroke="none">10<tspan font-size='10' dy='-5'>6</tspan></text><path d="M92 76L86 76" stroke-width="1"/><text x="82" y="81" text-anchor="end" fill="currentColor" stroke="none">10<tspan font-size='10' dy='-5'>8</tspan></text><path d="M92 330L92 336" stroke-width="1"/><text x="92" y="352" text-anchor="middle" fill="currentColor" stroke="none">1</text><path d="M174 330L174 336" stroke-width="1"/><text x="174" y="352" text-anchor="middle" fill="currentColor" stroke="none">2</text><path d="M255 330L255 336" stroke-width="1"/><text x="255" y="352" text-anchor="middle" fill="currentColor" stroke="none">3</text><path d="M337 330L337 336" stroke-width="1"/><text x="337" y="352" text-anchor="middle" fill="currentColor" stroke="none">4</text><path d="M418 330L418 336" stroke-width="1"/><text x="418" y="352" text-anchor="middle" fill="currentColor" stroke="none">5</text><path d="M500 330L500 336" stroke-width="1"/><text x="500" y="352" text-anchor="middle" fill="currentColor" stroke="none">6</text><text x="296" y="376" text-anchor="middle" fill="currentColor" stroke="none">modules varied, m</text><g transform="translate(26,187) rotate(-90)"><text x="0" y="0" text-anchor="middle" fill="currentColor" stroke="none">clones needed, 3 × vᵐ</text></g><path d="M92 235L500 235" stroke-dasharray="5 4" stroke-width="1"/><text x="508" y="239" font-size="12" fill="currentColor" stroke="none">LC-MS 10³–10⁴, microtitre 10²–10³</text><path d="M92 171L500 171" stroke-dasharray="5 4" stroke-width="1"/><text x="508" y="175" font-size="12" fill="currentColor" stroke="none">plate colour  10⁵</text><path d="M92 92L500 92" stroke-dasharray="5 4" stroke-width="1"/><text x="508" y="96" font-size="12" fill="currentColor" stroke="none">FACS or droplets  10⁷–⁸</text><path d="M92 300L174 285L255 269L337 254L418 239L500 224" stroke-dasharray="2 3"/><circle cx="92" cy="300" r="4" fill="none"/><circle cx="174" cy="285" r="4" fill="none"/><circle cx="255" cy="269" r="4" fill="none"/><circle cx="337" cy="254" r="4" fill="none"/><circle cx="418" cy="239" r="4" fill="none"/><circle cx="500" cy="224" r="4" fill="none"/><path d="M92 293L174 270L255 248L337 226L418 204L500 182"/><circle cx="92" cy="293" r="4" fill="currentColor"/><circle cx="174" cy="270" r="4" fill="currentColor"/><circle cx="255" cy="248" r="4" fill="currentColor"/><circle cx="337" cy="226" r="4" fill="currentColor"/><circle cx="418" cy="204" r="4" fill="currentColor"/><circle cx="500" cy="182" r="4" fill="currentColor"/><text x="412" y="192" font-size="12" text-anchor="end" fill="currentColor" stroke="none">v = 5</text><text x="424" y="257" font-size="12" fill="currentColor" stroke="none">v = 3</text><circle cx="337" cy="226" r="8" fill="none"/><text x="325" y="214" font-size="12" text-anchor="end" fill="currentColor" stroke="none">4 × 5: 1,875 clones</text><text x="92" y="412" font-size="12" fill="currentColor" stroke="none">Calculated. Clones = 3vᵐ, the picks for 95% expected coverage; screen</text><text x="92" y="428" font-size="12" fill="currentColor" stroke="none">throughputs are order-of-magnitude bands per working week [OoM]. The 3 × 4 redesign,</text><text x="92" y="444" font-size="12" fill="currentColor" stroke="none">192 clones, lies between the two curves at m = 3; v = 4 is not plotted.</text></g></svg></p>
+<p><strong>Figure 34.4 — Calculated — library size against screening capacity.</strong> <em>Members grow as vᵐ and the screen does not, so the ambition — four modules at five variants — is the one design here that does not fit a week of LC-MS. The redesign that works is not a better screen but fewer varied modules, chosen from the control coefficients rather than from intuition.</em></p>
 <p>Order-of-magnitude throughputs: hand-picked microtitre cultures 10²–10³ a week; plate colour or halo screens 10⁴–10⁵; flow cytometry on a fluorescent proxy 10⁷–10⁸; droplet microfluidics 10⁶–10⁸; mass-spectrometry screening 10³–10⁴, with the advantage of measuring the actual product. The proxy is the catch: fluorescence is not titre. Match format to library size, then ask what the readout omits and design the confirmation assay for the winners.</p>
-<p><strong>5. Burden has four mechanisms and they are distinguishable</strong></p>
-<p>Ribosome competition from heterologous translation; precursor and cofactor drain; folding and chaperone load, including inclusion bodies; and the replication cost of the plasmid. They respond to different interventions, so a titre that falls with the strongest promoter diagnoses nothing until they are separated — by growth rate, a ribosome-fraction reporter, labelled-precursor fate and an inert-protein comparison. The strongest promoter often lowers titre because two of these rise faster than flux does, and because the amplified step&#x27;s control coefficient falls as it saturates.</p>
-<p><strong>6. The burden control is inert protein at matched mass, not an empty vector</strong></p>
-<p>An empty vector measures replication cost alone and so charges all synthesis cost to the pathway. The comparison is an equivalent mass of a protein that does nothing, from the same promoter, ribosome binding site and plasmid, with the mass verified rather than inferred from the promoter&#x27;s reputation. Pathway strain minus that control is the metabolic drain; control minus plasmid-free strain is the synthesis and replication cost.</p>
-<h3>Worked anchor</h3>
+<p><strong>Mechanism — what each format actually counts.</strong> A microtitre screen measures a culture; a plate screen measures a colony and its halo; cytometry and droplets measure single cells, which is why their ceilings are six orders higher — the assay volume is the cell or the drop, not the well. Droplet microfluidics has been run at about 10⁸ enzyme reactions in 10 hours, roughly a thousandfold faster and a millionfold cheaper than robotic plate screening [observation: Agresti et al., <em>Proc Natl Acad Sci USA</em> 107:4004–4009 (2010), doi:10.1073/pnas.0910781107]. A transcription-factor biosensor converts an intracellular metabolite concentration into fluorescence, which is what lets cell sorting screen a mutant library for a small molecule at all [observation: Binder, Schendzielorz, Stäbler, Krumbach, Hoffmann, Bott &amp; Eggeling, <em>Genome Biol</em> 13:R40 (2012), doi:10.1186/gb-2012-13-5-r40]. Mass spectrometry measures the product itself and has been the slow option because sample introduction was the bottleneck; acoustic ejection into an open-port interface has pushed sampling to six samples a second, which is 2 × 10⁶ a working week rather than 10³ [observation: Häbe et al., <em>Anal Chem</em> 92:12242–12249 (2020), doi:10.1021/acs.analchem.0c01632]. Keep the draft's 10³–10⁴ a week as the planning figure for a conventional chromatographic method on one instrument, and treat the acoustic figure as what the format can become when a method transfers to it.</p>
+<p><strong>Derivation.</strong> With a screen of throughput <em>θ</em> [clones·week⁻¹], covering a library to 95% takes</p>
+<p><em>T</em> = 3<em>L</em>/<em>θ</em> = 3<em>v</em><sup><em>m</em></sup>/<em>θ</em> [week].</p>
+<p>Dimension check: clones/(clones·week⁻¹) = week. Take logarithms to see the shape of the problem:</p>
+<p>log <em>T</em> = log 3 + <em>m</em>·log <em>v</em> − log <em>θ</em>.</p>
+<p><em>m</em> enters linearly in the logarithm, so each extra varied module multiplies the time by <em>v</em>; <em>θ</em> enters once. Limiting case: fix <em>T</em> at one week and solve for the modules a screen can afford,</p>
+<p><em>m</em><sub>max</sub> = log(<em>θ</em>/3)/log <em>v</em>,</p>
+<p>which for <em>v</em> = 5 gives <em>m</em><sub>max</sub> = 3.6 at <em>θ</em> = 10³ and 6.5 at <em>θ</em> = 10⁵. Buying two orders of magnitude of throughput buys you three more varied modules; cutting one module costs nothing and buys a factor of five.</p>
+<p><strong>One number.</strong> At 6 minutes a sample, 20 hours a day, five days, one instrument runs 1,000 samples a week; the 4 × 5 library's 1,875 clones take 1.9 weeks and the 3 × 4 library's 192 take 0.96 of a day.</p>
+<p><strong>How it fails.</strong> The ceiling is only real if the readout measures what you are selling. A fluorescent proxy reports the sensor's response to an intracellular concentration, not the titre in the broth, and the two come apart whenever export, degradation or sensor saturation differ between variants [causal hypothesis]. Growth-coupled selection fails differently: it finds anything that grows, including the cheat that deletes the pathway. The rule is to screen on the proxy and confirm the winners on the product, with the confirmation assay designed before the screen runs, because a winner you cannot confirm is a fortnight lost.</p>
+<p><strong>Where this connects.</strong> Growth coupling, which turns a screen into a selection, is week 26's; the biosensors that make the proxy are week 36's; high-throughput screening as an engineering discipline, and the statistics of picking winners out of noisy assays, are week 38's.</p>
+<h3>5. Burden has four mechanisms and they are distinguishable</h3>
+<p>Ribosome competition from heterologous translation; precursor and cofactor drain; folding and chaperone load, including inclusion bodies; and the replication cost of the plasmid. They respond to different interventions, so a titre that falls with the strongest promoter diagnoses nothing until they are separated — by growth rate, a ribosome-fraction reporter, labelled-precursor fate and an inert-protein comparison. The strongest promoter often lowers titre because two of these rise faster than flux does, and because the amplified step's control coefficient falls as it saturates.</p>
+<p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" role="img" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="14"><title>Separating the four burden mechanisms</title><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><text x="40" y="28" font-size="12" fill="currentColor" stroke="none">Schematic. One observation, four mechanisms, four controls.</text><rect x="40" y="44" width="300" height="48" stroke-width="1.4"/><text x="54" y="64" font-size="13" fill="currentColor" stroke="none">titre falls when the promoter</text><text x="54" y="82" font-size="13" fill="currentColor" stroke="none">is made stronger</text><path d="M62 140L96 140" stroke-width="1"/><rect x="100" y="118" width="206" height="44" stroke-width="1.4"/><text x="110" y="145" font-size="13" fill="currentColor" stroke="none">ribosome competition</text><rect x="322" y="118" width="246" height="44" stroke-dasharray="4 3" stroke-width="1"/><text x="332" y="136" font-size="12" fill="currentColor" stroke="none">inert protein at matched, verified</text><text x="332" y="154" font-size="12" fill="currentColor" stroke="none">mass, from the same construct</text><text x="104" y="180" font-size="12" font-style="italic" fill="currentColor" stroke="none">capacity falls with mass alone</text><path d="M62 224L96 224" stroke-width="1"/><rect x="100" y="202" width="206" height="44" stroke-width="1.4"/><text x="110" y="229" font-size="13" fill="currentColor" stroke="none">precursor or cofactor drain</text><rect x="322" y="202" width="246" height="44" stroke-dasharray="4 3" stroke-width="1"/><text x="332" y="220" font-size="12" fill="currentColor" stroke="none">labelled precursor fate: product</text><text x="332" y="238" font-size="12" fill="currentColor" stroke="none">against biomass</text><text x="104" y="264" font-size="12" font-style="italic" fill="currentColor" stroke="none">label leaves the product branch</text><path d="M62 308L96 308" stroke-width="1"/><rect x="100" y="286" width="206" height="44" stroke-width="1.4"/><text x="110" y="313" font-size="13" fill="currentColor" stroke="none">folding load</text><rect x="322" y="286" width="246" height="44" stroke-dasharray="4 3" stroke-width="1"/><text x="332" y="304" font-size="12" fill="currentColor" stroke="none">soluble against inclusion-body</text><text x="332" y="322" font-size="12" fill="currentColor" stroke="none">split, chaperone titration</text><text x="104" y="348" font-size="12" font-style="italic" fill="currentColor" stroke="none">protein made but not active</text><path d="M62 392L96 392" stroke-width="1"/><rect x="100" y="370" width="206" height="44" stroke-width="1.4"/><text x="110" y="397" font-size="13" fill="currentColor" stroke="none">plasmid replication cost</text><rect x="322" y="370" width="246" height="44" stroke-dasharray="4 3" stroke-width="1"/><text x="332" y="388" font-size="12" fill="currentColor" stroke="none">plasmid-free strain at the same</text><text x="332" y="406" font-size="12" fill="currentColor" stroke="none">expression from the genome</text><text x="104" y="432" font-size="12" font-style="italic" fill="currentColor" stroke="none">cost survives without the plasmid</text><path d="M62 92L62 392" stroke-width="1"/><text x="40" y="466" font-size="12" fill="currentColor" stroke="none">An empty vector tests only the last branch, which is why it is not the burden control.</text></g></svg></p>
+<p><strong>Figure 34.8 — Schematic — one observation, four mechanisms, four controls.</strong> <em>Every branch produces the same headline — more promoter, less product — and each is excluded by a different experiment. The decision tree is the experiment list, in the order that costs least.</em></p>
+<p><strong>Mechanism.</strong> The first three mechanisms are competition for a shared, finite pool: ribosomes and the translation apparatus, the precursor and cofactor pools, and the chaperones. The fourth is a fixed overhead paid in polymerase, nucleotides and replication capacity regardless of what the plasmid encodes. A fluorescent capacity monitor integrated into the genome makes the first measurable in vivo: as a construct uses more of the shared expression capacity, the monitor's output falls, and designs can be ranked by burden at matched output [observation: Ceroni, Algar, Stan &amp; Ellis, <em>Nat Methods</em> 12:415–418 (2015), doi:10.1038/nmeth.3339]. The growth-law framework supplies the accounting for the mass itself: protein the cell cannot use displaces the adjustable sectors of the proteome and growth falls in proportion [observation and model: Scott, Gunderson, Mateescu, Zhang &amp; Hwa, <em>Science</em> 330:1099–1102 (2010), doi:10.1126/science.1192588]. Folding is separable from synthesis because it has its own intervention — in a <em>Bacillus</em> expression campaign, tuning chaperones and proteases on top of an already-optimised promoter gave a further 2.6-fold, which is capacity that was being translated and then lost [observation: Lu, Yang, Yuan, Shi, Ouyang, Jiang, Yi &amp; Zhang, <em>Nucleic Acids Res</em> 47:e40 (2019), doi:10.1093/nar/gkz072]. Precursor drain is the mechanism that bites hardest in pathways: in the taxadiene work the limiting problem was not expression but the accumulation of indole, an inhibitory compound from a competing branch, which only appeared once upstream flux was raised [observation: Ajikumar et al., <em>Science</em> 330:70–74 (2010), doi:10.1126/science.1191652].</p>
+<p><strong>Derivation.</strong> Treat the proteome as sectors that sum to one: φ<sub>Q</sub> fixed, φ<sub>R</sub> ribosomal, φ<sub>P</sub> metabolic, and φ the heterologous pathway. Growth rate is proportional to the catalytic capacity left in the adjustable sectors, so with the pathway's mass taken from a sector of size φ<sub>max</sub>,</p>
+<p>μ(φ) = μ₀·(φ<sub>max</sub> − φ)/φ<sub>max</sub>,  hence  Δμ/μ₀ = φ/φ<sub>max</sub>.</p>
+<p>Dimension check: both sides are dimensionless; μ is in h⁻¹ on both sides of the first equation. Limiting cases: φ = 0 returns the unburdened rate, and φ = φ<sub>max</sub> gives zero growth, which is the statement that the sector is the budget. Now price the titre rather than the growth rate. With a specific production rate <em>q</em><sub>P</sub>(φ) that saturates in the protein allocated, the titre of a batch is</p>
+<p><em>P</em> = <em>q</em><sub>P</sub>(φ)·∫<em>X</em> d<em>t</em>,</p>
+<p>so titre is a product of a rising factor and a falling one and has an interior maximum. That is the shape the next figure draws.</p>
+<p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450" role="img" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="14"><title>Titre against the protein allocated to the pathway</title><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><rect x="92" y="40" width="448" height="290" stroke-width="1"/><path d="M92 330L86 330" stroke-width="1"/><text x="82" y="335" text-anchor="end" fill="currentColor" stroke="none">0</text><path d="M92 264L86 264" stroke-width="1"/><text x="82" y="269" text-anchor="end" fill="currentColor" stroke="none">5</text><path d="M92 198L86 198" stroke-width="1"/><text x="82" y="203" text-anchor="end" fill="currentColor" stroke="none">10</text><path d="M92 132L86 132" stroke-width="1"/><text x="82" y="137" text-anchor="end" fill="currentColor" stroke="none">15</text><path d="M92 66L86 66" stroke-width="1"/><text x="82" y="71" text-anchor="end" fill="currentColor" stroke="none">20</text><path d="M92 330L92 336" stroke-width="1"/><text x="92" y="352" text-anchor="middle" fill="currentColor" stroke="none">0.0</text><path d="M204 330L204 336" stroke-width="1"/><text x="204" y="352" text-anchor="middle" fill="currentColor" stroke="none">0.1</text><path d="M316 330L316 336" stroke-width="1"/><text x="316" y="352" text-anchor="middle" fill="currentColor" stroke="none">0.2</text><path d="M428 330L428 336" stroke-width="1"/><text x="428" y="352" text-anchor="middle" fill="currentColor" stroke="none">0.3</text><path d="M540 330L540 336" stroke-width="1"/><text x="540" y="352" text-anchor="middle" fill="currentColor" stroke="none">0.4</text><text x="316" y="376" text-anchor="middle" fill="currentColor" stroke="none">pathway protein as a fraction of total, φ</text><g transform="translate(26,185) rotate(-90)"><text x="0" y="0" text-anchor="middle" fill="currentColor" stroke="none">titre at 24 h (g/L)</text></g><path d="M93 322L101 273L109 234L117 202L124 176L132 155L140 137L148 122L156 109L164 99L172 90L179 83L187 77L195 72L203 69L211 66L219 65L226 64L234 64L242 65L250 67L258 70L266 73L273 77L281 82L289 88L297 95L305 102L313 111L320 120L328 131L336 143L344 156L352 170L360 187L368 205L375 225L383 244L391 259L399 272L407 282L415 290L422 297L430 303L438 307L446 311L454 314L462 317L469 319L477 320L485 322L493 323L501 324L509 325L516 326L524 326L532 327"/><circle cx="229" cy="64" r="4.5" fill="currentColor"/><text x="241" y="54" font-size="12" fill="currentColor" stroke="none">optimum φ = 0.12</text><circle cx="260" cy="71" r="4" fill="none"/><text x="272" y="91" font-size="12" fill="currentColor" stroke="none">φ = 0.15, the anchor's winner</text><circle cx="428" cy="301" r="4" fill="none"/><text x="418" y="291" font-size="12" text-anchor="end" fill="currentColor" stroke="none">φ = 0.30: the strongest promoter</text><path d="M540 330L540 40" stroke-dasharray="2 4" stroke-width="1"/><text x="534" y="54" font-size="12" text-anchor="end" fill="currentColor" stroke="none">metabolic sector exhausted</text><text x="92" y="420" font-size="12" fill="currentColor" stroke="none">Calculated: qP = 0.22φ/(0.06+φ) g gDW⁻¹ h⁻¹, μ = 0.60(0.40−φ)/0.40 h⁻¹, X₀ = 0.05 gDW/L,</text><text x="92" y="436" font-size="12" fill="currentColor" stroke="none">cap 10 gDW/L, 24 h batch. Piecewise: above φ = 0.253 the cap is not reached in 24 h.</text></g></svg></p>
+<p><strong>Figure 34.7 — Calculated — the optimum is interior, and the strongest promoter is past it.</strong> <em>Specific rate saturates in the protein allocated while growth falls linearly in it, so the titre curve has a single peak and a long right-hand collapse. The peak's position depends on every assumption printed under the figure; its existence does not.</em></p>
+<p><strong>One number.</strong> With the pathway at 15% of total protein and a metabolic sector of 40%, the growth penalty is 15/40 = 37.5%, quoted as 37% elsewhere in this module, and with week 31's wider divisor φ<sub>max</sub> = 0.48 it is 31%. Quote the divisor whenever you quote the penalty.</p>
+<p><strong>How it fails.</strong> The sector model is a coarse-grained fit, not a mechanism, and it assumes the heterologous protein is useless to the cell and that the displaced sector scales linearly [model output]. A pathway whose product is consumed, or whose enzymes are secreted, or whose expression is induced only after growth has stopped, breaks the proportionality. The four mechanisms are also not exclusive: a strong promoter can raise ribosome load, drain a precursor and overwhelm folding at once, and the controls below separate their contributions rather than choosing between them.</p>
+<p><strong>Where this connects.</strong> The protein budget and the allocation optimum are week 31's; the plasmid's replication cost and its segregational consequences are week 33's; dynamic regulation, which pays the burden only when the pathway is needed, is week 36's; adaptive laboratory evolution, which will remove the burden for you by removing the pathway, is week 39's.</p>
+<h3>6. The burden control is inert protein at matched mass, not an empty vector</h3>
+<p>An empty vector measures replication cost alone and so charges all synthesis cost to the pathway. The comparison is an equivalent mass of a protein that does nothing, from the same promoter, ribosome binding site and plasmid, with the mass verified rather than inferred from the promoter's reputation. Pathway strain minus that control is the metabolic drain; control minus plasmid-free strain is the synthesis and replication cost.</p>
+<p><strong>Derivation.</strong> Define three strains and one measured quantity, the specific growth rate μ [h⁻¹]:</p>
+<ul>
+<li>μ₀, the plasmid-free parent;</li>
+<li>μ<sub>I</sub>, the inert-protein control: same plasmid, same promoter and ribosome binding site, expressing a catalytically inert protein whose mass fraction φ<sub>I</sub> has been measured and matched to the pathway's φ<sub>P</sub>;</li>
+<li>μ<sub>X</sub>, the pathway strain.</li>
+</ul>
+<p>Then the decomposition is a pair of differences:</p>
+<p>synthesis and replication cost = μ₀ − μ<sub>I</sub>,
+  metabolic drain = μ<sub>I</sub> − μ<sub>X</sub>,
+  total burden = μ₀ − μ<sub>X</sub> = (μ₀ − μ<sub>I</sub>) + (μ<sub>I</sub> − μ<sub>X</sub>).</p>
+<p>Dimension check: every term is in h⁻¹, and the two components sum to the total identically, which is the only guarantee the design gives you. Limiting case: if the pathway's enzymes carry no flux — substrate absent — then μ<sub>X</sub> should equal μ<sub>I</sub>, and any residual difference is evidence that the enzymes are doing something other than their intended chemistry, or that the inert protein is not inert.</p>
+<p><strong>What the empty vector measures instead.</strong> An empty-vector strain differs from the parent only by the plasmid and its marker, so μ₀ − μ<sub>EV</sub> is the replication and maintenance cost alone. Using it as the control attributes the whole of (μ<sub>EV</sub> − μ<sub>X</sub>) to the pathway's chemistry, when most of that gap is the generic cost of synthesising any protein at that level. The error is one-sided: it always overstates the metabolic drain, and it overstates it most for the strongest promoters, which is exactly where the conclusion matters.</p>
+<p><strong>One number.</strong> At the anchor's 15% of total protein, the matched inert control should itself cost about 37% of the growth rate; if the inert control shows no growth penalty at all, the mass was not matched and the comparison is void — verify φ<sub>I</sub> by quantitative proteomics or a stained gel of a cell-equivalent load rather than inferring it from the promoter's reputation.</p>
+<p><strong>How it fails.</strong> No protein is perfectly inert: a fluorescent protein consumes oxygen and can be mildly toxic, and a bulky protein can titrate chaperones. The control also matches mass, not amino acid composition, so a pathway rich in a scarce amino acid pays a cost the control does not. Both failures are measurable — compare two different inert proteins, and compare the pathway's amino acid demand against the host's biosynthetic capacity — and neither is a reason to retreat to the empty vector.</p>
+<p><strong>Where this connects.</strong> The same control decides the proteome-level diagnosis in week 31 and the proteome level among week 26's five failure levels for a model-driven design; the integration route that removes the replication cost entirely is week 33's, and the editing that performs it is week 35's.</p>
+<h2>Worked anchor</h2>
 <p>Size a tuning library to a real screen, then price its burden.</p>
+<p><strong>Header.</strong> Boundary: one strain in one shake flask, plus the screening laboratory around it. Time window: the design-and-screen campaign, one to two weeks of instrument time, and one 24 h batch for the burden estimate. Conserved quantities: library members and total cell protein; instrument hours are the budget spent, not a conserved quantity. Rate basis: clones per week for the screen, specific growth rate μ [h⁻¹] for the burden. Outputs: a library size, a pick count, a redesigned library, and a predicted growth penalty.</p>
+<p><strong>Givens.</strong> Four modules at five variants each [design choice]. Product colourless with no sensor available [stated constraint]. One LC-MS instrument at 6 min per sample, 20 h a day [stated constraint]. Pathway at 15% of total protein, metabolic sector 40% [assumed; the sector figure is the coarse-grained estimate from week 31, [verify] against proteomics for your host]. Wild-type μ = 0.60 h⁻¹ [OoM, for a well-fed <em>E. coli</em> in minimal medium; check BioNumbers before citing]. Control coefficients and protein shares carried over from the week 31 model [model output].</p>
 <p>Four modules — precursor supply, the committed step, the downstream branch, cofactor regeneration — at five promoter-RBS variants each: L = 5⁴ = 625, and 95% expected coverage needs N = 3L = 1,875 clones.</p>
-<p>The screen: the product is colourless with no sensor yet, so detection is LC-MS on supernatant. At 6 minutes a sample, 20 hours a day, that is 1,000 a working week. Covering 1,875 takes two weeks with no room for repeats; a one-week budget allows about 1,000 picks, N/L = 1.6, which finds 1 − e^(−1.6) = 80% of variants.</p>
-<p>Redesign. Fix cofactor regeneration at the level week 31&#x27;s allocation analysis implies and drop to three modules at four variants: L = 4³ = 64, N = 192 clones. One day of instrument time, room for triplicate controls, and the winner can be re-screened rather than believed once.</p>
-<p>Which module gets the widest variation comes from the control coefficients: in the week 31 model the committed step carried C = 0.58 against a protein share of 0.21, the largest gap in the set.</p>
+<p>The screen: the product is colourless with no sensor yet, so detection is LC-MS on supernatant. At 6 minutes a sample, 20 hours a day, that is 1,000 a working week. Covering 1,875 takes 1.9 weeks, with no room for repeats; a one-week budget allows about 1,000 picks, N/L = 1.6, which finds 1 − e^(−1.6) = 80% of variants.</p>
+<p>Redesign. Fix cofactor regeneration at the level week 31's allocation analysis implies and drop to three modules at four variants: L = 4³ = 64, N = 192 clones. One day of instrument time, room for triplicate controls, and the winner can be re-screened rather than believed once.</p>
+<p>Which module gets the widest variation comes from the control coefficients: the committed step carried C = 0.58 [model output, week 31] against a protein share of 0.21 [scenario: the draft's figure for this anchor, not one of the four shares the week 31 model lists in the appendix], the largest gap in the set either way — +0.37 against 0.21 and +0.33 against the week 31 share of 0.25.</p>
 <p>The burden. Say the winner expresses the pathway at 15% of total protein against a metabolic sector of about 40%. If catalytic capacity scales with allocated protein and the drain comes from that sector, remaining capacity is (40 − 15)/40 = 0.63, which at a wild-type 0.60 h⁻¹ predicts about 0.38 h⁻¹: a 37% growth penalty, and the dominant cost where productivity is biomass times specific rate. Treat it as a bound, and test it with the inert-protein control at the same 15%.</p>
+<p><strong>Checks.</strong> One of the four results has an independent second route; the others do not, and are labelled accordingly. The coverage figure [independent]: the exponential form gives 1 − e⁻³ = 0.9502, and the exact binomial 1 − (1 − 1/625)^1875 = 0.9503, so the approximation is not carrying the argument. The growth penalty [same-formula]: computed as a capacity ratio it is 1 − (0.40 − 0.15)/0.40 = 0.375, and computed directly as the fraction of the sector displaced it is 0.15/0.40 = 0.375 — the same number by construction, which confirms the algebra and not the model. For a bound on the penalty [limit-bound], note that the pathway is 15% of all protein while the sector it draws from is less than half the proteome, so the penalty must lie between 15/100 and 15/40, that is between 15% and 37.5%; the headline 37% is that upper end rounded down, and week 31's divisor puts it at 31%.</p>
+<p><strong>What this does not establish.</strong> It does not establish that any of the 625 members produces more than the parent, that the winner's advantage is reproducible, or that the pathway actually reaches 15% of protein — that is an assumption to be measured, not a prediction. It does not establish the growth rate: the sector model gives an upper bound on the penalty from mass alone, with no carbon or cofactor drain in it, and the measured penalty can exceed it when drain is severe or fall below it when the host adjusts. Nor does the redesign establish that cofactor regeneration is at its optimum; it establishes only that the allocation analysis gives no reason to vary it first, which is a decision about where to spend picks.</p>
 <p><strong>Assumptions behind this calculation</strong></p>
 <ul>
-<li>library members equiprobable and picks independent, so coverage is 1 − e^(−N/L)</li>
-<li>one LC-MS instrument at 6 minutes per sample, 20 h a day</li>
-<li>pathway at 15% of total protein and the metabolic sector at 40%</li>
-<li>catalytic capacity proportional to the protein allocated to it</li>
-<li>the whole pathway drain taken from the metabolic sector</li>
-<li>control coefficients and protein shares carried over from the week 31 model</li>
+<li>
+<p>library members equiprobable and picks independent, so coverage is 1 − e^(−N/L)</p>
+</li>
+<li>
+<p>one LC-MS instrument at 6 minutes per sample, 20 h a day</p>
+</li>
+<li>
+<p>pathway at 15% of total protein and the metabolic sector at 40%</p>
+</li>
+<li>
+<p>catalytic capacity proportional to the protein allocated to it</p>
+</li>
+<li>
+<p>the whole pathway drain taken from the metabolic sector</p>
+</li>
+<li>
+<p>control coefficients and protein shares carried over from the week 31 model</p>
+</li>
 </ul>
-<h3>Reading map</h3>
-<table><thead><tr><th>Source</th><th>Treatment</th><th>Why</th></tr></thead><tbody><tr><td>Berg Ch 31 §31.2–31.4</td><td>Read closely</td><td>§31.2 is the prokaryotic operators and their binding proteins, §31.4 posttranscriptional control including attenuation. Draw the lac and trp logic from this.</td></tr><tr><td>Lee Ch 13 §13.5 — Optimization, Standardization, and Modularity in Gene Expression</td><td>Read closely</td><td>Substituted for the curriculum&#x27;s pointer to Lee Ch 11, which has no tuning section. §13.5 gives the mechanisms with their fold-ranges: the ~12,000-member synthetic expression module library at up to 13-fold, and promoter shuffling where 8.8% of transformants improved and the best reached 100-fold over P43.</td></tr><tr><td><a href="https://pubmed.ncbi.nlm.nih.gov/20929806/" target="_blank" rel="noopener">Ajikumar et al., taxadiene, Science 330:70 (2010)</a></td><td>Read closely</td><td>The multivariate-modular paper. Extract the modules — split at IPP, four of eight upstream MEP genes modulated, two downstream — and the library size of 16 strains; note that the 15,000-fold gain to about 1 g L⁻¹ came with indole found to be an inhibitor the design had not anticipated.</td></tr><tr><td>Alberts Ch 9 — Control of Gene Expression</td><td>Skim</td><td>Third edition, named sections: An Overview of Gene Control and How Genetic Switches Work. Skim for what changes in a eukaryotic host.</td></tr><tr><td>Berg Ch 32 §32.1–32.2</td><td>Skim</td><td>Chromatin and transcription-factor-driven initiation: why a yeast cassette is characterised at its integration site, not in isolation.</td></tr><tr><td>Lee Ch 6, reread</td><td>Skip</td><td>You need week 31&#x27;s conclusions, not its derivations: bring the coefficients and the allocation comparison forward.</td></tr></tbody></table>
-<h3>Common misconceptions</h3>
+<h2>Common misconceptions</h2>
 <ul>
-<li>That the strongest promoter gives the most product. Above the allocation optimum the extra protein buys saturated enzyme at rising burden, and the amplified step&#x27;s control coefficient falls as its substrate is drawn down.</li>
-<li>That a ribosome binding site calculator sets the expression level. It ranks variants and predicts absolute rate to about an order of magnitude; it is a tool for building a spread that is then measured.</li>
-<li>That an empty-vector control measures burden. It measures replication cost. The control is an equivalent, verified mass of inert protein from the same construct.</li>
+<li>
+<p>That the strongest promoter gives the most product. Above the allocation optimum the extra protein buys saturated enzyme at rising burden, and the amplified step's control coefficient falls as its substrate is drawn down.</p>
+</li>
+<li>
+<p>That a ribosome binding site calculator sets the expression level. It ranks variants and predicts absolute rate to about an order of magnitude; it is a tool for building a spread that is then measured.</p>
+</li>
+<li>
+<p>That an empty-vector control measures burden. It measures replication cost. The control is an equivalent, verified mass of inert protein from the same construct.</p>
+</li>
+<li>
+<p>That 95% coverage means the library was covered. It is an expectation over members, not a guarantee about any of them: at N = 3L about 31 of 625 variants are missing on average, and the picks needed for a 95% chance that <strong>none</strong> is missing are 9.4L, three times as many. The belief is attractive because one number is quoted for two different questions. The distinguishing observation is sequencing the picked clones: count distinct variants recovered and compare with 0.95L before concluding that the best member was seen.</p>
+</li>
+<li>
+<p>That codon optimisation is a reliable dial. It is attractive because codon adaptation correlates with expression across a genome, and vendors sell it as a service. In a library of 154 synonymous green fluorescent protein variants expressed from one promoter, protein levels varied 250-fold while codon bias did not correlate with expression; the folding energy of the messenger RNA near the 5′ end did [observation: Kudla, Murray, Tollervey &amp; Plotkin, <em>Science</em> 324:255–258 (2009), doi:10.1126/science.1170160]. A reanalysis of the same data argued that codon usage does measurably affect expression once the 5′ structure term is accounted for, so the question of how much of the effect is tRNA supply remains open [Supek &amp; Šmuc, <em>Genetics</em> 185:1129–1134 (2010), doi:10.1534/genetics.110.115477]. The distinguishing observation is to vary synonymous codons only outside the first ten codons, holding the predicted 5′ folding energy constant, and see whether expression still moves.</p>
+</li>
+<li>
+<p>That a part characterised in one construct keeps its value in the next. It is attractive because that is what the word "part" promises. Measured context effects are large enough to reorder a library, and the engineering answer is to design the junction rather than hope: with an expression-cassette architecture that fixes the transcript start and uses a bicistronic translation element, arbitrary genes were expressed within twofold of target about 93% of the time, across a 1,000-fold range [observation: Mutalik et al., <em>Nat Methods</em> 10:354–360 (2013), doi:10.1038/nmeth.2404]. The distinguishing observation is to measure the same part in two different genetic contexts in the same experiment; if the rank order changes, your characterisation belongs to the construct and not to the part.</p>
+</li>
 </ul>
-<h3>Check yourself before moving on</h3>
+<h2>Check yourself before moving on</h2>
 <p><strong>Q.</strong> Why does the strongest promoter often lower titre, and which four mechanisms would you distinguish experimentally?</p>
-<p><strong>A.</strong> Because flux stops responding while cost keeps rising: the enzyme saturates, its control coefficient falls, and the protein comes from a fixed budget. The four are ribosome competition, precursor or cofactor drain, folding load and plasmid replication cost. Separate them with inert protein at matched verified mass from the same construct, a ribosome reporter, labelled precursor fate into product against biomass, and the soluble-versus-inclusion-body split; a plasmid-free strain isolates replication.</p>
+<p><strong>A.</strong> Because flux stops responding while cost keeps rising: the enzyme saturates, its control coefficient falls, and the protein comes from a fixed budget. The four are ribosome competition, precursor or cofactor drain, folding load and plasmid replication cost. Separate them with inert protein at matched verified mass from the same construct, a ribosome reporter, labelled precursor fate into product against biomass, and the soluble-versus-inclusion-body split; a plasmid-free strain isolates replication. The likeliest wrong answer is "the promoter is too strong for the polymerase to sustain, so transcription itself fails" — appealing because it keeps the explanation inside the dial you turned, but it predicts that transcript level plateaus, which is testable and usually false; transcript rises while active enzyme and growth do not.</p>
 <p><strong>Q.</strong> Your library is 625 members and your screen does 1,000 assays a week. What do you do?</p>
-<p><strong>A.</strong> Recognise 1,000 picks as 1.6-fold coverage, finding 80% of variants with no replicates. Either enlarge the screen — a fluorescent or growth-coupled proxy moves throughput by orders of magnitude, at the price of measuring a proxy — or shrink the library, usually the right answer: fix the modules allocation analysis says are near optimum, keep three at four variants for 64 members and 192 picks, and spend the recovered capacity on replicates.</p>
+<p><strong>A.</strong> Recognise 1,000 picks as 1.6-fold coverage, finding 80% of variants with no replicates. Either enlarge the screen — a fluorescent or growth-coupled proxy moves throughput by orders of magnitude, at the price of measuring a proxy — or shrink the library, usually the right answer: fix the modules allocation analysis says are near optimum, keep three at four variants for 64 members and 192 picks, and spend the recovered capacity on replicates. The likeliest wrong answer is to run the full 1,875 picks over two weeks: it buys 95% expected coverage with no replicates, so the winner is a single unreplicated measurement from the tail of a noisy distribution, which is the most reliable way to spend a fortnight on an artefact.</p>
 <p><strong>Q.</strong> Which module should carry the widest variation, and how do you decide before building anything?</p>
-<p><strong>A.</strong> The one whose flux control coefficient most exceeds its share of the pathway protein budget, since the two are equal at the optimum and a gap marks mis-allocation. Compute both from the week 31 model and the proteomics: control above share means amplification should pay, below means protein can be given up. Decide this first, because vᵐ makes every extra varied module expensive.</p>
-<hr>
-
-<section class="study-transfer" aria-label="Week 34 application and teach-back">
+<p><strong>A.</strong> The one whose flux control coefficient most exceeds its share of the pathway protein budget, since the two are equal at the optimum and a gap marks mis-allocation. Compute both from the week 31 model and the proteomics: control above share means amplification should pay, below means protein can be given up. Decide this first, because vᵐ makes every extra varied module expensive. The likeliest wrong answer is "the first committed step, because that is the rate-limiting one" — a week 31 error wearing week 34 clothes: control is shared and redistributes after every intervention, so the committed step's claim has to be measured in this strain, not assumed from the pathway map.</p>
+<p><strong>Q.</strong> Estimate how many distinguishable expression levels a five-variant promoter–RBS set can actually deliver across a 1,000-fold range, given that your best predictor is accurate to a factor of about 2.3.</p>
+<p><strong>A.</strong> Five, and barely. Log-spaced over 1,000-fold, five variants sit 1000^(1/4) = 5.6-fold apart. Two designs separated by a factor <em>s</em>, each realised within a factor <em>e</em> of prediction, can swap rank only if <em>s</em> &lt; <em>e</em>²; with <em>e</em> = 2.3 that threshold is 5.3, so 5.6-fold spacing survives — just. Ten variants over the same range sit 2.2-fold apart, close enough that prediction error alone can reorder them, so the extra variants add clones without reliably adding resolution. The likeliest wrong answer is to quote the calculator's own correlation and conclude that ten levels are fine; correlation across a 10⁵-fold range is dominated by the extremes and says nothing about neighbours 2-fold apart.</p>
+<p><strong>Q.</strong> What would you measure to decide whether a disappointing titre at the strongest promoter is ribosome competition or precursor drain, and what result would make you change the construct rather than the medium?</p>
+<p><strong>A.</strong> Two measurements, run in the same experiment. First, an inert protein at matched, verified mass from the same promoter and plasmid: if it reproduces most of the growth penalty, the cost is generic synthesis, and ribosome competition is the live hypothesis — a capacity reporter will show the same ranking. Second, a labelled precursor: feed ¹³C substrate and follow the label into product, biomass and the competing branch, which is week 28's machinery used as a diagnostic. If the label piles up in a side branch or an inhibitory intermediate, that is drain, and the fix is a deletion or a downstream-module change rather than a weaker promoter. Change the construct when the inert control shows the penalty is generic and the label shows product flux is already saturated; change the medium when the label shows the precursor pool is simply empty. The likeliest wrong answer is to compare against an empty vector and conclude "metabolic burden": that comparison cannot separate the two and systematically favours the drain explanation.</p>
+<p><strong>Q.</strong> You inherit a strain with a tuned four-gene operon that works, and you are asked to move the pathway into the chromosome. What do you expect to change, and what do you measure first?</p>
+<p><strong>A.</strong> Expect dosage to fall by roughly the copy number of the origin you are leaving — measured means across common backbones run from about 4 copies for pSC101 to about 61 for pUC, with distributions so wide that single cells differ several-fold within one culture [observation: Shao, Rammohan, Anderson, Alperovich, Ross &amp; Voigt, <em>Nat Commun</em> 12:1475 (2021), doi:10.1038/s41467-021-21734-y] — and expect the relative balance between the genes to survive, since the architecture travels with the cassette. Measure dosage-corrected expression of each gene, not titre, first: if the ratios hold and only the overall level fell, you have a promoter problem with a known fix, integrating at several loci or moving up the promoter series; if the ratios changed, the new chromosomal context is interfering and the junctions need insulating. The likeliest wrong answer is to measure titre first and conclude the integration failed; titre confounds dosage, balance, burden relief and growth-rate change, all four of which moved at once.</p>
+<hr />
 <h3>Apply it to your fermentation experience</h3>
 <p><strong>Transfer prompt.</strong> For a proposed expression change, predict both the intended flux effect and the burden risk. Which measurements would tell whether more transcript produced more active enzyme?</p>
-<p class="meta">Use your actual thesis methods and results where you remember them. Mark missing information as unknown; do not assume the organisms were co-cultured, that a metabolite was measured, or that a proposed mechanism was demonstrated.</p>
+<p>Use your actual thesis methods and results where you remember them. Mark missing information as unknown; do not assume the organisms were co-cultured, that a metabolite was measured, or that a proposed mechanism was demonstrated.</p>
 <h3>Teach it back</h3>
-<p>Explain the week's concept from memory, work one number, and name one boundary. Then use the <a href="teach-back.html">five-minute teach-back protocol</a> and log it in the tracker.</p>
-</section>
-<nav class="weeknav" aria-label="Week navigation"><a href="week-33.html">&#8592; Week 33</a><a class="idx" href="index.html">Lecture index</a><a class="idx" href="case-study.html">Case study</a><a href="week-35.html">Week 35 &#8594;</a></nav>
-</main>
-<footer class="docfoot"><a href="../metabolic-engineering-tracker.html">&#8592; Course tracker</a><span>Metabolic engineering &middot; 55 weeks</span></footer>
-<script>
-(function(){var root=document.documentElement,key="me.theme";var bs=Array.prototype.slice.call(document.querySelectorAll(".appearance button"));
-function paint(v){bs.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-appearance")===v?"true":"false");});if(v==="auto")root.removeAttribute("data-theme");else root.setAttribute("data-theme",v);}
-var saved="auto";try{saved=localStorage.getItem(key)||"auto";}catch(e){}
-bs.forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-appearance");paint(v);try{localStorage.setItem(key,v);}catch(e){}});});paint(saved);})();
-</script>
-</body>
-</html>
+<p>Explain the week's concept from memory, work one number, and name one boundary. Then use the five-minute teach-back protocol and log it in the tracker.</p>
+<hr />
+<h2>Worked example 2 — what a five-variant promoter–RBS set can resolve (extension)</h2>
+<p><strong>Header.</strong> Boundary: the design file, before any DNA is ordered. Time window: none; this is a design calculation. Conserved quantities: the span of expression to be tiled. Rate basis: none — all quantities are ratios. Outputs: the number of variants worth ordering, and the spacing between them.</p>
+<p><strong>Givens.</strong> Target span 10³-fold [design choice]. Predictor accuracy <em>e</em> = 2.3-fold, the figure the original biophysical model reported on its own validation set across a 10⁵-fold range [observation: Salis, Mirsky &amp; Voigt, doi:10.1038/nbt.1568]. Assay noise ignored at this stage [assumption, revisited below].</p>
+<p><strong>Steps.</strong> With <em>n</em> variants log-spaced across a span <em>R</em>, the spacing factor is</p>
+<p><em>s</em> = <em>R</em><sup>1/(<em>n</em>−1)</sup>  [dimensionless].</p>
+<p>For <em>R</em> = 10³: <em>n</em> = 3 gives <em>s</em> = 31.6, <em>n</em> = 5 gives <em>s</em> = 5.62, <em>n</em> = 10 gives <em>s</em> = 2.15.</p>
+<p>Two neighbouring designs can exchange rank if the lower one lands at the top of its error band and the upper one at the bottom, which needs <em>s</em> &lt; <em>e</em>·<em>e</em> = <em>e</em>². With <em>e</em> = 2.3, <em>e</em>² = 5.29. So five variants at 5.62-fold spacing keep their designed order; ten at 2.15-fold cannot be relied on to, since the condition for a swap is then met. The largest <em>n</em> that a span <em>R</em> supports is</p>
+<p><em>n</em><sub>max</sub> = ⌊ln <em>R</em> / ln(<em>e</em>²)⌋ + 1 = ⌊6.908/1.666⌋ + 1 = 5.</p>
+<p><strong>Independent check.</strong> By repeated multiplication rather than logarithms: 5.29² = 28.0, 5.29³ = 148.0, 5.29⁴ = 783.1, 5.29⁵ = 4,142.7. Four spacings of 5.29 fit inside 10³ and five do not, so five variants is the ceiling — the same answer by a different route.</p>
+<p><strong>Assumptions.</strong> Error bands multiplicative and equal for every variant; rank order is what the screen needs; prediction error dominates assay noise. The last is the weak one: with triplicate assays at 20% coefficient of variation, measurement adds perhaps 1.4-fold of confusion on top of 2.3-fold of design error, which pushes the required spacing to roughly 7-fold and <em>n</em><sub>max</sub> to 4.</p>
+<p><strong>What this does not establish.</strong> It says nothing about which five levels to choose — only how many are distinguishable. It also does not say the designed levels are the realised ones; a variant that lands outside its band is not an error to be corrected but a measurement to be recorded, which is why the levels are measured after construction, not assumed from the design file.</p>
+<h2>Worked example 3 — enzyme mass from flux: what 15% of protein buys (extension)</h2>
+<p><strong>Header.</strong> Boundary: one gram of dry cells at steady state. Time window: one hour of balanced growth. Conserved quantities: cell protein mass, and carbon through the pathway. Rate basis: specific production rate <em>q</em><sub>P</sub> [g product·gDW⁻¹·h⁻¹]. Outputs: the protein mass fraction each pathway step demands, and whether the anchor's 15% is plausible.</p>
+<p><strong>Givens.</strong> <em>q</em><sub>P</sub> = 0.20 g·gDW⁻¹·h⁻¹ [design target; equivalent to 2 g·L⁻¹·h⁻¹ at 10 gDW·L⁻¹]. Product molar mass 150 g·mol⁻¹ [design choice]. Enzyme molar mass 50,000 g·mol⁻¹ [OoM for a soluble bacterial enzyme; check BioNumbers before citing]. Protein is 55% of dry weight [OoM; week 16 sets this from the biomass equation]. Turnover numbers <em>k</em><sub>cat</sub> spanning 0.1 to 100 s⁻¹ [OoM range; condition-dependent, check BRENDA or BioNumbers before citing].</p>
+<p><strong>Steps.</strong> The protein needed to carry a flux is the week 31 relation <em>m</em> = <em>v</em>·MW/<em>k</em><sub>cat</sub>. In units:</p>
+<p><em>v</em> = <em>q</em><sub>P</sub>/MW<sub>product</sub> = 0.20/150 = 1.33 × 10⁻³ mol·gDW⁻¹·h⁻¹,
+  <em>k</em><sub>cat</sub> = 1 s⁻¹ = 3,600 h⁻¹,
+  mol enzyme = <em>v</em>/<em>k</em><sub>cat</sub> = 1.33 × 10⁻³/3,600 = 3.70 × 10⁻⁷ mol·gDW⁻¹,
+  mass = 3.70 × 10⁻⁷ × 5 × 10⁴ = 1.85 × 10⁻² g·gDW⁻¹ = 1.9% of dry weight,
+  as a share of protein = 1.85 × 10⁻²/0.55 = 3.4%.</p>
+<p>Dimension check: (mol·gDW⁻¹·h⁻¹)/(h⁻¹) = mol·gDW⁻¹, and multiplying by g·mol⁻¹ gives g·gDW⁻¹. Scaling with <em>k</em><sub>cat</sub>, the same flux costs 0.034% of protein at 100 s⁻¹, 0.34% at 10 s⁻¹, 3.4% at 1 s⁻¹ and 34% at 0.1 s⁻¹.</p>
+<p>A four-step pathway with two steps at 1 s⁻¹ and two at 10 s⁻¹ costs 4.07 × 10⁻² g·gDW⁻¹, which is 7.4% of protein. To reach the anchor's 15%, the pathway must contain the equivalent of about four steps at 1 s⁻¹ — 4.5 steps exactly — or one step near 0.22 s⁻¹, since a single step's share is 3.4%/<em>k</em><sub>cat</sub> with <em>k</em><sub>cat</sub> in s⁻¹.</p>
+<p><strong>Independent check.</strong> Order of magnitude from the other end: a catalyst turning over once a second processes 3,600 molecules per hour; to make 1.33 × 10⁻³ mol·gDW⁻¹·h⁻¹ you need 1.33 × 10⁻³/3,600 mol of it, and one mole of a 50 kDa protein weighs 50 kg, so the mass is (1.33 × 10⁻³/3,600) × 50,000 ≈ 0.019 g per gram of cells — the same figure reached without rearranging the formula.</p>
+<p><strong>Assumptions.</strong> Every enzyme working at <em>k</em><sub>cat</sub>, which no enzyme in a cell does; one enzyme per step with no isoenzymes; no inactive fraction. All three push the true requirement upwards, often by two- to fivefold once substrate saturation is accounted for, so 15% of protein is a plausible figure for a pathway of ordinary enzymes at an ambitious rate, not a generous one.</p>
+<p><strong>What this does not establish.</strong> It does not say the cell will allocate that protein, only what the flux demands if it does. It also does not establish feasibility: a pathway demanding 40% of protein is not merely expensive, it is arithmetically impossible alongside a metabolic sector that must also run central metabolism, which is the point at which the honest response is to find a faster enzyme rather than a stronger promoter — week 37's problem, reached by week 34's arithmetic.</p>
+<h2>Worked example 4 — pricing the growth penalty in the vessel (extension)</h2>
+<p><strong>Header.</strong> Boundary: one 2 L bioreactor and, separately, the seed train that fills it. Time window: one 24 h batch, and the 31 generations of a seed train. Conserved quantities: substrate, and therefore the biomass ceiling. Rate basis: μ [h⁻¹] and <em>q</em><sub>P</sub> [g·gDW⁻¹·h⁻¹]. Outputs: titre, cycle productivity, and plasmid-free fraction, for the unburdened and burdened strains.</p>
+<p><strong>Givens.</strong> μ unburdened 0.60 h⁻¹, burdened 0.375 h⁻¹ [derived from the anchor's 37% penalty]. <em>q</em><sub>P</sub> unburdened 0.10, burdened 0.15 g·gDW⁻¹·h⁻¹ [scenario: the committed step's enzyme doubled, priced with week 31's control coefficient as 2^0.58 = 1.49 and applied to the specific rate — a local coefficient used over a finite change, so this is an approximation, not a model output]. Inoculum 0.05 gDW·L⁻¹, biomass ceiling 10 gDW·L⁻¹ set by the substrate in the medium [design choice]. Batch length 24 h; turnaround 6 h [design choice].</p>
+<p><strong>Steps.</strong> With growth to a substrate-set ceiling and production proportional to biomass, the titre of a batch of length <em>T</em> is</p>
+<p><em>P</em> = <em>q</em><sub>P</sub>·[(<em>X</em><sub>cap</sub> − <em>X</em>₀)/μ + <em>X</em><sub>cap</sub>·(<em>T</em> − <em>t</em><sub>cap</sub>)],  <em>t</em><sub>cap</sub> = ln(<em>X</em><sub>cap</sub>/<em>X</em>₀)/μ,</p>
+<p>where the first term is the integral of biomass during growth and the second is the stationary hold. Dimension check: g·gDW⁻¹·h⁻¹ × gDW·L⁻¹·h = g·L⁻¹. The expression holds only while <em>t</em><sub>cap</sub> ≤ <em>T</em>; below that growth rate the ceiling is never reached and the titre is <em>P</em> = <em>q</em><sub>P</sub>·(<em>X</em>₀e<sup>μ<em>T</em></sup> − <em>X</em>₀)/μ instead, which is the branch figure 34.7 uses above φ = 0.253.</p>
+<p>Unburdened: <em>t</em><sub>cap</sub> = ln(200)/0.60 = 8.83 h, <em>P</em> = 0.10 × [9.95/0.60 + 10 × 15.17] = 16.8 g·L⁻¹.
+Burdened: <em>t</em><sub>cap</sub> = ln(200)/0.375 = 14.13 h, <em>P</em> = 0.15 × [9.95/0.375 + 10 × 9.87] = 18.8 g·L⁻¹.</p>
+<p>The burdened strain takes 60% longer to fill the vessel and still finishes 12% ahead on titre, because the ceiling is set by substrate rather than by time and the specific rate gained more than the growth rate lost.</p>
+<p>Now harvest at the ceiling instead of holding, and count turnaround. Unburdened: 1.66 g·L⁻¹ in 8.83 + 6 = 14.8 h, which is 0.112 g·L⁻¹·h⁻¹ of cycle productivity. Burdened: 3.98 g·L⁻¹ in 14.13 + 6 = 20.1 h, which is 0.198 g·L⁻¹·h⁻¹. The burdened strain wins again — in this regime the penalty buys more integrated biomass-hours, not fewer.</p>
+<p>Then look at the seed train, with week 33's two-population result for an unselected plasmid at a loss probability per division of 10⁻⁴ over 31 generations. At Δμ = 0 segregation alone leaves 0.21% plasmid-free [week 33 revision 1, continuous model; the draft's 0.3% was retracted there]. Give the plasmid-free cells the burdened strain's growth advantage, Δμ = 0.225 h⁻¹, and week 33's Case 1 expression returns a <em>ratio</em> of plasmid-free to plasmid-bearing cells, r ≈ (R/Δμ)·e^(Δμ·t) with R = P·μ⁺ and t = 31·ln2/0.60 = 35.8 h, so r = 0.84 and the plasmid-free <em>fraction</em> is f⁻ = r/(1 + r) = 0.46. At Δμ = 0.15, r = 0.086 and f⁻ = 0.079; at 0.075, r = 0.012 and f⁻ = 0.012.</p>
+<p><strong>Independent check.</strong> The burdened titre recomputed term by term: 0.15 × 9.95/0.375 = 3.98 from the growth phase, and 0.15 × 10 × (24 − 14.13) = 14.81 from the hold, summing to 18.79 g·L⁻¹, which matches. The seed-train figure at Δμ = 0.15 reproduces week 33 revision 1's f⁻ = 7.9% by re-evaluating the same expression [same-formula], which is a check on the arithmetic and not on the model.</p>
+<p><strong>Assumptions.</strong> Biomass ceiling identical for both strains; <em>q</em><sub>P</sub> constant through growth and stationary phase; no product inhibition, no plasmid loss inside the production vessel, no lag; the loss probability per division unchanged by the burden.</p>
+<p><strong>What this does not establish.</strong> It does not establish that burden is harmless. It establishes that where the penalty is paid depends on what limits the process: in a substrate-limited batch it costs turnaround time, which an economist converts into capital charges and a scientist tends to ignore; in the seed train it costs the population itself, exponentially, and at Δμ = 0.225 h⁻¹ the burdened strain arrives at the production vessel with nearly half of its culture plasmid-free. The second effect, not the first, is why a 37% penalty is a construct-level problem rather than a scheduling one — and why induction is delayed to the last doublings.</p>
+<h2>Problems</h2>
+<p><strong>1. Numeric.</strong> You have three modules at six variants each and a plate-based colorimetric screen that handles 4,000 clones a week. (a) How many clones do you pick for 99% expected coverage, and how long does that take? (b) How many would a 95% chance of having missed nothing require? (c) With 4,000 picks in the week, how many triplicate measurements can you afford after (a), and what would you spend them on?</p>
+<p><strong>2. Design.</strong> Your host is the food-grade <em>Lactobacillus</em> of week 33, where antibiotic markers are excluded and transformation efficiency is low enough that a 2,000-member library is not realistic. The pathway has four steps; targeted proteomics gives pathway protein shares of 0.30, 0.35, 0.20, 0.15 and the model gives flux control coefficients 0.55, 0.20, 0.18, 0.07. Design the tuning campaign: which modules you vary and over what range, how many variants, how you screen, how many clones, and what you do with the winner. State the two measurements you would make before building anything, and the decision each one could overturn.</p>
+<p><strong>3. Critique.</strong> A paper reports a promoter library of theoretical size 864, built from four randomised elements, and states that over 2,400 transformants were screened "to achieve 95% probability of mutant coverage". It reports that 34 promoters were stronger than the reference promoter P43 for its target enzyme, which it gives as 8.8% (34/864) of total transformants, and that the best promoter was about 100-fold stronger than P43; tuning chaperones and proteases on top of that gave a further 2.6-fold, for 260-fold overall [Lu et al., <em>Nucleic Acids Res</em> 47:e40 (2019), doi:10.1093/nar/gkz072]. Audit the three numbers — the coverage claim, the 8.8%, and the 260-fold — and say for each whether it is supported, arithmetically inconsistent, or unsupported as stated. Then say what you would need from the supplementary material to settle each one.</p>
+<h3>Worked solutions</h3>
+<p><strong>1.</strong> (a) L = 6³ = 216. For an expected coverage <em>F</em>, N = −L·ln(1 − <em>F</em>), so N = −216 × ln(0.01) = 216 × 4.605 = 995 clones, which at 4,000 a week is 0.25 of a week — under two days. Check: expected missing members at that N are L·e^(−N/L) = 216 × 0.01 = 2.16, which is 1% of 216 as required. (b) Setting P(all present) = exp(−L·e^(−N/L)) = 0.95 needs L·e^(−N/L) = 0.0513, so N/L = ln(216/0.0513) = 8.35 and N = 1,803 clones — 1.8 times the picks for (a), and still under half a week. The gap between (a) and (b) is narrower here than for L = 625 because the logarithm grows slowly in L. (c) 4,000 − 995 = 3,005 picks are left, which is 1,002 triplicates. Spend them on, in order: triplicate re-screening of the top 20 to 50 hits, because a single-well winner from a 995-well screen is mostly noise; a representation check, by sequencing 50 to 100 unselected clones to test the equiprobability assumption the coverage figure rests on; and triplicate controls of the parent strain distributed across plates, which is how plate-position effects are caught.</p>
+<p><strong>2.</strong> The two measurements first, because they can overturn the design. Measure the actual protein shares in <strong>this</strong> host rather than importing them, since the model's shares came from another organism's proteome and a different growth rate; if the shares differ, the module ranking changes. Measure transformation efficiency with a control plasmid, in colony-forming units per microgram, because that number sets the largest library you can build and therefore the whole plan; if it is below about 10³ per transformation, a combinatorial library is out and the campaign becomes a small set of individually constructed cassettes.</p>
+<p>The design. Gap analysis gives control minus share of +0.25, −0.15, −0.02, −0.08, so step 1 is under-allocated and steps 2 and 4 over-allocated. Vary step 1 widely — five variants over two orders of magnitude, promoter and ribosome binding site together — and step 2 narrowly, three variants over roughly tenfold, because its surplus protein is the obvious source for step 1's deficit. Fix steps 3 and 4. That is L = 5 × 3 = 15 members, N = 3L = 45 clones for 95% expected coverage, and 85 clones for a 95% chance of having missed nothing — the Poisson form, <em>L</em>·ln(<em>L</em>/0.0513); at <em>L</em> = 15 that approximation is loose and the exact inclusion–exclusion value is 83 — both within reach of low-efficiency transformation and of individually picked cultures. Screen by the product assay directly at this size; there is no need for a proxy, and no need for a sensor that would itself have to be validated. Confirm the top three in triplicate against the parent, in the same block, with the medium you will actually use.</p>
+<p>The winner gets two further treatments. First, a burden audit: inert protein at matched, verified mass, expressed from the winning cassette, against the plasmid-free parent — three strains, growth rates, done once. Second, integration: with antibiotic selection excluded, a plasmid in a long fermentation is a liability, so move the winning cassette into the chromosome and accept the dosage loss, recovering it if necessary by integrating at more than one locus. Then re-measure, because the integration changes dosage, context and burden at once.</p>
+<p><strong>3.</strong> The coverage claim is arithmetically short, though close. For L = 864, 95% expected coverage needs N = −864 × ln(0.05) = 2,588 clones, that is 3L = 2,592; 2,400 gives 1 − e^(−2400/864) = 93.8%. The claim is therefore supported to within a few per cent of its own standard, and the correct statement is "about 94% expected coverage", not 95% — and if the intended claim was a 95% chance that no variant was missing, the requirement is 864 × ln(864/0.0513) = 8,400 clones, more than three times what was screened.</p>
+<p>The 8.8% is inconsistent as printed. Thirty-four out of 864 is 3.9%, and 34 out of the 2,400-plus transformants actually screened is 1.4%; neither is 8.8%, and 8.8% of 864 would be 76 promoters. The number cannot be checked from the main text, so it is unsupported as stated: either the denominator is a different count — the clones assayed in that particular experiment, say — or two figures have been transposed.</p>
+<p>The 260-fold is supported as a product but not as a measurement of one thing. It is about 100-fold from the promoter and 2.6-fold from chaperone and protease tuning, measured in a different strain background, and 100 × 2.6 = 260. Multiplying gains obtained in different backgrounds assumes the two interventions are independent, which is exactly what burden analysis says they need not be: relieving folding load changes how much of the promoter's extra transcript becomes active enzyme. The honest claim is 260-fold for the final strain against the P43 reference, which is what the paper's own framing supports, and not that the two interventions contribute independently.</p>
+<p>To settle all three: the supplementary data would need the number of clones actually assayed in the comparison that produced the 34, the distribution of library members recovered by sequencing — which tests the equiprobability assumption behind any coverage figure — and the growth rates of the final and reference strains, without which a 260-fold improvement in enzyme production cannot be converted into a volumetric productivity at all.</p>
+<h2>Frontier</h2>
+<p><strong>The open problem this week makes sharp.</strong> None of the work cited here predicts the burden of a construct before it is built. The dials are predictable to within about an order of magnitude and the burden is not predictable at all: a capacity monitor measures it after the fact, the growth-law framework prices the mass but not the drain, and the four mechanisms are separated by four separate experiments rather than by one model. The missing object is a predictive burden model that takes a sequence — promoter, ribosome binding site, coding sequences, copy number — and returns a growth-rate penalty with an uncertainty, decomposed into synthesis and drain. Everything needed for it exists in pieces: biophysical initiation models, proteome-constrained metabolic models from week 31, and measured capacity data. The sources cited here include no model that joins them and is then shown to predict a construct it was not fitted to.</p>
+<p><strong>A source to critique.</strong> Take Lu et al., <em>Nucleic Acids Res</em> 47:e40 (2019), doi:10.1093/nar/gkz072, the <em>Bacillus</em> multi-dimensional tuning paper audited in problem 3, and read it with four questions.</p>
+<ol>
+<li><strong>Claim level.</strong> Is the paper claiming that its promoter library is a general tuning tool, or that this particular enzyme's production was raised 260-fold in this host? Which of the two does the evidence support, and where does the text slide between them?</li>
+<li><strong>Missing controls.</strong> Where is the burden control? The chaperone and protease tuning implies a folding bottleneck, so what measurement distinguishes "more active enzyme per transcript" from "less ribosome competition" — and is there an inert-protein comparison, or only an untuned reference strain?</li>
+<li><strong>Decisive number.</strong> The growth rate of the final strain against the reference. Without it, 260-fold in enzyme per cell cannot be converted into enzyme per litre per hour, and a strain that grows half as fast gives back much of the gain.</li>
+<li><strong>The test.</strong> What single experiment would most change your reading of the paper? Candidate: express the best promoter's cassette with a catalytically dead version of the same enzyme, at matched verified mass, and measure growth and capacity — it separates the generic cost of making that much protein from everything specific to this enzyme, and it is three strains and an afternoon.</li>
+</ol>
+<p><strong>A PhD aim this week supports.</strong> To build and validate a sequence-to-burden predictor for multi-gene pathways, by measuring capacity, growth rate and labelled-precursor fate across a designed cassette library in one host, and testing whether a proteome-constrained model fitted to that library predicts the growth penalty of constructs it was not trained on.</p>
+<h2>Retrieval</h2>
+<p><strong>From week 33.</strong> A seed train from 1 mL at OD 1 to 50 m³ at OD 50 takes 31 doublings. For an unselected plasmid at a loss probability of 10⁻⁴ per division, what fraction of the harvest is plasmid-free with and without a 0.15 h⁻¹ growth advantage for the plasmid-free cells, and which of the two inputs — P or Δμ — is worth engineering? <em>(0.21% and about 7.9%; Δμ, because it sits in an exponent and P does not. This week's worked example 4 shows the same arithmetic punishing a 37% burden penalty at Δμ = 0.225 h⁻¹.)</em></p>
+<p><strong>From week 31.</strong> State the relationship between flux control coefficients and protein shares at an optimal allocation, and the conditions it needs. Then say why it is a better first experiment than amplification. <em>(C^J_i = e_i/E at the optimum, requiring a fixed budget, activity proportional to enzyme amount, an interior optimum, no shared or moonlighting enzymes, and this flux as the only objective; reallocation costs no extra protein and therefore adds no burden.)</em></p>
+<p><strong>From week 26.</strong> Name the five levels at which a model-driven design underperforms, and say which of them this week's tuning campaign actually addresses. <em>(Thermodynamic, kinetic, proteome, regulatory, toxicity. Tuning addresses the kinetic and proteome levels directly, touches the regulatory level by changing which host responses are triggered, and does nothing for the thermodynamic or toxicity levels — a step near equilibrium does not improve because you express more of it, and an inhibitory intermediate gets worse.)</em></p>
+<h2>Reading map</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Treatment</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Berg Ch 31 §31.2–31.4</td>
+<td>Read closely</td>
+<td>§31.2 is the prokaryotic operators and their binding proteins, §31.4 posttranscriptional control including attenuation. Draw the lac and trp logic from this.</td>
+</tr>
+<tr>
+<td>Lee Ch 13 §13.5 — Optimization, Standardization, and Modularity in Gene Expression</td>
+<td>Read closely</td>
+<td>Substituted for the curriculum's pointer to Lee Ch 11, which has no tuning section. §13.5 gives the mechanisms with their fold-ranges: the ~12,000-member synthetic expression module library at up to 13-fold, and promoter shuffling where 8.8% of transformants improved and the best reached 100-fold over P43. [Draft row kept; the 12,000-module figures are Sauer et al. 2018's and the 8.8% and 100-fold figures are Lu et al. 2019's — the text cites both, and problem 3 audits the latter.]</td>
+</tr>
+<tr>
+<td>Ajikumar et al., taxadiene, Science 330:70 (2010)</td>
+<td>Read closely</td>
+<td>The multivariate-modular paper. Extract the modules — split at IPP, four of eight upstream MEP genes modulated, two downstream — and the library size of 16 strains; note that the 15,000-fold gain to about 1 g L⁻¹ came with indole found to be an inhibitor the design had not anticipated.</td>
+</tr>
+<tr>
+<td>Alberts Ch 9 — Control of Gene Expression</td>
+<td>Skim</td>
+<td>Third edition, named sections: An Overview of Gene Control and How Genetic Switches Work. Skim for what changes in a eukaryotic host.</td>
+</tr>
+<tr>
+<td>Berg Ch 32 §32.1–32.2</td>
+<td>Skim</td>
+<td>Chromatin and transcription-factor-driven initiation: why a yeast cassette is characterised at its integration site, not in isolation.</td>
+</tr>
+<tr>
+<td>Lee Ch 6, reread</td>
+<td>Skip</td>
+<td>You need week 31's conclusions, not its derivations: bring the coefficients and the allocation comparison forward.</td>
+</tr>
+<tr>
+<td>Salis, Mirsky &amp; Voigt 2009; Espah Borujeni, Channarasappa &amp; Salis 2014</td>
+<td>Read closely</td>
+<td>The two papers behind every ribosome binding site calculator you will use. Read the first for the model and its 2.3-fold accuracy claim, the second for why the 5′ UTR's standby region matters and where the model's assumptions sit.</td>
+</tr>
+<tr>
+<td>Sauer et al., ACS Synth Biol 7:1773 (2018)</td>
+<td>Read closely</td>
+<td>The ~12,000 synthetic expression modules behind the reading above: five orders of magnitude of dynamic range, 13-fold over the native veg module, and the finding that the 5′ end of the messenger RNA contributed most of the variance.</td>
+</tr>
+<tr>
+<td>Lim, Lee &amp; Hussein 2011</td>
+<td>Skim</td>
+<td>Four pages are enough: the synthetic-operon design that isolates position from regulation, and the 40%-per-kilobase slope.</td>
+</tr>
+<tr>
+<td>Mutalik et al., Nat Methods 10:354 (2013)</td>
+<td>Skim</td>
+<td>Skim the bicistronic design and the 93%-within-twofold claim, then look hard at what had to be fixed — a common transcript start — to get there.</td>
+</tr>
+<tr>
+<td>Ceroni, Algar, Stan &amp; Ellis 2015</td>
+<td>Read closely</td>
+<td>The capacity monitor: what it measures, what it does not, and why "burden" became a quantity rather than an adjective.</td>
+</tr>
+</tbody>
+</table>
+<h2>Sources and paper log</h2>
+<p>Full citation, DOI, and one line on why the paper matters. Status against the context pack: Ajikumar et al. 2010 is in pack Section C, and Scott et al. 2010 is among the rows the course owner approved on 20 Nov 2026 but which are not yet pasted into the pack; the other seventeen entries are outside SOURCES, because pack Section C has no coverage of phase 6. This is a pack gap, not a claim that these papers need no approval.</p>
+<ul>
+<li>Agresti, J. J., Antipov, E., Abate, A. R., Ahn, K., Rowat, A. C., Baret, J.-C., Marquez, M., Klibanov, A. M., Griffiths, A. D. &amp; Weitz, D. A. Ultrahigh-throughput screening in drop-based microfluidics for directed evolution. <em>Proc Natl Acad Sci USA</em> 107:4004–4009 (2010). doi:10.1073/pnas.0910781107 — <em>Sets the measured ceiling for droplet screening — about 10⁸ reactions in 10 h — behind idea 4's single-cell throughput bands.</em></li>
+<li>Ajikumar, P. K., Xiao, W.-H., Tyo, K. E. J., Wang, Y., Simeon, F., Leonard, E., Mucha, O., Phon, T. H., Pfeifer, B. &amp; Stephanopoulos, G. Isoprenoid pathway optimization for Taxol precursor overproduction in <em>Escherichia coli</em>. <em>Science</em> 330:70–74 (2010). doi:10.1126/science.1191652 — <em>The multivariate-modular campaign idea 3 sizes its library against, and the source of the indole result idea 5 uses for precursor drain.</em></li>
+<li>Binder, S., Schendzielorz, G., Stäbler, N., Krumbach, K., Hoffmann, K., Bott, M. &amp; Eggeling, L. A high-throughput approach to identify genomic variants of bacterial metabolite producers at the single-cell level. <em>Genome Biol</em> 13:R40 (2012). doi:10.1186/gb-2012-13-5-r40 — <em>Shows a transcription-factor biosensor turning an intracellular metabolite into a sortable signal, which is what makes idea 4's proxy screens possible at all.</em></li>
+<li>Ceroni, F., Algar, R., Stan, G.-B. &amp; Ellis, T. Quantifying cellular capacity identifies gene expression designs with reduced burden. <em>Nat Methods</em> 12:415–418 (2015). doi:10.1038/nmeth.3339 — <em>The capacity monitor that makes burden a measured quantity rather than an adjective; idea 5's first mechanism and the frontier's "after the fact" limitation.</em></li>
+<li>Chen, Y.-J., Liu, P., Nielsen, A. A. K., Brophy, J. A. N., Clancy, K., Peterson, T. &amp; Voigt, C. A. Characterization of 582 natural and synthetic terminators and quantification of their design constraints. <em>Nat Methods</em> 10:659–664 (2013). doi:10.1038/nmeth.2515 — <em>582 terminators measured as a continuum of strengths: the evidence for idea 2's graded read-through and its design rules.</em></li>
+<li>Espah Borujeni, A., Channarasappa, A. S. &amp; Salis, H. M. Translation rate is controlled by coupled trade-offs between site accessibility, selective RNA unfolding and sliding at upstream standby sites. <em>Nucleic Acids Res</em> 42:2646–2659 (2014). doi:10.1093/nar/gkt1139 — <em>The biophysical model of translation initiation that makes idea 1's <em>k</em><sub>tl</sub> a mechanism rather than a fitted parameter.</em></li>
+<li>Häbe, T. T., Liu, C., Covey, T. R., Simon, R. P., Reindl, W., Büttner, F. H., Winter, M., Bischoff, D., Luippold, A. H. &amp; Runge, F. Ultrahigh-throughput ESI-MS: sampling pushed to six samples per second by acoustic ejection mass spectrometry. <em>Anal Chem</em> 92:12242–12249 (2020). doi:10.1021/acs.analchem.0c01632 — <em>Acoustic ejection at six samples a second: the figure showing idea 4's mass-spectrometry ceiling is a sample-introduction limit, not a format limit.</em></li>
+<li>Kudla, G., Murray, A. W., Tollervey, D. &amp; Plotkin, J. B. Coding-sequence determinants of gene expression in <em>Escherichia coli</em>. <em>Science</em> 324:255–258 (2009). doi:10.1126/science.1170160 — <em>The 154-variant synonymous library that breaks codon optimisation as a reliable dial; misconception 5 rests on it.</em></li>
+<li>Lim, H. N., Lee, Y. &amp; Hussein, R. Fundamental relationship between operon organization and gene expression. <em>Proc Natl Acad Sci USA</em> 108:10626–10631 (2011). doi:10.1073/pnas.1105692108 — <em>The synthetic operon that isolates gene position from regulation and supplies idea 2's 40%-per-kilobase slope.</em></li>
+<li>Lou, C., Stanton, B., Chen, Y.-J., Munsky, B. &amp; Voigt, C. A. Ribozyme-based insulator parts buffer synthetic circuits from genetic context. <em>Nat Biotechnol</em> 30:1137–1142 (2012). doi:10.1038/nbt.2401 — <em>Ribozyme insulation: the engineerable junction in idea 2, and the reason insulation is a design choice rather than a hope.</em></li>
+<li>Lu, Z., Yang, S., Yuan, X., Shi, Y., Ouyang, L., Jiang, S., Yi, L. &amp; Zhang, G. CRISPR-assisted multi-dimensional regulation for fine-tuning gene expression in <em>Bacillus subtilis</em>. <em>Nucleic Acids Res</em> 47:e40 (2019). doi:10.1093/nar/gkz072 — <em>The multi-dimensional tuning campaign audited in problem 3, and the source of idea 5's 2.6-fold folding-and-protease gain.</em></li>
+<li>Mutalik, V. K., Guimaraes, J. C., Cambray, G., Lam, C., Christoffersen, M. J., Mai, Q.-A., Tran, A. B., Paull, M., Keasling, J. D., Arkin, A. P. &amp; Endy, D. Precise and reliable gene expression via standard transcription and translation initiation elements. <em>Nat Methods</em> 10:354–360 (2013). doi:10.1038/nmeth.2404 — <em>The bicistronic architecture that makes parts reusable to within twofold; misconception 7's engineering answer.</em></li>
+<li>Pfleger, B. F., Pitera, D. J., Smolke, C. D. &amp; Keasling, J. D. Combinatorial engineering of intergenic regions in operons tunes expression of multiple genes. <em>Nat Biotechnol</em> 24:1027–1032 (2006). doi:10.1038/nbt1226 — <em>Tunable intergenic regions — the evidence that the junction between two genes in an operon is itself a library (idea 2).</em></li>
+<li>Roots, C. T., Lukasiewicz, A. &amp; Barrick, J. E. OSTIR: open source translation initiation rate prediction. <em>J Open Source Softw</em> 6(64):3362 (2021). doi:10.21105/joss.03362 — <em>The independent reimplementation whose 53%-within-twofold sets the honest accuracy of initiation prediction in idea 1.</em></li>
+<li>Salis, H. M., Mirsky, E. A. &amp; Voigt, C. A. Automated design of synthetic ribosome binding sites to control protein expression. <em>Nat Biotechnol</em> 27:946–950 (2009). doi:10.1038/nbt.1568 — <em>The original calculator and its 2.3-fold accuracy claim, on which worked example 2's resolution limit depends.</em></li>
+<li>Sauer, C., Ver Loren van Themaat, E., Boender, L. G. M., Groothuis, D., Cruz, R., Hamoen, L. W., Harwood, C. R. &amp; van Rij, T. Exploring the nonconserved sequence space of synthetic expression modules in <em>Bacillus subtilis</em>. <em>ACS Synth Biol</em> 7:1773–1784 (2018). doi:10.1021/acssynbio.8b00110 — <em>The ~12,000 synthetic expression modules behind idea 2's architecture claim, which the draft attributed to Lee §13.5.</em></li>
+<li>Scott, M., Gunderson, C. W., Mateescu, E. M., Zhang, Z. &amp; Hwa, T. Interdependence of cell growth and gene expression: origins and consequences. <em>Science</em> 330:1099–1102 (2010). doi:10.1126/science.1192588 — <em>The growth law that prices heterologous protein mass against the adjustable proteome sectors; idea 5's derivation.</em></li>
+<li>Shao, B., Rammohan, J., Anderson, D. A., Alperovich, N., Ross, D. &amp; Voigt, C. A. Single-cell measurement of plasmid copy number and promoter activity. <em>Nat Commun</em> 12:1475 (2021). doi:10.1038/s41467-021-21734-y — <em>Single-cell copy numbers per backbone, including the spread within one culture: the dosage figures self-check Q6 needs.</em></li>
+<li>Supek, F. &amp; Šmuc, T. On relevance of codon usage to expression of synthetic and natural genes in <em>Escherichia coli</em>. <em>Genetics</em> 185:1129–1134 (2010). doi:10.1534/genetics.110.115477 — <em>The reanalysis that keeps the codon-usage question open rather than closed; the second half of misconception 5.</em></li>
+</ul>
+<hr />
+<h2>Appendix — author-side record</h2>
+<p><em>Not required reading. This section records how the module was built, what was checked, and what rests on assumption.</em></p>
+<h3>Inputs</h3>
+<ul>
+<li>Week type: methods (from <code>course/week-types.md</code>).</li>
+<li>Brief: none; the week file names no Brief.</li>
+<li>Base draft: <code>course/weeks/week-34.md</code>; section order, headings, core ideas, figure caption and numbers carried forward.</li>
+<li>Assumption — hour budget: the draft states none and its framing names no session count, so one session is taken as 1.5 h and the core route is sized at four sessions, 6 h.</li>
+<li>Assumption — the week 31 carry-over: control coefficients 0.58/0.27/0.12/0.03 and shares 0.25/0.40/0.25/0.10 are model outputs of the week 31 model, used here as given. The anchor's 0.21 share for the committed step is <em>not</em> one of those four shares; it is carried from the draft and treated here as a scenario input. The gap that selects the module to vary is +0.37 against 0.21 and +0.33 against the week 31 share of 0.25, so the ranking does not depend on which is used.</li>
+<li>Assumption — wild-type μ = 0.60 h⁻¹, metabolic sector 0.40, pathway 15% of protein: the draft's figures, treated as stated inputs rather than measurements.</li>
+<li>Assumption — worked example 3's biomass composition (protein 55% of dry weight) and enzyme molar mass (50 kDa): order-of-magnitude figures, flagged in place.</li>
+<li>Assumption — worked example 4's process parameters (inoculum 0.05 gDW/L, ceiling 10 gDW/L, 24 h batch, 6 h turnaround, <em>q</em><sub>P</sub> 0.10 → 0.15): design choices, not data.</li>
+</ul>
+<h3>Audit</h3>
+<ol>
+<li>Draft idea 1 asserted the dial ranges but derived nothing; a steady-state derivation of the multiplicative composition and its dimension check were added.</li>
+<li>Draft idea 2 gave the position effect as a claim; the measured 40%-per-kilobase slope and the resulting 1.65-fold ratio were added, with the paper that isolates geometry from regulation.</li>
+<li>Draft idea 3 gave the coverage law without derivation and conflated expected coverage with the probability that nothing is missing; both are now derived and separated, and the skewed-library failure is quantified.</li>
+<li>Draft idea 4's throughput bands are order-of-magnitude and uncited; measured counterparts were added for droplets, biosensor sorting and mass spectrometry, with the draft figures kept as the planning numbers.</li>
+<li>Draft idea 5 listed four mechanisms without the growth-law algebra; μ(φ) and Δμ/μ = φ/φ<sub>max</sub> were derived, and the titre optimum drawn.</li>
+<li>Draft idea 6 stated the control without the three-strain decomposition; the two differences and the one-sided error of the empty vector were added.</li>
+<li>The draft's reading map attributes "8.8% of transformants improved" to Lee §13.5; retrieval traces the figure to Lu et al. 2019, where it is printed as 8.8% (34/864) — a per-member denominator that does not yield 8.8% either. The draft line is preserved verbatim in the reading map and the inconsistency is made the subject of problem 3 rather than silently corrected.</li>
+<li>No draft number was changed. Measured values retrieved this session sit beside the draft ranges where they differ (copy number, calculator accuracy, mass-spectrometry throughput).</li>
+<li>The 15% protein allocation is nowhere established as achievable; worked example 3 tests it against enzyme kinetics and finds it plausible only for slow enzymes, which is stated in place.</li>
+<li>Figure 34.4's draft caption called the plot an illustrative simulation; the plotted coordinates are exact design arithmetic, so the caption was corrected to "Calculated" and the change is logged below rather than kept verbatim.</li>
+</ol>
+<h3>Verification</h3>
+<p>Non-trivial or changed calculations, each with its second route and the kind of check that route provides. Only the coverage row is independent; the rest re-enter the same expression and check the arithmetic, not the model:</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Route 1</th>
+<th>Route 2</th>
+<th>Match</th>
+<th>Check type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coverage at N = 3L, L = 625</td>
+<td>1 − e⁻³ = 0.9502</td>
+<td>binomial 1 − (1 − 1/625)^1875 = 0.9503</td>
+<td>yes, to 3 dp</td>
+<td>independent</td>
+</tr>
+<tr>
+<td>Picks for 95% chance all present, L = 625</td>
+<td>L·ln(L/−ln 0.95) = 5,880</td>
+<td>expected missing at that N = 625·e^(−9.41) = 0.0513 = −ln 0.95</td>
+<td>yes</td>
+<td>back-substitution</td>
+</tr>
+<tr>
+<td>Growth penalty at φ = 0.15, φ<sub>max</sub> = 0.40</td>
+<td>1 − (0.40 − 0.15)/0.40 = 0.375</td>
+<td>φ/φ<sub>max</sub> = 0.375</td>
+<td>yes, identically</td>
+<td>same-formula (algebraic identity)</td>
+</tr>
+<tr>
+<td>Penalty bound</td>
+<td>15/40 = 37.5%</td>
+<td>bracketed by 15/100 and 15/40</td>
+<td>consistent</td>
+<td>limit-bound</td>
+</tr>
+<tr>
+<td>Operon first/last ratio, 3 × 1.2 kb</td>
+<td>(1 + 0.4 × 3.6)/(1 + 0.4 × 1.2) = 1.649</td>
+<td>2.44/1.48 = 1.649</td>
+<td>yes</td>
+<td>same-formula</td>
+</tr>
+<tr>
+<td>Dial product</td>
+<td>50 × 10³ × 10² × 3 = 1.5 × 10⁷</td>
+<td>10^(1.70 + 3 + 2 + 0.48) = 1.5 × 10⁷</td>
+<td>yes</td>
+<td>rearrangement (logarithms)</td>
+</tr>
+<tr>
+<td>Variants resolvable over 10³ at e = 2.3</td>
+<td>⌊ln10³/ln(2.3²)⌋ + 1 = 5</td>
+<td>5.29⁴ = 783 &lt; 10³ &lt; 5.29⁵ = 4,143</td>
+<td>yes</td>
+<td>rearrangement (repeated multiplication)</td>
+</tr>
+<tr>
+<td>Enzyme mass at <em>k</em><sub>cat</sub> = 1 s⁻¹</td>
+<td><em>v</em>·MW/<em>k</em><sub>cat</sub> = 1.85 × 10⁻² g/gDW</td>
+<td>(1.33 × 10⁻³/3,600) × 5 × 10⁴ = 1.85 × 10⁻²</td>
+<td>yes</td>
+<td>rearrangement</td>
+</tr>
+<tr>
+<td>Burdened 24 h titre</td>
+<td>formula = 18.79 g/L</td>
+<td>3.98 (growth) + 14.81 (hold) = 18.79</td>
+<td>yes</td>
+<td>back-substitution (term by term)</td>
+</tr>
+<tr>
+<td>Seed-train ratio r at Δμ = 0.15 h⁻¹</td>
+<td>(R/Δμ)e^(Δμt) = 0.0861, so f⁻ = r/(1+r) = 0.0793</td>
+<td>week 33 revision 1's value for the same expression, f⁻ = 0.079</td>
+<td>yes</td>
+<td>same-formula</td>
+</tr>
+<tr>
+<td>Problem 1 picks for 99%</td>
+<td>−216·ln 0.01 = 995</td>
+<td>expected missing = 216 × 0.01 = 2.16 = 1% of L</td>
+<td>yes</td>
+<td>back-substitution</td>
+</tr>
+<tr>
+<td>Published coverage claim, L = 864</td>
+<td>1 − e^(−2400/864) = 0.938</td>
+<td>3L = 2,592 &gt; 2,400</td>
+<td>consistent</td>
+<td>same-formula</td>
+</tr>
+</tbody>
+</table>
+<p>Calculated figures — inputs, plotted quantity, and a recomputation of one plotted point from the same expression [same-formula]:</p>
+<table>
+<thead>
+<tr>
+<th>Figure</th>
+<th>Inputs</th>
+<th>Plotted</th>
+<th>Point checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>34.4</td>
+<td>v = 3 and 5, m = 1…6; screen bands 10³, 10⁵, 10⁷–10⁸ per week</td>
+<td>clones 3·v<sup>m</sup> on log₁₀</td>
+<td>m = 4, v = 5: 3 × 625 = 1,875; log₁₀ = 3.273, drawn between the 10³ and 10⁵ bands</td>
+</tr>
+<tr>
+<td>34.6</td>
+<td>L = 625, equiprobable members, independent picks</td>
+<td>1 − e^(−N/L) and exp(−L·e^(−N/L))</td>
+<td>N/L = 3: 0.9502 against the binomial 0.9503</td>
+</tr>
+<tr>
+<td>34.7</td>
+<td><em>q</em><sub>P</sub> = 0.22φ/(0.06 + φ), μ = 0.60(0.40 − φ)/0.40, X₀ = 0.05, X<sub>cap</sub> = 10 gDW/L, T = 24 h</td>
+<td>titre at 24 h against φ</td>
+<td>φ = 0.15: 19.681 g/L by the model function, 19.681 g/L recomputed term by term</td>
+</tr>
+</tbody>
+</table>
+<p>[verify] numbers, grouped:</p>
+<ul>
+<li>Physiological order-of-magnitude figures: wild-type μ = 0.60 h⁻¹; metabolic sector 0.40 of proteome; protein 55% of dry weight; enzyme molar mass 50 kDa; <em>k</em><sub>cat</sub> 0.1–100 s⁻¹. All condition-dependent — check BioNumbers or BRENDA before citing any of them.</li>
+<li>Instrument figures: LC-MS 6 min per sample, 20 h per day; screen throughput bands. Order-of-magnitude, facility-dependent.</li>
+<li>Carried model outputs: week 31's control coefficients and protein shares, including the anchor's 0.21 share.</li>
+</ul>
+<p>Citation provenance — the author's own note on where each reference came from, not a verification a reviewer can repeat:</p>
+<ul>
+<li>SOURCES pack: Ajikumar et al. 2010 (the reference line; its titre, fold-change, module split and the indole finding were retrieved 2026-11-24).</li>
+<li>Retrieved 2026-11-24: Agresti 2010; Binder 2012; Ceroni 2015; Chen 2013; Espah Borujeni 2014; Häbe 2020; Kudla 2009; Lim 2011; Lou 2012; Lu 2019; Mutalik 2013; Pfleger 2006 (journal, volume and pages from the publisher's article record; DOI suffix from that record's identifier); Roots 2021; Salis 2009; Sauer 2018; Scott 2010; Shao 2021; Supek &amp; Šmuc 2010.</li>
+<li>No "locate:" markers were needed.</li>
+</ul>
+<h3>Change log</h3>
+<ul>
+<li>Figure 34.4: drawn as specified, number unchanged, placed at idea 4 where the draft put it; the caption's "Illustrative simulation" corrected to "Calculated" (authorised change, logged below).</li>
+<li>Figures 34.5, 34.6, 34.7, 34.8: new, numbered on from the draft's highest number, drawn on the same terms. 34.5 and 34.8 are schematics; 34.6 and 34.7 are calculated from closed-form expressions — no stochastic element, so neither is a simulation — with their inputs printed under them.</li>
+<li>Draft numbering has no 34.1–34.3; the gap is kept and nothing was renumbered.</li>
+<li>Draft numbers kept unchanged: copy number 1–50×; promoter three orders; initiation two to three orders; codon a few fold; ~12,000 synthetic expression modules at up to 13-fold; 8.8% of transformants and 100-fold over P43; 16 strains and the 15,000-fold gain to about 1 g L⁻¹; L = 625, N = 1,875, 80% at 1,000 picks, L = 64, N = 192; C = 0.58 against a share of 0.21; 15% of protein, 40% sector, 0.63 remaining capacity, 0.38 h⁻¹, 37% penalty; the throughput bands of idea 4.</li>
+<li>Measured values added beside draft ranges, not in place of them: single-cell copy-number means of about 4 (pSC101), 9 (p15A), 18 (pColE1) and 61 (pUC); calculator accuracy of 2.3-fold on its own set and 53% within twofold on an independent reimplementation; acoustic-ejection mass spectrometry at six samples per second against the draft's 10³–10⁴ per week for a chromatographic method.</li>
+<li>Draft text preserved verbatim, with the two authorised corrections listed below: the framing paragraph; five of the six core-idea paragraphs; the worked anchor and its assumption list; the three draft misconceptions and three draft self-check pairs; the transfer prompt with its "mark unknown, do not assume" rule; the teach-back; the reading map rows, with three rows added for sources this module leans on.</li>
+<li>Section order follows the draft, with the reading map moved to its required place before the sources and the appendix.</li>
+<li><strong>Authorised changes to draft text</strong> (corrected in place rather than kept verbatim, per the review rule that draft text containing an error must be fixed and logged): Figure 34.4's caption, "Illustrative simulation" → "Calculated", because the plotted coordinates are exact arithmetic; core idea 2's opening, where the ~12,000-module and 13-fold figures are now attributed to Sauer et al. 2018 and cited, because Lee (1998) predates them by twenty years, with a bracketed note added to the reading map's Lee row for the 8.8% and 100-fold figures traced to Lu et al. 2019. The draft numbers themselves are unchanged in both cases.</li>
+<li><strong>Corrections to this module's own extension sections</strong> (not draft text): worked example 3's single-step equivalent, "one step near 0.5 s⁻¹" → 0.22 s⁻¹, which was an arithmetic error; problem 2's all-present pick count, 141 → 85 clones; worked example 4's seed-train carry-over, where 0.3% becomes week 33 revision 1's 0.21% and the quantity (R/Δμ)e^(Δμt) is named as the ratio r, with f⁻ = r/(1 + r) computed from it; worked example 4's titre formula now states the <em>t</em><sub>cap</sub> ≤ <em>T</em> condition, and figure 34.7's printed inputs name the piecewise branch it uses above φ = 0.253; the VERIFY table gains a check-type column and the anchor's check paragraph is relabelled, since only the coverage row is an independent route.</li>
+</ul>
+</main></body></html>
