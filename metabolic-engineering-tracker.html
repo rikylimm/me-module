@@ -1023,6 +1023,11 @@ h1{text-align:left;font-size:clamp(44px,6vw,76px);line-height:1;letter-spacing:-
 #synccard table th,#synccard table td{text-align:left!important;vertical-align:top;padding:8px 0;border-bottom:1px solid var(--line-2)}
 #synccard table th{width:44%;font-weight:500;color:var(--ink-2)}
 #synccard table td{color:var(--ink)}
+#tab-plan .grid{grid-template-columns:minmax(0,1fr)}
+.weekframe-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 8px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.weekframe-head a{color:var(--broth);text-decoration:none;font-weight:500}
+.weekframe{display:block;width:100%;height:78vh;min-height:620px;border:1px solid var(--line-2);border-radius:14px;background:#fff}
+@media (max-width:700px){.weekframe{height:72vh;min-height:500px}}
 </style>
 <link rel="manifest" href="manifest-tracker.webmanifest">
 <style>
@@ -4371,105 +4376,32 @@ function renderWeek(){
   nav.appendChild(pv);nav.appendChild(cu);nav.appendChild(nx);
   head.appendChild(nav);
   c.appendChild(head);
-  c.appendChild(h2("Phase "+P.id+" · "+P.name,W.t));
-  c.appendChild(el("p","quote",W.hook));
+  const moduleDir="lecture-notes";const moduleSrc=moduleDir+"/week-"+String(w).padStart(2,"0")+".html";
+  const fh=el("div","weekframe-head");
+  fh.appendChild(el("div",null,"Full module · week "+w));
+  const open=el("a",null,"Open standalone ↗");open.href=moduleSrc;open.target="_blank";open.rel="noopener";
+  fh.appendChild(open);
+  c.appendChild(fh);
+  const frame=document.createElement("iframe");
+  frame.className="weekframe";frame.src=moduleSrc;frame.title="Week "+w+": "+W.t+" — full module";frame.loading="lazy";
+  c.appendChild(frame);
 
-  c.appendChild(el("h3",null,"By the end of the week you can"));
-  const ou=el("ul","plain");W.obj.forEach(t=>ou.appendChild(el("li",null,t)));c.appendChild(ou);
-
-  c.appendChild(el("h3",null,"Topics"));
-  const tu=el("ul","plain");W.top.forEach(t=>tu.appendChild(el("li",null,t)));c.appendChild(tu);
-
-  c.appendChild(el("h3",null,"Reading"));
-  const ru=el("ul","plain");
-  W.r.forEach(function(x){
-    const li=el("li");
-    if(x.u){const a=el("a",null,x.t);a.href=x.u;a.target="_blank";a.rel="noopener";li.appendChild(a);}
-    else li.textContent=x.t;
-    ru.appendChild(li);
-  });
-  c.appendChild(ru);
-
-  const cw=companions(w);
-  if(cw.length){
-    c.appendChild(el("h3",null,"Companions this week"));
-    const cu=el("ul","plain");
-    cw.forEach(t=>cu.appendChild(el("li",null,t)));
-    c.appendChild(cu);
-  }
-
-  /* ---- distilled lecture notes ---- */
-  const N=(typeof NOTES!=="undefined")?NOTES[w]:null;
-  if(N){
-    const nd=el("details","res");nd.open=true;
-    const sm=el("summary",null,"Lecture notes — the distilled module");
-    sm.appendChild(el("span","count",N.core.length+" core ideas · reading map · self-test"));
-    nd.appendChild(sm);
-    nd.appendChild(el("p","quote",N.one));
-    nd.appendChild(el("h4",null,"Core ideas"));
-    N.core.forEach(function(x,ix){
-      nd.appendChild(el("h3",null,(ix+1)+". "+x.h));
-      nd.appendChild(el("p",null,x.b));
-    });
-    if(N.worked){
-      nd.appendChild(el("h4",null,"Worked anchor"));
-      nd.appendChild(el("div","sol",N.worked));
-    }
-    nd.appendChild(el("h4",null,"Reading map"));
-    nd.appendChild(el("p","meta","Read closely, skim, or skip — and why. The point of the map is that you stop reading cover to cover."));
-    N.map.forEach(function(m){
-      const row=el("div","resrow");
-      const top=el("div","restop");
-      top.appendChild(el("span",null,m.s));
-      top.appendChild(el("span","tag "+(m.lv==="close"?"free":m.lv==="skim"?"account":"paid"),
-        m.lv==="close"?"read closely":m.lv==="skim"?"skim":"skip"));
-      row.appendChild(top);
-      row.appendChild(el("div","resnote",m.why));
-      nd.appendChild(row);
-    });
-    if(N.misc&&N.misc.length){
-      nd.appendChild(el("h4",null,"Common misconceptions"));
-      const mu=el("ul","plain");N.misc.forEach(t=>mu.appendChild(el("li",null,t)));nd.appendChild(mu);
-    }
-    if(N.check&&N.check.length){
-      nd.appendChild(el("h4",null,"Check yourself before moving on"));
-      nd.appendChild(el("p","meta","Answer in writing first. The model answers are collapsed so you can attempt them honestly."));
-      N.check.forEach(function(t){
-        if(typeof t==="string"){nd.appendChild(el("p",null,t));return;}
-        const row=el("div","resrow");
-        row.appendChild(el("p",null,t.q));
-        const ad=el("details","ans");
-        ad.appendChild(el("summary",null,"Model answer"));
-        const bd=el("div","body");bd.appendChild(document.createTextNode(t.a));
-        ad.appendChild(bd);
-        row.appendChild(ad);
-        nd.appendChild(row);
-      });
-    }
-    if(typeof NOTES_CAVEAT!=="undefined"){
-      const cv=el("details","res");
-      cv.appendChild(el("summary",null,"On the numbers in these notes"));
-      cv.appendChild(el("p","resnote",NOTES_CAVEAT));
-      nd.appendChild(cv);
-    }
-    c.appendChild(nd);
-  }else{
-    const nd=el("div","resrow");
-    nd.appendChild(el("p","meta","Lecture notes for this week are still being written. Weeks that have them show a distilled module here: core ideas, a worked anchor, a read-closely / skim / skip map of the assigned chapters, misconceptions and a self-test."));
-    c.appendChild(nd);
-  }
-  c.appendChild(el("h3",null,"Twelve sessions"));
-  W.s.forEach((t,ix)=>c.appendChild(ckRow(w,ix+1,t,"plan")));
-
-  c.appendChild(el("h3",null,"Artifact due"));
-  c.appendChild(el("p",null,W.x));
-  c.appendChild(el("h3",null,"Checkpoint"));
-  c.appendChild(el("p","meta",W.chk));
+  const track=el("details","res weekly-extra");
+  track.appendChild(el("summary",null,"Week plan, sessions and artifact"));
+  track.appendChild(h2("Phase "+P.id+" · "+P.name,W.t));
+  track.appendChild(el("p","quote",W.hook));
+  track.appendChild(el("h3",null,"Twelve sessions"));
+  W.s.forEach((t,ix)=>track.appendChild(ckRow(w,ix+1,t,"plan")));
+  track.appendChild(el("h3",null,"Artifact due"));
+  track.appendChild(el("p",null,W.x));
+  track.appendChild(el("h3",null,"Checkpoint"));
+  track.appendChild(el("p","meta",W.chk));
   const rel=[];PROB.forEach(g=>g.qs.forEach(q=>{if(q.w===w)rel.push(q.n);}));
   if(rel.length){
-    c.appendChild(el("h3",null,"Problems for this week"));
-    c.appendChild(el("p","meta","Problem "+rel.join(", ")+", in the Problems tab."));
+    track.appendChild(el("h3",null,"Problems for this week"));
+    track.appendChild(el("p","meta","Problem "+rel.join(", ")+", in the Problems tab."));
   }
+  c.appendChild(track);
 
   const pc=document.getElementById("phasecard");pc.innerHTML="";
   pc.appendChild(h2("Phase "+P.id+" · weeks "+P.weeks[0]+"-"+P.weeks[1],P.name));

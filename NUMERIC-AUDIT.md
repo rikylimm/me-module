@@ -1,6 +1,6 @@
 # Numeric audit
 
-**Release:** v31
+**Release:** v32
 **Purpose:** make the unverified-number problem visible and reviewable.
 
 ## What is done

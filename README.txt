@@ -1,4 +1,4 @@
-Metabolic engineering module — v31
+Metabolic engineering module — v32
 Updated 7 November 2026
 
 WHAT IS HERE
